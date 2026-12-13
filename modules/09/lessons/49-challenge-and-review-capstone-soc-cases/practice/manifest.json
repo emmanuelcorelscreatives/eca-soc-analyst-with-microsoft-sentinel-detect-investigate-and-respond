@@ -1,0 +1,6 @@
+{
+  "file": "exports/auth-events.csv",
+  "sha256": "f9f63ec3f4619a5a6800f608cb30c371ccd120ee9d8c4aa8783cf9d796293b9f",
+  "expectedIds": ["AUTH-101", "AUTH-102", "AUTH-103"],
+  "source": "synthetic training fixture"
+}

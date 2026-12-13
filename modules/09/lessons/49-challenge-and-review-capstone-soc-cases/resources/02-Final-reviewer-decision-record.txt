@@ -1,0 +1,45 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 49: Challenge and review: Capstone SOC cases
+Resource: Final reviewer decision record
+Purpose: Capture the actual failure, justified correction or remaining limit, rubric assessment, and handover decision.
+
+Save as review/decision.txt in the final submission. Fill observation fields from your own run; do not copy an expected result into an observed-result field.
+
+Package identifier and version:
+Reviewer and review date:
+Submitted inventory: detection logic; rule test record; case report and source references; response and approval record; operating and recovery guidance; evidence manifest.
+
+Acceptance condition for each required evidence input: file present at documented path; recorded content hash matches; recorded source-event inventory matches. Record the first failure before changing anything.
+Check command:
+Observed status and detail:
+First failed dependency:
+Expected condition that was not met:
+Claims or later checks affected:
+
+Candidate path and source provenance:
+Candidate hash comparison observed:
+Candidate event-ID and count comparison observed:
+Original manifest retained or original field value recorded:
+Change made, with reason:
+Same check rerun; actual status and detail:
+Remaining limit and claims kept qualified:
+
+Complete-submission scoring, with a reason for each award:
+Subject competence: ___ / 25. Reason:
+Integration: ___ / 25. Reason:
+Validation and recovery: ___ / 25. Reason:
+Decisions: ___ / 15. Reason:
+Handover: ___ / 10. Reason:
+Total: ___ / 100.
+Course-specific acceptance conditions all met? Yes / No. Evidence:
+Unsafe access, material integrity error, or unsupported conclusion outstanding? Yes / No. Required correction:
+Suggested decision: pass only at 70/100 or higher AND with every course-specific acceptance condition met; otherwise revise or document the block as directed by the assessment.
+
+Handover location and owner:
+How to rerun essential checks:
+Authorized operating scope and required permissions:
+Known failure signs and safe recovery steps:
+What remains unknown:
+
+A local export check must not stand in for a Microsoft Sentinel rule-execution record. A scheduled analytics rule uses TimeGenerated as the reference for its lookback window; retain that field and the rule's actual configuration when making a separate rule-execution claim. ([learn.microsoft.com](https://learn.microsoft.com/azure/sentinel/detect-threats-custom?utm_source=openai))
+
+Verified course plan date: 2026-11-04

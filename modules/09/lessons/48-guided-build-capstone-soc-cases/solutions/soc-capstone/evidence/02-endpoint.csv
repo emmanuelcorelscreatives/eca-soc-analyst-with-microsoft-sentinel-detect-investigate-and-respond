@@ -1,0 +1,3 @@
+EventId,EventTime,Account,Host,Process
+E01,2026-10-14T09:06:00Z,noa@example.test,workstation-a,powershell.exe
+E02,2026-10-14T11:06:00Z,help@example.test,workstation-b,powershell.exe

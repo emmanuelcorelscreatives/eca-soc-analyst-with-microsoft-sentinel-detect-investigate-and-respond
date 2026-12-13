@@ -1,0 +1,33 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 2: Monitoring questions
+Resource: Monitoring Question Map Worksheet
+Purpose: Provide a reusable template and the two completed synthetic mappings demonstrated in the lesson.
+
+MONITORING QUESTION MAP
+
+Instructions
+1. Replace a broad threat concern with observable behavior.
+2. Name the entity, action, result, threshold, sequence and time range.
+3. List candidate evidence tables or event sources.
+4. Record the fields needed to recognize and reference the behavior.
+5. State the required source, scope, field and time coverage.
+6. Record missing, partial, ambiguous or unverified visibility.
+7. Explain the exact conclusion each gap prevents.
+8. Set the status to Planned, Verified, Partial or Unavailable.
+
+Question ID	Monitoring question	Observable behavior	Candidate evidence source	Key fields	Required coverage	Visibility gap	Consequence of gap	Status
+MQ-01	Did alex.wilber@contoso.com have at least five failed interactive Microsoft Entra sign-ins from the same IP address, followed by a successful sign-in within 15 minutes, between 09:00 and 10:00 UTC on October 15, 2026?	5+ failed sign-ins; interactive only; one account; same IP address; success within 15 minutes	SigninLogs	TimeGenerated; UserPrincipalName; IPAddress; ResultType; IsInteractive; AppDisplayName; CorrelationId; Id	Tenant sign-in records for the full interval; user, result, IP address, interaction type, time and record identifiers preserved	Connection and retention not verified; a shared proxy can hide the source device; non-interactive sign-ins are excluded	An empty result cannot prove that the pattern did not occur; the same IP address cannot prove the same person or device	Planned / not verified
+MQ-02	After that successful sign-in, did alex.wilber@contoso.com log on to LAB-WIN11 and start powershell.exe with -EncodedCommand within 20 minutes?	Successful device logon; same account; host LAB-WIN11; powershell.exe with -EncodedCommand; within 20 minutes	DeviceLogonEvents; DeviceProcessEvents; alternative: SecurityEvent 4624 and 4688	Timestamp; DeviceName; DeviceId; AccountUpn or account fields; LogonId; FileName; ProcessCommandLine; ReportId	Endpoint logon and process telemetry for LAB-WIN11 covering the full interval; account, device, session, command line, time and source-event identifiers preserved	Endpoint coverage not verified; cloud and device account forms may differ; command line may be absent; session identifiers are device-scoped; time proximity is not causation	Cannot prove that the cloud sign-in led to the host activity; empty results cannot prove that the host activity did not occur	Planned / not verified
+MQ-__	Who or what did which observable action, with what result, during which time range?	Entity; action; result; sequence; threshold; time	Candidate table or event source	Time; entity; result; source identifiers	Required source, scope, fields and period	Missing, partial, ambiguous or unverified visibility	Conclusion the gap prevents	Planned
+
+QUALITY CHECK
+[ ] The question describes observable behavior, not a conclusion.
+[ ] The entity and absolute time range are explicit.
+[ ] Thresholds and event order are measurable where required.
+[ ] Candidate tables or event sources are named.
+[ ] The fields needed to identify the behavior are listed.
+[ ] Required source, scope, field and time coverage is stated.
+[ ] Visibility gaps are specific rather than recorded as only “no visibility.”
+[ ] Every gap names the conclusion it prevents.
+[ ] An empty result is not treated as proof that an event did not occur.
+
+Verified course plan date: 2026-11-04

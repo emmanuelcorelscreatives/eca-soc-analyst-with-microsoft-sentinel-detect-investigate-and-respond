@@ -1,0 +1,84 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 15: Aggregation
+Resource: Aggregation queries
+Purpose: Runnable synthetic queries for inspecting, summarizing, checking, and retrieving contributing events.
+
+Run each section as a separate query in Advanced hunting. The repeated Fixture and Base definitions keep each query independently runnable.
+
+INSPECT FIXTURE
+let Fixture = datatable(TimeGenerated:datetime, Account:string, Result:string, SourceEventId:string) [
+    datetime(2026-11-02 09:04:00), "ana@lab.example", "Failure", "A01",
+    datetime(2026-11-02 09:09:00), "ana@lab.example", "Failure", "A02",
+    datetime(2026-11-02 09:10:00), "ana@lab.example", "Success", "A03",
+    datetime(2026-11-02 09:12:00), "ben@lab.example", "Failure", "B01",
+    datetime(2026-11-02 09:14:00), "ana@lab.example", "Failure", "A04",
+    datetime(2026-11-02 09:15:00), "ana@lab.example", "Failure", "A05",
+    datetime(2026-11-02 09:19:00), "ana@lab.example", "Failure", "A06",
+    datetime(2026-11-02 09:20:00), "ana@lab.example", "Failure", "A07",
+    datetime(2026-11-02 09:29:00), "ben@lab.example", "Success", "B02",
+    datetime(2026-11-02 09:30:00), "ana@lab.example", "Failure", "A08"
+];
+Fixture
+| sort by TimeGenerated asc
+
+SUMMARY
+let Fixture = datatable(TimeGenerated:datetime, Account:string, Result:string, SourceEventId:string) [
+    datetime(2026-11-02 09:04:00), "ana@lab.example", "Failure", "A01",
+    datetime(2026-11-02 09:09:00), "ana@lab.example", "Failure", "A02",
+    datetime(2026-11-02 09:10:00), "ana@lab.example", "Success", "A03",
+    datetime(2026-11-02 09:12:00), "ben@lab.example", "Failure", "B01",
+    datetime(2026-11-02 09:14:00), "ana@lab.example", "Failure", "A04",
+    datetime(2026-11-02 09:15:00), "ana@lab.example", "Failure", "A05",
+    datetime(2026-11-02 09:19:00), "ana@lab.example", "Failure", "A06",
+    datetime(2026-11-02 09:20:00), "ana@lab.example", "Failure", "A07",
+    datetime(2026-11-02 09:29:00), "ben@lab.example", "Success", "B02",
+    datetime(2026-11-02 09:30:00), "ana@lab.example", "Failure", "A08"
+];
+let Base = Fixture
+| where TimeGenerated >= datetime(2026-11-02 09:00:00) and TimeGenerated < datetime(2026-11-02 09:30:00)
+| where Result == "Failure";
+Base
+| summarize EventCount = count() by Account, WindowStart = bin(TimeGenerated, 10m)
+| sort by WindowStart asc, Account asc
+
+DRILL BACK: ANA, 09:10–09:20 UTC
+let Fixture = datatable(TimeGenerated:datetime, Account:string, Result:string, SourceEventId:string) [
+    datetime(2026-11-02 09:04:00), "ana@lab.example", "Failure", "A01",
+    datetime(2026-11-02 09:09:00), "ana@lab.example", "Failure", "A02",
+    datetime(2026-11-02 09:10:00), "ana@lab.example", "Success", "A03",
+    datetime(2026-11-02 09:12:00), "ben@lab.example", "Failure", "B01",
+    datetime(2026-11-02 09:14:00), "ana@lab.example", "Failure", "A04",
+    datetime(2026-11-02 09:15:00), "ana@lab.example", "Failure", "A05",
+    datetime(2026-11-02 09:19:00), "ana@lab.example", "Failure", "A06",
+    datetime(2026-11-02 09:20:00), "ana@lab.example", "Failure", "A07",
+    datetime(2026-11-02 09:29:00), "ben@lab.example", "Success", "B02",
+    datetime(2026-11-02 09:30:00), "ana@lab.example", "Failure", "A08"
+];
+let Base = Fixture
+| where TimeGenerated >= datetime(2026-11-02 09:00:00) and TimeGenerated < datetime(2026-11-02 09:30:00)
+| where Result == "Failure";
+Base
+| where Account == "ana@lab.example"
+| where TimeGenerated >= datetime(2026-11-02 09:10:00) and TimeGenerated < datetime(2026-11-02 09:20:00)
+| project TimeGenerated, Account, Result, SourceEventId
+| sort by TimeGenerated asc
+
+COUNT CHECK
+let Fixture = datatable(TimeGenerated:datetime, Account:string, Result:string, SourceEventId:string) [
+    datetime(2026-11-02 09:04:00), "ana@lab.example", "Failure", "A01",
+    datetime(2026-11-02 09:09:00), "ana@lab.example", "Failure", "A02",
+    datetime(2026-11-02 09:10:00), "ana@lab.example", "Success", "A03",
+    datetime(2026-11-02 09:12:00), "ben@lab.example", "Failure", "B01",
+    datetime(2026-11-02 09:14:00), "ana@lab.example", "Failure", "A04",
+    datetime(2026-11-02 09:15:00), "ana@lab.example", "Failure", "A05",
+    datetime(2026-11-02 09:19:00), "ana@lab.example", "Failure", "A06",
+    datetime(2026-11-02 09:20:00), "ana@lab.example", "Failure", "A07",
+    datetime(2026-11-02 09:29:00), "ben@lab.example", "Success", "B02",
+    datetime(2026-11-02 09:30:00), "ana@lab.example", "Failure", "A08"
+];
+let Base = Fixture
+| where TimeGenerated >= datetime(2026-11-02 09:00:00) and TimeGenerated < datetime(2026-11-02 09:30:00)
+| where Result == "Failure";
+Base
+| summarize IncludedRows = count()
+
+Verified course plan date: 2026-11-04

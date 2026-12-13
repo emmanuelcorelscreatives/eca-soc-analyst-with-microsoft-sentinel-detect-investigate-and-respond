@@ -1,0 +1,32 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 30: Guided build: Incident investigation
+Resource: Completed case record
+Purpose: A checkable model for the saved investigation file, including source-linked observations and a qualified conclusion.
+
+Case: INC-030
+Case type: Synthetic credential and device activity
+Question: Do the supplied records support concern about activity associated with sara@contoso.example and LAP-07?
+Review window: 2026-11-02 08:55–09:20 UTC
+Provisional severity: Medium for this lab case; no established impact
+Initial limit: No session identifier connecting authentication and device observations
+
+Query retained: case-INC-030.kql
+Evidence scope: Seven synthetic rows defined inside the query; no live tables queried. AuthFixture is the supplied authentication observation source; its Host value is a reported host label. EndpointFixture is the supplied device observation source; its Host value identifies the device in that record.
+
+In-scope timeline:
+2026-11-02 09:00 UTC — AuthFixture/A100 — Sign-in failure; sara@contoso.example; reported host LAP-07; 198.51.100.24.
+2026-11-02 09:02 UTC — AuthFixture/A101 — Sign-in failure; sara@contoso.example; reported host LAP-07; 198.51.100.24.
+2026-11-02 09:04 UTC — AuthFixture/A102 — Sign-in success; sara@contoso.example; reported host LAP-07; 198.51.100.24.
+2026-11-02 09:06 UTC — EndpointFixture/E200 — Process start: powershell.exe; account label sara@contoso.example; device LAP-07. No address or command line supplied.
+2026-11-02 09:14 UTC — AuthFixture/A104 — Sign-in success; sara@contoso.example; reported host LAP-07; 203.0.113.8.
+
+Examined adjacent context, not included in the Sara-and-LAP-07 timeline:
+2026-11-02 09:05 UTC — AuthFixture/A103 — Leo sign-in success; leo@contoso.example; LAP-44; 198.51.100.24. Shared address alone does not place this event in Sara's activity.
+2026-11-02 09:07 UTC — EndpointFixture/E201 — Process start: powershell.exe; leo@contoso.example; LAP-44. Shared process name alone does not connect this event to E200.
+
+Reconciliation: Five in-scope rows plus two examined context rows equals the seven rows defined in case-INC-030.kql.
+Unanswered questions: Who made the sign-in attempts? Why did the failures occur? Does a session identifier connect A102 to E200? What command, if any, did powershell.exe execute? What explains the address reported in A104? No account-owner confirmation is supplied.
+Confidence: Moderate that the recorded pattern warrants attention; low that these rows establish actor identity, process purpose, or unauthorized access.
+Disposition: Suspicious.
+Conclusion: The supplied records show two Sara sign-in failures followed by a success with the same reported host and address (AuthFixture/A100, AuthFixture/A101, AuthFixture/A102), then a powershell.exe start on LAP-07 under the Sara account label two minutes later (EndpointFixture/E200); a later Sara success reports another address (AuthFixture/A104). This sequence warrants follow-up, but the records do not establish unauthorized access or connect the process to the successful sign-in session. AuthFixture/A103 and EndpointFixture/E201 concern Leo and LAP-44 despite the shared address and process name.
+
+Verified course plan date: 2026-11-04

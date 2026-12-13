@@ -1,0 +1,42 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 20: Analytic logic
+Resource: Analytic logic fixture and candidate query
+Purpose: Paste the self-contained synthetic query into Logs and check the positive and negative examples.
+
+let Events = datatable(TimeGenerated:datetime, SourceEventId:string, UserPrincipalName:string, IPAddress:string, ResultType:string)
+[
+    datetime(2026-10-20T09:00:00Z), "M-F1", "mara@example.test", "198.51.100.10", "50126",
+    datetime(2026-10-20T09:03:00Z), "M-F2", "mara@example.test", "198.51.100.10", "50126",
+    datetime(2026-10-20T09:06:00Z), "M-F3", "mara@example.test", "198.51.100.10", "50126",
+    datetime(2026-10-20T09:08:00Z), "M-S1", "mara@example.test", "198.51.100.10", "0",
+    datetime(2026-10-20T09:00:00Z), "D-F1", "devon@example.test", "198.51.100.20", "50126",
+    datetime(2026-10-20T09:03:00Z), "D-F2", "devon@example.test", "198.51.100.20", "50126",
+    datetime(2026-10-20T09:06:00Z), "D-F3", "devon@example.test", "198.51.100.20", "50126",
+    datetime(2026-10-20T09:08:00Z), "D-S1", "devon@example.test", "198.51.100.21", "0",
+    datetime(2026-10-20T09:00:00Z), "R-F1", "riley@example.test", "198.51.100.30", "50126",
+    datetime(2026-10-20T09:03:00Z), "R-F2", "riley@example.test", "198.51.100.30", "50126",
+    datetime(2026-10-20T09:04:00Z), "R-S1", "riley@example.test", "198.51.100.30", "0"
+];
+let Failures = Events
+| where ResultType == "50126"
+| project UserPrincipalName, IPAddress, FailureTime=TimeGenerated, FailureId=SourceEventId;
+let Successes = Events
+| where ResultType == "0"
+| project UserPrincipalName, IPAddress, SuccessTime=TimeGenerated, SuccessId=SourceEventId;
+Successes
+| join kind=inner (Failures) on UserPrincipalName, IPAddress
+| where FailureTime < SuccessTime and FailureTime >= SuccessTime - 10m
+| summarize FailureIds=make_set(FailureId), FirstFailure=min(FailureTime) by UserPrincipalName, IPAddress, SuccessTime, SuccessId
+| extend FailedAttempts=array_length(FailureIds)
+| where FailedAttempts >= 3
+| project TimeGenerated=SuccessTime, UserPrincipalName, IPAddress, FailedAttempts, FirstFailure, SuccessId, FailureIds
+| order by TimeGenerated asc
+
+Expected fixture check: One row for mara@example.test and 198.51.100.10, with FailedAttempts 3, FirstFailure 2026-10-20 09:00:00 UTC, SuccessId M-S1, and FailureIds containing M-F1, M-F2, and M-F3. Set order is not significant. There should be no row for devon@example.test or riley@example.test.
+
+Candidate Events definition for an appropriately scoped SigninLogs source, replacing only the fixture datatable definition:
+let Events = SigninLogs
+| project TimeGenerated, SourceEventId=Id, UserPrincipalName, IPAddress, ResultType;
+
+Required source fields: event time; a distinct source-event identifier; account identifier; recorded IP address; and result code with verified meanings. Behavior limitation: the query excludes sequences whose recorded IP address changes before success. A returned row is a behavioral match, not a determination of malicious activity.
+
+Verified course plan date: 2026-11-04

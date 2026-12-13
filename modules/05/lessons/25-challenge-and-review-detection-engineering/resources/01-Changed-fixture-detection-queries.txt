@@ -1,0 +1,39 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 25: Challenge and review: Detection engineering
+Resource: Changed-fixture detection queries
+Purpose: Run a reproducible baseline and a single-condition revision against the same twelve synthetic sign-in events.
+
+BASELINE — paste and run the entire block:
+let Auth = datatable(EventId:string, EventTime:datetime, Account:string, SrcIp:string, Outcome:string) [
+  "P01", datetime(2026-10-20T09:00:00Z), "lab-positive", "192.0.2.10", "Failure",
+  "P02", datetime(2026-10-20T09:02:00Z), "lab-positive", "192.0.2.10", "Failure",
+  "P03", datetime(2026-10-20T09:04:00Z), "lab-positive", "192.0.2.10", "Failure",
+  "P04", datetime(2026-10-20T09:06:00Z), "lab-positive", "192.0.2.10", "Success",
+  "B01", datetime(2026-10-20T10:00:00Z), "lab-benign", "198.51.100.12", "Failure",
+  "B02", datetime(2026-10-20T10:02:00Z), "lab-benign", "198.51.100.12", "Failure",
+  "B03", datetime(2026-10-20T10:04:00Z), "lab-benign", "198.51.100.12", "Failure",
+  "B04", datetime(2026-10-20T10:06:00Z), "lab-benign", "198.51.100.20", "Success",
+  "R01", datetime(2026-10-20T11:00:00Z), "lab-rotate", "203.0.113.11", "Failure",
+  "R02", datetime(2026-10-20T11:02:00Z), "lab-rotate", "203.0.113.12", "Failure",
+  "R03", datetime(2026-10-20T11:04:00Z), "lab-rotate", "203.0.113.13", "Failure",
+  "R04", datetime(2026-10-20T11:06:00Z), "lab-rotate", "203.0.113.14", "Success"
+];
+let Failures = Auth
+| where Outcome == "Failure"
+| project Account, FailureIP = SrcIp, FailureTime = EventTime, FailureId = EventId;
+Auth
+| where Outcome == "Success"
+| project Account, SuccessIP = SrcIp, SuccessTime = EventTime, SuccessId = EventId
+| join kind=inner (Failures) on Account
+| where FailureTime between (SuccessTime - 10m .. SuccessTime)
+| summarize FailureIds = make_set(FailureId) by Account, SuccessId, SuccessTime, SuccessIP
+| extend FailedCount = array_length(FailureIds)
+| where FailedCount >= 3
+| project Account, SuccessId, SuccessTime, SuccessIP, FailedCount, FailureIds
+| order by SuccessTime asc
+
+REVISION — run the baseline block again with exactly this additional line between its time condition and summarize line:
+| where FailureIP == SuccessIP
+
+Expected case-level check, not a substitute for inspecting your run: baseline P04, B04, R04; revision P04 only. Each baseline row should reference its own three preceding failure IDs. Set contents need not appear in ID order. The inline datatable creates query-local test data; it does not ingest events or update a scheduled rule. Microsoft documents the datatable, inclusive between range, distinct-value make_set aggregation, and scheduled-rule query testing. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/datatableoperator?utm_source=openai))
+
+Verified course plan date: 2026-11-04

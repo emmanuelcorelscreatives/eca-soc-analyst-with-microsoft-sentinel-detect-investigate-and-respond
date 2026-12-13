@@ -1,0 +1,27 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 22: Entity mapping
+Resource: Entity mapping record
+Purpose: Record the identifier choices, the evidence supporting them, and fields that must remain unresolved.
+
+Rule name: [existing scheduled rule]
+Sample match reference: [Source and SourceEventId from a tested match]
+
+Account entity
+- Identifier Name <- output column AccountName. Meaning required: account-name prefix, not a display name or full address.
+- Identifier UPNSuffix <- output column AccountUPNSuffix. Meaning required: suffix belonging to that same account.
+- Sample AUTH-101: both values supplied; host not supplied.
+
+Host entity
+- Identifier HostName <- output column HostName. Meaning required: short name of the device involved in the match.
+- Identifier DnsDomain <- output column HostDnsDomain. Meaning required: domain of that same device.
+- Sample END-201: both host values supplied under the sample's stated field meanings; account pair also supplied.
+
+Unresolved sample
+- END-202: AccountUPNSuffix absent. HostName contains a full domain-qualified value while HostDnsDomain is absent. Preserve SourceEventId; verify source format and account meaning before assigning these values to the selected entity identifiers.
+
+Alert check
+- Actual controlled alert reference: [record if generated]
+- Account entity observed and compared with match row: [record finding]
+- Host entity observed and compared with match row: [record finding]
+- Field meaning or missing-value gap: [record finding]
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,42 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 24: Guided build: Detection engineering
+Resource: Detection fixture and rule queries
+Purpose: Provide reproducible fixture input, a positive-only check, and the matching live-table rule query.
+
+FIXTURE TEST QUERY — run in Logs:
+let AsOf = datetime(2026-10-01T12:00:00Z);
+let Source = datatable(TimeGenerated:datetime, CreatedDateTime:datetime, UserPrincipalName:string, IPAddress:string, ResultType:string, Id:string)
+[
+ datetime(2026-10-01T11:10:00Z), datetime(2026-10-01T11:09:00Z), 'alex@lab.example', '198.51.100.10', '50126', 'P1',
+ datetime(2026-10-01T11:14:00Z), datetime(2026-10-01T11:13:00Z), 'alex@lab.example', '198.51.100.10', '50126', 'P2',
+ datetime(2026-10-01T11:18:00Z), datetime(2026-10-01T11:17:00Z), 'alex@lab.example', '198.51.100.10', '50126', 'P3',
+ datetime(2026-10-01T11:20:00Z), datetime(2026-10-01T11:19:00Z), 'pat@lab.example', '198.51.100.21', '50126', 'B1',
+ datetime(2026-10-01T11:24:00Z), datetime(2026-10-01T11:23:00Z), 'pat@lab.example', '198.51.100.22', '50126', 'B2',
+ datetime(2026-10-01T11:28:00Z), datetime(2026-10-01T11:27:00Z), 'pat@lab.example', '198.51.100.23', '50126', 'B3',
+ datetime(2026-10-01T11:30:00Z), datetime(2026-10-01T11:29:00Z), 'sam@lab.example', '198.51.100.30', '50126', 'S1',
+ datetime(2026-10-01T11:34:00Z), datetime(2026-10-01T11:33:00Z), 'sam@lab.example', '198.51.100.30', '50126', 'S2',
+ datetime(2026-10-01T11:40:00Z), datetime(2026-10-01T11:39:00Z), 'alex@lab.example', '198.51.100.10', '0', 'OK1'
+];
+Source
+| where TimeGenerated > AsOf - 1h and TimeGenerated <= AsOf
+| where isnotempty(UserPrincipalName) and isnotempty(IPAddress) and isnotempty(ResultType) and ResultType != '0'
+| summarize FailedCount=count(), FirstSeen=min(CreatedDateTime), LastSeen=max(CreatedDateTime), LastIngested=max(TimeGenerated), SourceIds=make_set(Id, 20) by UserPrincipalName, IPAddress
+| extend TimeGenerated=LastIngested
+| extend AccountName=tostring(split(UserPrincipalName, '@')[0]), AccountUPNSuffix=tostring(split(UserPrincipalName, '@')[1])
+| extend TestDecision=iff(FailedCount >= 3, 'positive', 'negative')
+| project TimeGenerated, UserPrincipalName, IPAddress, FailedCount, FirstSeen, LastSeen, SourceIds, AccountName, AccountUPNSuffix, TestDecision
+| order by UserPrincipalName asc, IPAddress asc
+
+POSITIVE-ONLY CHECK — add this as the final line of the fixture test query, after its order-by line:
+| where TestDecision == 'positive'
+
+LIVE RULE QUERY — use only in an approved training workspace containing SigninLogs:
+SigninLogs
+| where TimeGenerated > ago(1h) and TimeGenerated <= now()
+| where isnotempty(UserPrincipalName) and isnotempty(IPAddress) and isnotempty(ResultType) and ResultType != '0'
+| summarize FailedCount=count(), FirstSeen=min(CreatedDateTime), LastSeen=max(CreatedDateTime), LastIngested=max(TimeGenerated), SourceIds=make_set(Id, 20) by UserPrincipalName, IPAddress
+| where FailedCount >= 3
+| extend TimeGenerated=LastIngested
+| extend AccountName=tostring(split(UserPrincipalName, '@')[0]), AccountUPNSuffix=tostring(split(UserPrincipalName, '@')[1])
+| project TimeGenerated, UserPrincipalName, IPAddress, FailedCount, FirstSeen, LastSeen, SourceIds, AccountName, AccountUPNSuffix
+
+Verified course plan date: 2026-11-04

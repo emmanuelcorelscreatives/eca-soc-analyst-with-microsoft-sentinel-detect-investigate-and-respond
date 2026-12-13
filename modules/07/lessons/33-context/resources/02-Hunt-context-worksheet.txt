@@ -1,0 +1,31 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 33: Context
+Resource: Hunt context worksheet
+Purpose: Supply the exercise records and provide a reusable way to document relationships, provenance, and gaps.
+
+hunt-context-L-033.txt
+
+SUPPLIED EXERCISE RECORDS
+LeadId: L-033 | EventId: E-033 | EventUtc: 2026-10-14 09:12:00 UTC | EventKind: Process start | Host: LAB-WS-17 | Account: svc-build@lab.example | Source: endpoint-fixture-v1
+AssetId: A-17 | Host: LAB-WS-17 | Role: Shared lab workstation | Owner: Workplace Ops | Pattern: Interactive tests | Maintenance: [empty field] | AsOf: 2026-10-12 12:00:00 UTC | Source: asset-register-v1
+IdentityId: I-04 | Account: svc-build@lab.example | Role: Build automation | Owner: Build Ops | ExpectedHost: LAB-BLD-02 | ExpectedHours: 06:00-07:00 UTC | AsOf: 2026-08-01 12:00:00 UTC | Source: identity-roster-v1
+
+FILLED NOTES FOR THIS EXERCISE
+Observation: E-033 records svc-build@lab.example with LAB-WS-17 at 2026-10-14 09:12:00 UTC. Basis: endpoint-fixture-v1, EventId E-033.
+Asset context: A-17 describes LAB-WS-17 as a shared lab workstation owned by Workplace Ops, with interactive tests recorded as its pattern. Basis: asset-register-v1, as of 2026-10-12 12:00:00 UTC.
+Identity context: I-04 describes svc-build@lab.example as build automation owned by Build Ops, with LAB-BLD-02 and 06:00-07:00 UTC recorded as expected. Basis: identity-roster-v1, as of 2026-08-01 12:00:00 UTC.
+Interpretation: The lead differs from the identity roster's recorded host and hours; the supplied records do not establish whether a later change or exception applies.
+Asset gap: Maintenance window not supplied in A-17; do not infer that no maintenance was scheduled.
+Identity gap: I-04 is over 30 days old at the event under this exercise's review rule; confirm current expectations before treating them as restrictions.
+
+REUSABLE BLANK ENTRIES
+Lead identifier and event time:
+Lead host and account identifiers:
+Lead source and original event identifier:
+Matched asset identifier, role, owner, pattern, source, and as-of time:
+Matched identity identifier, role, owner, expected pattern, source, and as-of time:
+Exact match keys used:
+Comparison supported by those records:
+Empty or unmatched context fields:
+Context needing freshness or owner confirmation:
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,7 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 48: Guided build: Capstone SOC cases
+Resource: Product grounding for package review
+Purpose: Background for the product-specific review points; not part of the spoken lesson or the synthetic evidence.
+
+Microsoft documents scheduled-rule query logic, entity mapping, and testing as distinct rule-configuration steps. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/sentinel/detect-threats-custom?tabs=defender-portal&utm_source=openai)) Microsoft documents incident timelines and source-linked investigation in Sentinel. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/sentinel/incident-investigation?utm_source=openai)) Its portal navigation reference places Azure Sentinel Logs alongside the Defender portal's Advanced hunting route. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal?utm_source=openai)) The fixture uses IANA documentation address ranges and the reserved .test domain. ([iana.org](https://www.iana.org/assignments/iana-ipv4-special-registry?utm_source=openai))
+
+Verified course plan date: 2026-11-04

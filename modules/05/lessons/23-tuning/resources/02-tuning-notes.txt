@@ -1,0 +1,29 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 23: Tuning
+Resource: tuning-notes.txt
+Purpose: Preserve the comparison, rationale, remaining miss, and dependency behind the proposed adjustment.
+
+Scenario: Synthetic failed-sign-in cases. Failures is a precomputed case count over the same evaluation window for every comparison. Expected labels come from the supplied case inventory; they are not rule inputs.
+
+Baseline: Failures >= 6
+Proposed: Failures >= 5 and not(Host == 'LAB-01' and ApprovedTest)
+
+Case inventory and expected results:
+Case  Expected  Failures  Host    ApprovedTest  Baseline  Proposed  Broad  Low
+B1    benign    7         LAB-01  true          true      false     false  false
+B2    benign    4         WK-32   false         false     false     false  true
+M1    positive  5         WK-44   false         false     true      true   true
+M2    positive  3         WK-55   false         false     false     false  true
+P1    positive  8         WK-17   false         true      true      true   true
+P2    positive  6         WK-21   false         true      true      true   true
+P3    positive  7         LAB-01  false         true      true      false  true
+
+Baseline: 3 of 5 labeled positives matched; 1 of 2 benign controls matched; positive misses M1 and M2.
+Proposed: 4 of 5 labeled positives matched; 0 of 2 benign controls matched; positive miss M2.
+Broad alternative: Five or more failures, excluding every LAB-01 case. It also misses positive P3.
+Low alternative: Three or more failures, with the narrow approved-test exclusion. It matches positive M2 but also benign B2.
+
+Decision: Propose testing the five-failure threshold with the two-part approved-test exception. B1 and P3 show why excluding the host alone is too broad. M1 motivates lowering the threshold from six to five; B2 shows the unwanted match introduced by lowering it to three. M2 remains a known miss.
+
+Dependency: Before adapting the exception to a real rule, confirm that an approved-activity record is available to the query, accurately tied to each activity, and maintained as approvals change. Retain the baseline and rerun both conditions against the same labeled evidence.
+
+Verified course plan date: 2026-11-04

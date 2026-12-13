@@ -1,0 +1,55 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 36: Guided build: Hunting and enrichment
+Resource: Bounded hunt fixture and record
+Purpose: Runnable synthetic Kusto fixture, candidate check, and filled hunt record. The portal route, inline tables, aggregation, joins, and result handling follow Microsoft documentation. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal?utm_source=openai))
+
+COMPLETE QUERY — paste into an Advanced hunting new query tab and select Run query.
+
+let t0 = datetime(2026-11-02 09:00:00);
+let t1 = datetime(2026-11-02 09:30:00);
+let auth = datatable(EventTime:datetime, EventId:string, Account:string, SrcIp:string, Device:string, Outcome:string) [
+    datetime(2026-11-02 09:04:00), 'A-101', 'mira@lab.example', '203.0.113.42', 'HOST-NEW', 'Failure',
+    datetime(2026-11-02 09:06:00), 'A-102', 'mira@lab.example', '203.0.113.42', 'HOST-NEW', 'Failure',
+    datetime(2026-11-02 09:08:00), 'A-103', 'mira@lab.example', '203.0.113.42', 'HOST-NEW', 'Success',
+    datetime(2026-11-02 09:10:00), 'A-104', 'svc-backup@lab.example', '203.0.113.42', 'HOST-BACKUP', 'Failure',
+    datetime(2026-11-02 09:12:00), 'A-105', 'svc-backup@lab.example', '203.0.113.42', 'HOST-BACKUP', 'Failure',
+    datetime(2026-11-02 09:14:00), 'A-106', 'svc-backup@lab.example', '203.0.113.42', 'HOST-BACKUP', 'Success',
+    datetime(2026-11-02 10:05:00), 'A-107', 'mira@lab.example', '203.0.113.42', 'HOST-NEW', 'Success'
+];
+let endpoint = datatable(EventTime:datetime, EventId:string, Account:string, Device:string, Activity:string) [
+    datetime(2026-11-02 09:09:00), 'E-201', 'mira@lab.example', 'HOST-NEW', 'RemoteShell',
+    datetime(2026-11-02 09:16:00), 'E-202', 'svc-backup@lab.example', 'HOST-BACKUP', 'BackupJob'
+];
+let approved = datatable(Account:string, Device:string, ApprovalRef:string, StartUtc:datetime, EndUtc:datetime) [
+    'svc-backup@lab.example', 'HOST-BACKUP', 'C-301', datetime(2026-11-02 09:00:00), datetime(2026-11-02 09:20:00)
+];
+let candidates = auth
+| where EventTime between (t0 .. t1)
+| where SrcIp == '203.0.113.42'
+| summarize Failures=countif(Outcome == 'Failure'), FirstFailure=minif(EventTime, Outcome == 'Failure'), LastFailure=maxif(EventTime, Outcome == 'Failure'), FirstSuccess=minif(EventTime, Outcome == 'Success'), AuthIds=make_set(EventId) by Account, SrcIp, Device
+| where Failures >= 2 and FirstSuccess > LastFailure and FirstSuccess <= LastFailure + 10m;
+candidates
+| join kind=leftouter (endpoint | where EventTime between (t0 .. t1) | project Account, Device, ActivityTime=EventTime, ActivityId=EventId, Activity) on Account, Device
+| join kind=leftouter approved on Account, Device
+| extend ActivityAfterSuccess = isnotnull(ActivityTime) and ActivityTime >= FirstSuccess and ActivityTime <= FirstSuccess + 10m
+| extend ApprovalCovers = isnotempty(ApprovalRef) and FirstFailure >= StartUtc and FirstSuccess <= EndUtc and ActivityTime >= StartUtc and ActivityTime <= EndUtc
+| project Account, SrcIp, Device, Failures, FirstFailure, LastFailure, FirstSuccess, AuthIds, ActivityTime, ActivityId, Activity, ActivityAfterSuccess, ApprovalRef, ApprovalCovers
+| order by Account asc
+
+CANDIDATE-ONLY CHECK — keep all definitions above, including the candidates definition, but replace the final expression beginning with candidates and its following joins with:
+
+candidates
+| project Account, SrcIp, Device, Failures, LastFailure, FirstSuccess, AuthIds
+| order by Account asc
+
+FILLED HUNT RECORD — copy into a plain-text file named hunt-record.txt and retain the exact query alongside it.
+
+Interval: 2026-11-02 09:00:00 through 09:30:00 UTC, inclusive.
+Hypothesis: Two or more failures followed by a success for the same account, source address, and device; success occurs after the last failure and within ten minutes of it. Check device activity and supplied approval context before weighing explanations.
+Evidence sources: Synthetic auth, endpoint, and approved datatables embedded in the complete query. Source address lead: 203.0.113.42.
+Observed candidate 1: mira@lab.example; HOST-NEW; failures A-101 at 09:04 and A-102 at 09:06; success A-103 at 09:08; associated activity E-201, RemoteShell, at 09:09. No matching row in the supplied approval table. Assessment: concerning pattern with associated device activity; operator and purpose unresolved.
+Observed candidate 2: svc-backup@lab.example; HOST-BACKUP; failures A-104 at 09:10 and A-105 at 09:12; success A-106 at 09:14; associated activity E-202, BackupJob, at 09:16. Supplied approval C-301 names this account and device and covers 09:00–09:20. Assessment: similar sign-in pattern with a plausible approved-job explanation.
+Boundary check: A-107 occurs at 10:05 and is outside the hunt interval.
+Limits: Fixture records do not establish the operator’s identity, the contents of a RemoteShell session, or whether other approval records exist. The candidate query counts failures across the entire interval; inspect individual times before asserting that every counted failure lies within ten minutes of success.
+Stop condition: Both in-scope candidate groups, their source identifiers, their associated device records, and the supplied approval context have been compared. Record the two qualified findings rather than assigning one verdict to both.
+
+Verified course plan date: 2026-11-04

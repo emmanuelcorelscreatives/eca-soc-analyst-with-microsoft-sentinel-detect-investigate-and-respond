@@ -1,0 +1,73 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 21: Scheduling and windows
+Resource: Scheduling-window simulation
+Purpose: Runnable KQL for measuring fixture lag and comparing three timing choices in Logs.
+
+Query 1 — fixture and arrival lag:
+let Events = datatable(EventId:string, TimeGenerated:datetime, ArrivalTime:datetime) [
+    "auth-A", datetime(2026-10-15 09:58:00), datetime(2026-10-15 10:06:00),
+    "auth-B", datetime(2026-10-15 10:02:00), datetime(2026-10-15 10:03:00),
+    "auth-C", datetime(2026-10-15 10:08:00), datetime(2026-10-15 10:17:00),
+    "auth-D", datetime(2026-10-15 10:11:00), datetime(2026-10-15 10:12:00)
+];
+Events
+| extend LagMinutes = datetime_diff("minute", ArrivalTime, TimeGenerated)
+| project EventId, TimeGenerated, ArrivalTime, LagMinutes
+| order by TimeGenerated asc
+
+Query 2 — five-minute cadence and five-minute lookback. Run as written; then change only `let lookback = 5m;` to `let lookback = 15m;` and run again:
+let interval = 5m;
+let lookback = 5m;
+let Events = datatable(EventId:string, TimeGenerated:datetime, ArrivalTime:datetime) [
+    "auth-A", datetime(2026-10-15 09:58:00), datetime(2026-10-15 10:06:00),
+    "auth-B", datetime(2026-10-15 10:02:00), datetime(2026-10-15 10:03:00),
+    "auth-C", datetime(2026-10-15 10:08:00), datetime(2026-10-15 10:17:00),
+    "auth-D", datetime(2026-10-15 10:11:00), datetime(2026-10-15 10:12:00)
+];
+let Runs = datatable(RunTime:datetime) [
+    datetime(2026-10-15 10:05:00),
+    datetime(2026-10-15 10:10:00),
+    datetime(2026-10-15 10:15:00),
+    datetime(2026-10-15 10:20:00),
+    datetime(2026-10-15 10:25:00)
+];
+Runs
+| extend Key = 1
+| join kind=inner (Events | extend Key = 1) on Key
+| where ArrivalTime <= RunTime
+| where TimeGenerated > RunTime - lookback and TimeGenerated <= RunTime
+| project RunTime, EventId, TimeGenerated, ArrivalTime
+| order by RunTime asc, EventId asc
+
+Query 3 — fifteen-minute lookback, with each arrival assigned to one five-minute interval:
+let interval = 5m;
+let lookback = 15m;
+let Events = datatable(EventId:string, TimeGenerated:datetime, ArrivalTime:datetime) [
+    "auth-A", datetime(2026-10-15 09:58:00), datetime(2026-10-15 10:06:00),
+    "auth-B", datetime(2026-10-15 10:02:00), datetime(2026-10-15 10:03:00),
+    "auth-C", datetime(2026-10-15 10:08:00), datetime(2026-10-15 10:17:00),
+    "auth-D", datetime(2026-10-15 10:11:00), datetime(2026-10-15 10:12:00)
+];
+let Runs = datatable(RunTime:datetime) [
+    datetime(2026-10-15 10:05:00),
+    datetime(2026-10-15 10:10:00),
+    datetime(2026-10-15 10:15:00),
+    datetime(2026-10-15 10:20:00),
+    datetime(2026-10-15 10:25:00)
+];
+Runs
+| extend Key = 1
+| join kind=inner (Events | extend Key = 1) on Key
+| where ArrivalTime <= RunTime
+| where ArrivalTime > RunTime - interval
+| where TimeGenerated > RunTime - lookback and TimeGenerated <= RunTime
+| project RunTime, EventId, TimeGenerated, ArrivalTime
+| order by RunTime asc, EventId asc
+
+Timing-filter example for a workspace with CommonSecurityLog and usable ingestion_time() values. This selects records by time; retain the separate behavioral conditions and source references from your existing detection query:
+CommonSecurityLog
+| where TimeGenerated >= ago(15m)
+| where isnotnull(ingestion_time())
+| where ingestion_time() > ago(5m)
+| project TimeGenerated, DeviceEventClassID, IngestedAt = ingestion_time()
+
+Verified course plan date: 2026-11-04

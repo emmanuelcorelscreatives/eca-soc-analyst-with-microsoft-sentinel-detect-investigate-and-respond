@@ -1,0 +1,44 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 9: Schema and normalization
+Resource: field-guide.txt
+Purpose: Completed, reusable mapping guide that records shared investigation fields, original source fields, meanings, and comparison limits.
+
+FIELD GUIDE — synthetic examples; preserve both original JSON files.
+
+SigninLogs
+source_table: SigninLogs
+source_event_reference: Id = auth-001
+user_label: UserPrincipalName = morgan.lee@example.invalid; user named in the sign-in record.
+user_id: UserId = entra-user-001; Microsoft Entra user identifier.
+additional_user_identifier: not present in sample.
+device_reference: DeviceDetail.deviceId = entra-device-047; device identifier in sign-in details. Do not assume it equals a Defender DeviceId.
+device_name: not present in sample.
+client_ip: IPAddress = 198.51.100.24; sign-in client IP address.
+activity_family: authentication; inferred from source table context, not a source action value.
+source_action: not present in sample.
+outcome: success, derived from ResultType = 0; preserve original ResultType.
+time_field: CreatedDateTime; time the sign-in was initiated.
+time_value: 2026-10-15T09:14:00Z.
+other_time_field: TimeGenerated = 2026-10-15T09:15:12Z; keep distinct from CreatedDateTime.
+source_specific_details: AppDisplayName = Lab Portal; DeviceDetail.browser = Edge.
+
+DeviceProcessEvents
+source_table: DeviceProcessEvents
+source_event_reference: DeviceName + Timestamp + ReportId = lab-ws-07.example.invalid | 2026-10-15T09:16:04Z | 417. ReportId alone is a repeating counter, not a unique event reference.
+user_label: AccountUpn = morgan.lee@example.invalid; account associated with the recorded process.
+user_id: AccountObjectId = entra-user-001; Microsoft Entra account object identifier in this sample.
+additional_user_identifier: AccountSid = S-1-5-21-111-222-333-1047; keep its identifier type distinct from AccountObjectId.
+device_reference: DeviceId = defender-device-047; identifier for the device in the Defender service.
+device_name: DeviceName = lab-ws-07.example.invalid; endpoint device name, not a sign-in device name.
+client_ip: not present in sample; do not substitute DeviceId or infer that network activity was absent.
+activity_family: process; inferred from source table context.
+source_action: ActionType = ProcessCreated; retain the source value.
+outcome: not present in sample; ProcessCreated is not an authentication outcome.
+time_field: Timestamp; time the process event was recorded.
+time_value: 2026-10-15T09:16:04Z.
+other_time_field: ProcessCreationTime = 2026-10-15T09:16:03Z; retain separately.
+source_specific_details: FileName = notepad.exe; FolderPath = C:\\Windows\\System32\\notepad.exe; ProcessCommandLine = notepad.exe; ProcessId = 4820. InitiatingProcessAccountUpn names the account for the initiating process; do not silently replace AccountUpn with it.
+
+COMPARISON RULE
+Compare user labels only with their source roles shown. Compare user IDs only when their identifier systems and scopes are suitable. Matching values alone do not establish that the sign-in caused the process event. Do not equate the two device identifiers, compare IPAddress to DeviceId, or combine ResultType and ActionType into one status. Leave unsupported shared fields unfilled and retain original source values.
+
+Verified course plan date: 2026-11-04

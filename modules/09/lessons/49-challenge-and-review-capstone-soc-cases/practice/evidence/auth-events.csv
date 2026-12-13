@@ -1,0 +1,4 @@
+EventId,TimeGenerated,Account,Host,Outcome
+AUTH-101,2026-10-03T10:01:00Z,lab.user,lab-host-01,Failure
+AUTH-102,2026-10-03T10:03:00Z,lab.user,lab-host-01,Failure
+AUTH-103,2026-10-03T10:06:00Z,lab.user,lab-host-01,Success

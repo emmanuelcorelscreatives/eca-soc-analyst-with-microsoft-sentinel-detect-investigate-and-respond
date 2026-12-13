@@ -1,0 +1,35 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 38: Automation rules
+Resource: automation-rule-validation-checklist.txt
+Purpose: Checks that the rule is narrow, non-destructive, and tested against both matching and unrelated incidents.
+
+[ ] The rule name identifies the lab and the single intended outcome.
+[ ] The lifecycle state is recorded as Proposed before deployment evidence exists.
+[ ] The trigger is When incident is created.
+[ ] The rule uses Analytic rule name rather than incident title.
+[ ] The complete controlled analytics rule name is recorded.
+[ ] The severity condition matches the controlled fixture.
+[ ] All required conditions are in the intended AND group.
+[ ] The only configured action is Add tags.
+[ ] The exact tag is route-identity-lab.
+[ ] Assign owner is not configured.
+[ ] Change status is not configured.
+[ ] Change severity is not configured.
+[ ] Run playbook is not configured.
+[ ] No external or consequential response action is configured.
+[ ] Existing automation rules were checked for duplicate behavior.
+[ ] The rule order was reviewed for dependencies.
+[ ] The expiration decision was recorded.
+[ ] A positive incident created after deployment is identified.
+[ ] An unrelated incident created after deployment is identified.
+[ ] The unrelated incident uses the same severity where practical.
+[ ] Expected results are separated from actual results.
+[ ] Up to ten minutes is allowed for Defender portal automation processing.
+[ ] The target incident is checked for route-identity-lab.
+[ ] The target incident is checked for outputs outside the allowed boundary.
+[ ] The unrelated incident is checked for the absence of route-identity-lab.
+[ ] The unrelated incident is checked for other changes by this automation.
+[ ] Incident activity or audit evidence is recorded.
+[ ] The lifecycle state changes to Deployed only after portal evidence exists.
+[ ] Any discrepancy is documented instead of being silently marked Pass.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,3 @@
+ResponseId,CaseId,Approval,Action,Result
+R01,C-01,Denied,Add-lab-tag,No action
+R02,C-01,Approved,Add-lab-tag,Simulated lab tag added

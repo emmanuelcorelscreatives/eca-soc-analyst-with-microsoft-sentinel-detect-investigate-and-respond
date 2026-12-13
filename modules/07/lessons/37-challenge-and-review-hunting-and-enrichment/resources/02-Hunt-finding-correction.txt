@@ -1,0 +1,15 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 37: Challenge and review: Hunting and enrichment
+Resource: Hunt finding correction
+Purpose: Keep the earlier claim, corrected finding, supporting references, and unresolved checks together.
+
+Case: WS-14, 2026-10-20 09:14 to 09:20
+Earlier assessment: U-144 signed in, launched the remote-support tool, and connected outward.
+Event references: AUTH-17; END-09; NET-03.
+Context used earlier: AS-OLD; ID-OLD, recorded 2026-10-01.
+Review: AS-NEW and ID-NEW claim changes effective 2026-10-19 but were recorded 2026-10-21. CHG-22 was recorded 2026-10-19 and schedules support on 2026-10-20 from 09:00 to 09:30.
+Active finding: Unresolved attribution. AUTH-17 identifies U-144 for the sign-in. END-09 and NET-03 show host activity, not its initiating principal. Scheduled support is plausible, not established as the cause.
+Open checks: Find a stable initiating principal or session ID for END-09; confirm event-time asset and alias history. If unavailable, retain unresolved attribution.
+
+Changed-input exercise: In the context query, change only ID-NEW's Effective value from datetime(2026-10-19) to datetime(2026-10-21). Change only CHG-22's Statement to 'Approved support window 2026-10-20 11:00 to 11:30'. Keep the event query unchanged. Revise the Active finding and Review lines so they no longer claim an event-time ID-NEW mapping or an overlapping approved support window. Keep the actor unresolved unless a new event-time identifier supports attribution.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,86 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 32: Hypothesis
+Resource: hunt-hypothesis-worksheet.txt
+Purpose: Provides a reusable structure and a completed synthetic example for writing a bounded hunt hypothesis.
+
+BOUNDED HUNT HYPOTHESIS WORKSHEET
+
+Testable question:
+Write one question about observable behavior. Do not assume compromise, intent, or attribution.
+
+Scope and time range:
+Overall start time:
+Overall end time:
+Timezone:
+Available source 1:
+Available fields:
+Available source 2:
+Available fields:
+Relationship window or windows:
+
+Evidence that strengthens the hypothesis:
+1.
+2.
+3.
+
+Evidence that weakens the hypothesis:
+1.
+2.
+3.
+
+Stop conditions:
+1. Strengthened:
+2. Weakened for the defined dataset:
+3. Inconclusive because of a visibility gap:
+
+Known blind spots:
+-
+-
+-
+
+Conclusion limit:
+State what a qualifying match would establish and what it would not establish.
+
+
+COMPLETED SYNTHETIC EXAMPLE
+
+Testable question:
+Between 2026-10-20T08:00:00Z and 2026-10-20T10:00:00Z, does the supplied authentication and endpoint data contain at least one account with five or more failed sign-ins from the same source IP and device within ten minutes, followed by a successful sign-in from that same account, source IP, and device within ten minutes, then a PowerShell process start on that device within fifteen minutes?
+
+Scope and time range:
+Overall start time: 2026-10-20T08:00:00Z
+Overall end time: 2026-10-20T10:00:00Z
+Timezone: UTC
+Available source 1: AuthEvents_CL
+Available fields: EventTime, Account, SourceIp, DeviceName, Result, SourceEventId
+Available source 2: EndpointEvents_CL
+Available fields: EventTime, Account, DeviceName, ActionType, ProcessName, SourceEventId
+Relationship windows: Failed sign-ins grouped within ten minutes; successful sign-in within ten minutes after the final failure; process start within fifteen minutes after the successful sign-in.
+
+Evidence that strengthens the hypothesis:
+1. At least five distinct SourceEventId values for failed AuthEvents_CL events with the same Account, SourceIp, and DeviceName within ten minutes.
+2. A successful AuthEvents_CL event for the same Account, SourceIp, and DeviceName after the failures and within ten minutes of the final failure.
+3. A later EndpointEvents_CL event on the same DeviceName with ActionType = ProcessCreated and ProcessName = powershell.exe or pwsh.exe within fifteen minutes of the successful sign-in.
+4. Every supporting EventTime is inside the fixed hunt range, and every source row retains SourceEventId.
+
+Evidence that weakens the hypothesis:
+1. Fewer than five unique failed events remain after deduplication by SourceEventId.
+2. The success has a different Account, SourceIp, or DeviceName, or falls outside the required order or time window.
+3. No qualifying process event is present when EndpointEvents_CL coverage for that device and period is expected and complete.
+4. A missing or delayed endpoint source is a visibility gap, not evidence that the process did not run.
+
+Stop conditions:
+1. Strengthened: Stop when one deduplicated sequence satisfies every evidence criterion; record the qualifying lead.
+2. Weakened for this fixture: Stop when all expected events in the fixed range have been searched and reconciled and no complete sequence qualifies.
+3. Inconclusive: Stop when missing coverage, delayed events, unreliable timestamps, or insufficient source identifiers prevent a reliable test; record the visibility gap.
+
+Known blind spots:
+- No authentication-method or multifactor-authentication detail.
+- No verified ownership or sharing context for SourceIp.
+- No asset criticality, identity role, or verified device owner.
+- ProcessName does not establish the process purpose or intent.
+- Activity outside AuthEvents_CL and EndpointEvents_CL is not visible to this hunt.
+
+Conclusion limit:
+A qualifying sequence establishes that the defined behavioral pattern exists in the supplied fixture. It does not by itself establish compromise, malicious intent, actor identity, or attribution.
+
+Verified course plan date: 2026-11-04

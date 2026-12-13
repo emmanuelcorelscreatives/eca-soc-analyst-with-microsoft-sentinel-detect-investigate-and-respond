@@ -1,0 +1,28 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 7: Challenge and review: SOC lab and data plan
+Resource: Stage 1 review worksheet
+Purpose: Capture a reproducible failed check, an authorized plan correction, and unresolved case-coverage limits.
+
+Plan version or file:
+Affected task or threat question:
+Expected account and task:
+Expected workspace, resource group, and access:
+Check time and timezone:
+Account actually checked:
+Scope actually checked:
+Action attempted:
+Expected outcome:
+Observed outcome, using only what was seen:
+Observation source or permitted record reference:
+What this check establishes:
+What this check does not establish:
+Authorized correction to the plan, if any:
+Access status: working / blocked / not checked
+Source status for each affected case: planned / available / unavailable / not checked
+Visibility for each affected case: verified / not verified
+Access owner and next action:
+Source-material owner and next action:
+Retest condition, account, scope, and action:
+Retest observation and time, or pending:
+Residual limitation stated in one sentence:
+
+Verified course plan date: 2026-11-04

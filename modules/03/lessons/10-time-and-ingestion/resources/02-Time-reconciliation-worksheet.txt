@@ -1,0 +1,17 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 10: Time and ingestion
+Resource: Time reconciliation worksheet
+Purpose: Keep the source notation, common display time, arrival time, and lag together for review.
+
+Display convention: UTC for calculated event and arrival times. Preserve SourceEventTime and FixtureArrival verbatim. ArrivalLag = ArrivalUtc − EventUtc; it describes delay to the fixture’s supplied arrival, not query availability.
+
+EventId | SourceEventTime | EventUtc | FixtureArrival | ArrivalUtc | ArrivalLag
+AUTH-101 | 2026-10-14T09:10:00+02:00 | 2026-10-14 07:10:00 UTC | 2026-10-14T07:12:00Z | 2026-10-14 07:12:00 UTC | 2 minutes
+HOST-202 | 2026-10-14T00:18:00-07:00 | 2026-10-14 07:18:00 UTC | 2026-10-14T07:19:00Z | 2026-10-14 07:19:00 UTC | 1 minute
+AUTH-103 | 2026-10-14T07:25:00Z | 2026-10-14 07:25:00 UTC | 2026-10-14T08:05:00Z | 2026-10-14 08:05:00 UTC | 40 minutes
+HOST-204 | 2026-10-14T09:30:00+02:00 | 2026-10-14 07:30:00 UTC | 2026-10-14T07:33:00Z | 2026-10-14 07:33:00 UTC | 3 minutes
+
+Event order: AUTH-101 → HOST-202 → AUTH-103 → HOST-204.
+Supplied arrival order: AUTH-101 → HOST-202 → HOST-204 → AUTH-103.
+For another dataset, record the source timezone convention before converting any timestamp that lacks an explicit offset.
+
+Verified course plan date: 2026-11-04

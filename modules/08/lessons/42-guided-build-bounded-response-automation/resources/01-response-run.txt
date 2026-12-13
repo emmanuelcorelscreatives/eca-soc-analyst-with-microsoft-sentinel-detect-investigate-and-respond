@@ -1,0 +1,47 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 42: Guided build: Bounded response automation
+Resource: response-run.txt
+Purpose: Keep the proposal simulation, authorization, single action, and observed evidence in one distinguishable record.
+
+BOUNDED RESPONSE RUN RECORD
+
+Mode: SIMULATED PROPOSAL / AUTHORIZED LIVE RUN / SIMULATED ACTION / UNRESOLVED
+Designated test workspace: [enter actual workspace]
+Designated test incident resource ID: [paste full ID from lab plan]
+Reserved playbook: [enter actual playbook name]
+Approver mailbox: [enter authorized mailbox]
+Proposed change: One comment on the designated test incident.
+Exact proposed comment: LAB ONLY | Approved response demonstration | No containment performed.
+Excluded changes: No account, device, severity, status, or other incident modification.
+Before-run activity-log observation and time: [record actual observation]
+Already-present matching comment? [yes / no / not checked]
+
+PROPOSAL SIMULATION
+Proposal reviewed at: [time and timezone]
+Target and proposed change match lab plan? [yes / no]
+Expected branch if target differs: No approval request; no comment action.
+Expected branch without an explicit Approve response: No comment action.
+Simulation performed; no Sentinel action claimed: [yes / no]
+
+AUTHORIZATION
+Authorized live run permitted? [yes / no]
+Approval request sent? [yes / no / not attempted]
+Approval decision: [Approve / other response / unanswered / not attempted]
+Decision time and timezone: [enter only if known]
+Authorizing person and independent approval-record reference: [enter only if established]
+Request incident ID and comment matched approved proposal? [yes / no / not established]
+
+ACTION AND VERIFICATION
+Selected incident resource ID at launch: [enter actual ID]
+Run attempt time and timezone: [enter only if attempted]
+Logic Apps run ID: [copy from actual run only]
+Target-condition observed branch: [True / False / not observed]
+Approval-condition observed branch: [True / False / not observed]
+Comment action observed state: [completed / failed / skipped / not observed / not attempted]
+Returned comment ID: [copy from actual action output only]
+After-run activity-log observation and time: [record actual observation]
+Number of new matching comments on designated incident: [actual count / not confirmed]
+Reversal-plan record location: [reference existing plan]
+Final classification: [approved and verified lab action / simulated proposal only / simulated action / unresolved]
+Reason for classification: [state the observed evidence or the missing confirmation]
+
+Verified course plan date: 2026-11-04

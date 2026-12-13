@@ -1,0 +1,68 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 41: Failure and rollback
+Resource: recovery-plan.txt
+Purpose: A filled lab-only failure-and-recovery procedure with an unfilled evidence record.
+
+LAB-ONLY FAILURE AND RECOVERY PLAN
+
+Case: LAB-INC-017
+Target: lab-ticket-017
+Proposal: route-for-review-v1
+Operation key: LAB-INC-017|lab-ticket-017|route-for-review-v1
+Known-good routing: manual
+Proposed routing: review
+Before revision: record from lab target if available
+Approval reference: [record before any target write]
+Workflow name: [record]
+Target audit source: [record]
+
+Identifier rule
+Keep the case, target, and proposal stable for this decision. Derive the same operation key for every attempt at that decision. Record each workflow run identifier separately. A new run identifier does not authorize a new target write.
+
+Controlled failure scenario — prospective, not executed
+Attempt A: The proposed write is sent; the response times out; the effect is unknown.
+Attempt B: Another run presents the same operation key; treat it as a possible duplicate and do not send the write.
+Check action retries within A separately from additional workflow runs. Preserve run identifiers, action status, request identity, times, errors, and retry details.
+
+Guard before an effectful request
+1. Verify that the target is the named lab ticket and the approval covers this proposal.
+2. Atomically reserve the operation key in a shared record that rejects a second creation of the same key. Allowed record states: reserved, outcome-unknown, applied, recovered. An existing key produces duplicate-blocked, with no target write. A per-run variable or a read-then-write spreadsheet check is not an adequate shared guard.
+3. Immediately before the write, compare the target value and available revision with the recorded starting state. Stop on a mismatch.
+4. Record the run identifier against the operation key and preserve the operation record after recovery.
+
+Retry limit
+Effectful write: zero automatic retries. Where the action supports a configurable retry policy, select no retry for that write. Do not resubmit the workflow to clear a failed status. A later controlled attempt requires reconciliation of the first attempt, a fresh decision, and the same operation key. If the target or audit trail cannot resolve an ambiguous outcome, stop for manual review.
+
+Diagnosis after a timeout
+Mark A outcome-unknown, not failed-with-no-effect. Compare B's case, target, proposal, and key with A; block B if the key matches. Read the ticket and its change record.
+- routing=manual with no observed write: investigate audit completeness before deciding that no effect occurred.
+- routing=review with a trustworthy write record linked to A: record that A changed the target despite its timeout.
+- routing=review without a trustworthy link to A: keep the outcome unresolved; send no further automated write.
+Record the source and time of every observation.
+
+Guarded recovery, only after a verified lab change
+1. Confirm the target is lab-ticket-017 and recovery is authorized.
+2. Confirm routing=review and that the current revision matches A's recorded post-change revision. Stop if a later edit or any mismatch appears.
+3. Restore routing=manual using a conditional update that rejects an intervening edit, if the target supports one. Otherwise use an exclusive, controlled recovery procedure with a fresh pre-write read; do not treat an unconditional update as equivalent protection.
+4. Read the ticket again. Record its restored routing value, new revision, observation time, and audit source.
+5. If the guard or final read fails, record the current state as unresolved and assign follow-up. Never overwrite an unexplained change.
+
+EXPECTED RECORD — NOT EXECUTED
+Case and operation key: [record]
+Approval reference: [record]
+Recovery-authority reference: [record]
+Attempt A run identifier, action, times, status, retry history, request identity: [record]
+Attempt B run identifier, if any, and duplicate-blocked decision: [record]
+Before value, revision, audit source, observation time: [record]
+Changed value, revision, linked write evidence, observation time: [record]
+Recovery guard and conditional-write evidence: [record]
+Restored value, new revision, final-read source and time: [record]
+Outcome: pending verification
+If verified, record verified restored without erasing A's timeout. Otherwise record unresolved, current target state, and follow-up owner.
+
+Decision check
+Same operation key -> block another send and inspect the existing operation.
+Unknown effect -> reconcile before any new decision.
+Verified change with no intervening edit -> guarded recovery and verification.
+Different target, mismatched approval, incomplete audit, or unexpected revision -> stop and record unresolved.
+
+Verified course plan date: 2026-11-04

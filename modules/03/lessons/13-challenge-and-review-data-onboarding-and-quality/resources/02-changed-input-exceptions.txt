@@ -1,0 +1,18 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 13: Challenge and review: Data onboarding and quality
+Resource: changed-input-exceptions.txt
+Purpose: A filled reconciliation record that preserves both supported adjustments and the unresolved missing event.
+
+Dataset: controlled authentication fixture
+Fixture date and timezone: 2026-10-20, UTC
+Expected inventory: 4 event IDs, evt-101 through evt-104
+Observed raw input: 4 rows; 3 distinct event IDs
+Checks retained: raw rows; totals; duplicate-field comparison; expected-ID comparison; checked-view reconciliation
+
+evt-101 | batch-A | Expected 10:00 | Observed 10:00 | ref-101 | Match; no adjustment.
+evt-102 | batch-A | Expected 10:05 | Two raw copies, both 10:05, both ref-102; source time, arrival time, and batch also agree | Count once by event ID in this fixture's checked view; retain both raw copies and Copies=2.
+evt-103 | batch-B | Expected 10:10 | Stored time 11:10; retained source event time 10:10; arrival 11:12; ref-103 | Use the attributable source event time as CheckedTime in this fixture; preserve the stored time. The cause of the one-hour stored-time difference is not established. Arrival is 62 minutes after the source event time.
+evt-104 | batch-B | Expected 10:15 | No observed row or source reference | Missing; do not create a replacement from the inventory. Seek an attributable source record and rerun reconciliation if obtained. Cause remains open.
+
+Reconciled status: 3 of 4 expected event IDs have supported checked times. The missing fourth event remains an explicit exception. Preserve the raw fixture, query used, and this decision record together.
+
+Verified course plan date: 2026-11-04

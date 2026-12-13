@@ -1,0 +1,41 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 40: Approval gates
+Resource: approval-gate.txt
+Purpose: A filled synthetic approval-gate definition with decision fields and three safe fixture checks.
+
+Request ID: APR-042-1
+Incident ID: LAB-042
+Proposed action: Add tag
+Exact tag: Approval-Test
+Target: synthetic incident LAB-042
+Reason: Mark the controlled case for a response exercise
+Assigned approver: named lab approver from the case plan
+Requester: case analyst; cannot self-approve
+Identity check: attribute response to assigned approver before accepting it
+Expires: 2026-11-05 18:00 UTC
+Request contents: APR-042-1; LAB-042; add Approval-Test tag to synthetic incident LAB-042; mark controlled case for response exercise; expires 2026-11-05 18:00 UTC
+Choices: Approve | Reject
+
+Approved path: verified assigned approver + Approve + matching request/action/target + response before expiry -> record Approved; target change authorized, not executed in this exercise
+Denied path: verified Reject -> record Denied and stop; no target change
+A new proposal requires a new request ID
+Unanswered path: no valid response by expiry -> record Expired unanswered and stop; no target change
+Late reply: record against closed request; do not reopen authorization
+Unattributed response or waiting-action failure: no authorization; no target change
+
+Decision record: request ID | incident ID | action and target | assigned approver | verified responder | response | response time UTC | expiry UTC | final outcome | target change authorized? | request text
+
+Fixture A: APR-042-1 | assigned approver verified | Approve | 2026-11-05 17:40 UTC | matching action and target
+Expected: Approved | target change authorized, not executed
+Fixture B: APR-042-1 | assigned approver verified | Reject | 2026-11-05 17:45 UTC | matching action and target
+Expected: Denied | target changes: 0 | stop
+Fixture C: APR-042-1 | responder: blank | response: blank | expiry 2026-11-05 18:00 UTC
+Expected: Expired unanswered | target changes: 0 | stop
+Late message at 2026-11-05 18:07 UTC: record only; no authorization
+Wrong responder: no authorization
+
+Microsoft Sentinel automation rule -> playbook in Azure Logic Apps
+Office 365 Outlook: Send approval email -> SelectedOption
+Condition: SelectedOption equals Approve AND all gate checks pass
+All other outcomes -> decision record and stop; no target change
+
+Verified course plan date: 2026-11-04

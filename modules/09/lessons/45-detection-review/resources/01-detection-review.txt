@@ -1,0 +1,61 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 45: Detection review
+Resource: detection-review.txt
+Purpose: A worked synthetic test record and a reusable detection-review section. Expected decisions are derived from the example’s stated conditions; they are not live Microsoft Sentinel results.
+
+Synthetic detection review — worked example
+Expected decisions below are not live Sentinel alerts.
+All times are UTC. Case labels and context are supplied for this exercise.
+
+Rule snapshot
+Earlier version: three failures, then a success, same source IP, within 15 minutes
+Final version: three failures, then a success, same account and source IP, within 15 minutes
+Run every: 5 minutes
+Look back: 20 minutes
+Source event IDs are local references for checking this worked example.
+
+Controlled sample record
+Setup = supplied events. Exercise label = supplied context. Expected decision = result of applying the stated example conditions, not an executed rule run.
+
+P01 | Exercise label: concerning simulated sequence
+Events: P01-F1 09:00 failure; P01-F2 09:03 failure; P01-F3 09:06 failure; P01-S1 09:08 success. All account alex; all source IP 192.0.2.10; all arrive by 09:09.
+Earlier expected: match | Final expected: match
+
+N01 | Exercise label: benign shared-IP control
+Events: N01-F1 10:00 failure; N01-F2 10:02 failure; N01-F3 10:04 failure. Account kai, source IP 192.0.2.20. N01-S1 10:06 success, account mara, source IP 192.0.2.20. All arrive by 10:07.
+Earlier expected: match | Final expected: non-match
+
+N02 | Exercise label: benign password recovery, supplied exercise context
+Events: N02-F1 11:00 failure; N02-F2 11:02 failure; N02-F3 11:04 failure; N02-S1 11:06 success. All account lee; all source IP 192.0.2.30; all arrive by 11:07.
+Earlier expected: match | Final expected: match
+
+M01 | Exercise label: concerning simulated sequence with a source-IP change
+Events: M01-F1 12:00 failure; M01-F2 12:02 failure; M01-F3 12:04 failure. Account sam, source IP 192.0.2.40. M01-S1 12:06 success, account sam, source IP 192.0.2.41. All arrive by 12:07.
+Earlier expected: non-match | Final expected: non-match
+
+L01 | Exercise label: concerning simulated sequence with delayed arrival
+Events: L01-F1 13:00 failure; L01-F2 13:02 failure; L01-F3 13:04 failure; all arrive by 13:05. L01-S1 13:06 success, arrives 13:35. All account robin; all source IP 192.0.2.50.
+Earlier expected under illustrated event-time window: miss | Final expected under illustrated event-time window: miss
+Timing qualification: at 13:35, the events from 13:00–13:06 are older than the stated 20-minute event-time lookback. This is a worked timing case, not a record of a Sentinel execution.
+
+Review fields — fill these while following the lesson
+Tuning decision:
+Residual blind spots:
+Tests still needed:
+Scope of conclusion:
+
+For your own rule
+Rule name and saved version:
+Rule query or definition reference:
+Run frequency and lookback:
+Test record location and test date:
+Positive case ID, source event IDs, expected outcome, recorded outcome:
+Benign-control case ID, source event IDs, expected outcome, recorded outcome:
+Missed or ambiguous case ID, source event IDs, expected outcome, recorded outcome:
+Reason for each tuning choice and the cases supporting it:
+Remaining matched benign cases:
+Remaining misses and missing telemetry:
+Event-time and arrival-time qualification:
+Consecutive-run or duplicate-alert test result, or test still needed:
+Bounded conclusion:
+
+Verified course plan date: 2026-11-04

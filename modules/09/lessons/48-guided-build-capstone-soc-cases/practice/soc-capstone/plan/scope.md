@@ -1,0 +1,6 @@
+# Controlled scope
+Question: Which supplied failure-failure-success authentication sequences have a matching subsequent endpoint process observation, and does a ticket-bound maintenance record change their disposition?
+Inventory: six authentication rows A01–A06; two endpoint rows E01–E02; one maintenance row M01; two simulated response rows R01–R02. Event times are UTC. Source IDs are unique within this inventory.
+Visibility: the endpoint fixture has no source IP or command line; the authentication fixture has no process details. The maintenance row is supplied context, not an original authentication or endpoint event. No independent ticket validation, data-transfer evidence, or production incident record is supplied.
+Access and costs: local files and a Python standard-library check suffice. Optional execution of the self-contained query in an authorized Sentinel query editor uses inline fixture data. This package does not require enabling connectors, ingesting files, creating a scheduled rule, or running a playbook. Review your own workspace permissions and cost limits before substituting real data.
+Handling: retain only synthetic records in the shared package. Review all replacements for secrets and personal data before handover.

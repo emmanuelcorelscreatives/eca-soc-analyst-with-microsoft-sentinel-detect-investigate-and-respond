@@ -1,0 +1,30 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 26: Triage
+Resource: triage-worksheet.txt
+Purpose: Reusable fields for recording initial scope, severity reasoning, evidence confidence, and uncertainty.
+
+INITIAL TRIAGE NOTE
+Incident:
+Alert:
+Alert claim:
+Alert severity:
+
+Initial scope — list only objects and events supported by the supplied record:
+Observed event window and timezone:
+Alert creation time and timezone:
+Source event IDs and recorded outcomes:
+Scope boundary — what has not been assessed:
+
+Provisional case severity:
+Reason, including relevant business context and source:
+Conditions that would prompt reassessment:
+
+Evidence confidence in specifically named observations:
+Supporting event IDs or source records:
+Evidence confidence in suspected unauthorized activity:
+Why confidence differs, if applicable:
+
+Open questions for investigation:
+Sources used for this note:
+
+
+Verified course plan date: 2026-11-04

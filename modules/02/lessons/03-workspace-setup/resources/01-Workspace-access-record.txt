@@ -1,0 +1,49 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 3: Workspace setup
+Resource: Workspace access record
+Purpose: Record the actual training environment, read-only access checks, and task-specific permissions still needing confirmation.
+
+WORKSPACE ACCESS RECORD
+Checked on (date, time, timezone):
+Authorized organizational account (identifier approved for this record):
+Directory or tenant confirmed from signed-in session:
+Defender portal workspace name:
+Defender workspace visible? observed / blocked / not tested:
+Azure subscription name or ID:
+Resource group:
+Log Analytics workspace name:
+Workspace ID (if permitted to retain):
+Region:
+Workspace access control mode:
+Defender and Azure workspace details agree? observed / discrepancy / not tested:
+
+MY AZURE ACCESS — copy observed assignments, not expected roles
+Workspace scope — role; active or eligible; direct or inherited; observed at:
+Resource-group scope — role; active or eligible; direct or inherited; observed at:
+Access check unavailable or unclear? Describe screen and message without secrets:
+
+TASK CHECKS — use observed / blocked / not tested, and note what was actually seen
+Defender portal sign-in and directory:
+Settings > Microsoft Sentinel > Workspaces:
+Azure Log Analytics workspace Overview:
+Incidents page; approved incident readable, if available:
+Incident management permission (do not test by changing a case):
+Analytics page visible:
+Rule editing authorized and tested:
+Data connectors page visible; workspace in context:
+Advanced hunting opens; scope shown:
+Specific log-table read permission:
+
+ACCESS REQUEST PLAN — candidate permission is not an observed assignment
+Read Sentinel resources and run interactive workspace queries: discuss Microsoft Sentinel Reader; requested scope; approver; status:
+Manage controlled incidents: discuss Microsoft Sentinel Responder; requested scope; approver; status:
+Create or edit controlled analytics content: discuss Microsoft Sentinel Contributor; requested scope; approver; status:
+Onboard an approved source: confirm workspace write permission and that source's additional requirements; requested scope; approver; status:
+Use lab playbooks: confirm separate playbook-resource permissions with the owner; requested scope; approver; status:
+
+Blocker or unresolved mismatch:
+Exact screen and observed message, without credentials or case data:
+Owner or administrator to contact:
+Decision for checked read-only tasks: ready / blocked / not tested:
+Planned change permissions still requiring authorized confirmation:
+
+Verified course plan date: 2026-11-04

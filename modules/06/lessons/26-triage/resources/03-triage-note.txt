@@ -1,0 +1,34 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 26: Triage
+Resource: triage-note.txt
+Purpose: Completed example showing a provisional decision without treating an alert as a final finding.
+
+INITIAL TRIAGE NOTE — SYNTHETIC CASE
+Incident: 26-014
+Alert: AL-17
+Alert claim: Failed sign-in followed by success
+Alert severity: Medium
+
+Initial scope: 1 listed account; 1 listed source address; 1 listed application; 2 supplied sign-in events; 1 associated alert.
+Current scope is limited to the two supplied authentication events for ops-review@training.example against finance-admin from 198.51.100.24.
+Other attempts, accounts, addresses, and post-sign-in actions have not been assessed.
+Observed event window: 2026-10-21 14:02–14:06 UTC
+Alert created: 2026-10-21 14:09 UTC
+EVT-201: Failed sign-in at 2026-10-21 14:02 UTC.
+EVT-202: Successful sign-in at 2026-10-21 14:06 UTC.
+
+Provisional case severity: High
+Reason: Successful sign-in to a high-impact application from an address not listed in the approved test-egress list; authorization and subsequent activity unknown.
+Reassess if: the sign-in is confirmed as an approved exercise, or reliable records show sensitive administrative activity after sign-in.
+
+Evidence confidence in listed authentication outcomes: High — EVT-201 and EVT-202 record the failure and success.
+Evidence confidence that activity was unauthorized: Low — operator, authorization, list completeness, and subsequent actions are unknown.
+
+Open questions:
+Was the successful sign-in expected for this account and application?
+Is 198.51.100.24 an authorized egress address missing from the supplied list?
+Are there relevant records outside the two-event sample?
+Was there application activity after the successful sign-in?
+
+Sources: EVT-201; EVT-202; training asset inventory; approved test-egress list.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,33 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 25: Challenge and review: Detection engineering
+Resource: Changed-fixture detection decision record
+Purpose: Retain both case-by-case test results and the reason for accepting or qualifying the rule change.
+
+Rule purpose: Three failed sign-ins followed by success for one account within ten minutes.
+Test input: Twelve synthetic rows, P01–P04, B01–B04, R01–R04, as written in Changed-fixture detection queries.
+Time basis: EventTime values in UTC; ten-minute interval ending at each success.
+Expected by controlled case description:
+- P04: intended same-source match; supporting failures P01, P02, P03.
+- B04: benign lookalike; expected nonmatch for a same-source rule; preceding failures B01, B02, B03 have a different source address.
+- R04: rotating-source changed positive sample; expected match for the broader failure-then-success behavior; supporting failures R01, R02, R03.
+
+Baseline query version or saved copy: ______
+Baseline run date/time and workspace, if applicable: ______
+Baseline observed SuccessIds and FailureIds: ______
+Baseline B04 comparison with expectation: ______
+Revised query version or saved copy: ______
+Exact change: add | where FailureIP == SuccessIP before summarize.
+Revised run date/time and workspace, if applicable: ______
+Revised observed SuccessIds and FailureIds: ______
+Revised comparison for P04: ______
+Revised comparison for B04: ______
+Revised comparison for R04: ______
+Decision: Adopt the same-source condition for this lab rule if the recorded run supports the expected behavior; it removes B04 but misses source-rotation case R04.
+Residual limitation: A shared visible IP address does not establish one actor; rotating source addresses can defeat this same-source condition. A match is evidence of a pattern, not confirmation of compromise.
+Scheduled-rule comparison, if performed: actual source-address field meanings ______; schedule ______; alert threshold ______; entity mappings ______; change saved or left unchanged ______.
+Independent B04 address-change prediction: ______
+Independent run observation and supporting IDs: ______
+Original fixture restored: ______
+
+Microsoft distinguishes testing a query in Logs from configuring a scheduled analytics rule and provides a results simulation for rule settings. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/sentinel/scheduled-rules-overview?utm_source=openai))
+
+Verified course plan date: 2026-11-04

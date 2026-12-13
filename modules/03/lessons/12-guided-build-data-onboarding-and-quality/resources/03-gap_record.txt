@@ -1,0 +1,38 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 12: Guided build: Data onboarding and quality
+Resource: gap_record.txt
+Purpose: Record route, input, observed checks and unresolved collection gaps without inventing a successful load.
+
+Controlled data-load record
+
+Workspace name and region:
+Table: SocLabEvents_CL
+RunId (from inventory.json):
+Fixture file: fixture.json
+Fixture SHA-256 (from inventory.json):
+DCE name and Logs ingestion URI:
+DCR name and immutable ID:
+Incoming stream name:
+Application identifier, never secret:
+Transformation: source | extend TimeGenerated = todatetime(EventTime)
+Upload submission time UTC (if applicable):
+Upload call outcome or exact error:
+Logs query time UTC:
+
+Expected inventory: 4 unique EventIds; auth 2; endpoint 2. Copy each EventId, Source and EventTime from inventory.json here before assessing observed rows:
+1.
+2.
+3.
+4.
+
+Schema check — expected: TimeGenerated is datetime; EventId, RunId, Source, Actor, Host and EventTime are present. Observed:
+Counts check — expected: auth 2; endpoint 2; total 4; incomplete 0; timestamp mismatches 0. Observed:
+Rows check — expected: each listed EventId appears with its listed Source and UTC EventTime, and TimeGenerated matches that event time. Observed:
+Duplicate check — expected: no EventId with Copies other than 1. Observed:
+
+Gap or uncertainty, including an empty or delayed query result:
+Check performed to distinguish route error, absent data and time-range exclusion:
+Disposition: pass only if every expected record and check agrees; otherwise gap
+Saved query text and result location:
+
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,70 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 13: Challenge and review: Data onboarding and quality
+Resource: changed-input-reconciliation.kql
+Purpose: Self-contained controlled fixture and runnable query endings for checking counts, identifiers, timestamps, safe adjustments, and the remaining gap.
+
+Paste SHARED SETUP into the query editor. Append exactly ONE ending at a time, then run the resulting query. The fixture is defined inside the query; it does not ingest workspace data. Times are UTC.
+
+SHARED SETUP
+let Expected = datatable(EventId:string, ExpectedTime:datetime, Batch:string)
+[
+    'evt-101', datetime(2026-10-20T10:00:00Z), 'batch-A',
+    'evt-102', datetime(2026-10-20T10:05:00Z), 'batch-A',
+    'evt-103', datetime(2026-10-20T10:10:00Z), 'batch-B',
+    'evt-104', datetime(2026-10-20T10:15:00Z), 'batch-B'
+];
+let Observed = datatable(EventId:string, TimeGenerated:datetime, SourceEventTime:datetime, ArrivalTime:datetime, Batch:string, SourceRef:string)
+[
+    'evt-101', datetime(2026-10-20T10:00:00Z), datetime(2026-10-20T10:00:00Z), datetime(2026-10-20T10:02:00Z), 'batch-A', 'ref-101',
+    'evt-102', datetime(2026-10-20T10:05:00Z), datetime(2026-10-20T10:05:00Z), datetime(2026-10-20T10:07:00Z), 'batch-A', 'ref-102',
+    'evt-102', datetime(2026-10-20T10:05:00Z), datetime(2026-10-20T10:05:00Z), datetime(2026-10-20T10:07:00Z), 'batch-A', 'ref-102',
+    'evt-103', datetime(2026-10-20T11:10:00Z), datetime(2026-10-20T10:10:00Z), datetime(2026-10-20T11:12:00Z), 'batch-B', 'ref-103'
+];
+
+TOTALS
+Expected
+| summarize Rows=count(), Earliest=min(ExpectedTime), Latest=max(ExpectedTime)
+| extend Dataset='Expected'
+| union (Observed
+    | summarize Rows=count(), Earliest=min(TimeGenerated), Latest=max(TimeGenerated)
+    | extend Dataset='Observed')
+| project Dataset, Rows, Earliest, Latest
+
+RAW ROWS
+Observed
+| sort by EventId asc, ArrivalTime asc
+
+DUPLICATE CHECK
+Observed
+| summarize Copies=count(), StoredVersions=dcount(TimeGenerated), SourceVersions=dcount(SourceEventTime), ArrivalVersions=dcount(ArrivalTime), RefVersions=dcount(SourceRef), BatchVersions=dcount(Batch) by EventId
+| where Copies > 1
+| sort by EventId asc
+
+INVENTORY COMPARISON
+let ById = Observed
+    | summarize Copies=count(), StoredTime=min(TimeGenerated), SourceTime=min(SourceEventTime), Arrival=min(ArrivalTime), SourceRef=min(SourceRef) by EventId;
+Expected
+| join kind=leftouter (ById) on EventId
+| extend Finding=case(isnull(Copies), 'MISSING', Copies > 1, 'DUPLICATE', StoredTime != ExpectedTime, 'TIME_MISMATCH', 'MATCH')
+| project EventId, Batch, ExpectedTime, Copies, StoredTime, SourceTime, Arrival, SourceRef, Finding
+| sort by EventId asc
+
+CHECKED VIEW
+Observed
+| summarize Copies=count(), TimeGenerated=min(TimeGenerated), SourceEventTime=min(SourceEventTime), ArrivalTime=min(ArrivalTime), SourceRef=min(SourceRef) by EventId
+| extend CheckedTime=iff(EventId == 'evt-103' and SourceRef == 'ref-103', SourceEventTime, TimeGenerated)
+| project EventId, CheckedTime, Copies, TimeGenerated, SourceEventTime, ArrivalTime, SourceRef
+| sort by EventId asc
+
+FINAL RECONCILIATION
+let Checked = Observed
+    | summarize Copies=count(), TimeGenerated=min(TimeGenerated), SourceEventTime=min(SourceEventTime), ArrivalTime=min(ArrivalTime), SourceRef=min(SourceRef) by EventId
+    | extend CheckedTime=iff(EventId == 'evt-103' and SourceRef == 'ref-103', SourceEventTime, TimeGenerated);
+Expected
+| join kind=leftouter (Checked) on EventId
+| extend Check=case(isnull(Copies), 'MISSING', CheckedTime != ExpectedTime, 'TIME_MISMATCH', 'MATCH')
+| project EventId, Batch, ExpectedTime, Copies, CheckedTime, TimeGenerated, SourceEventTime, ArrivalTime, SourceRef, Check
+| sort by EventId asc
+
+These checked-view endings are valid for this controlled fixture after inspecting the duplicate rows and the retained source time. Do not apply the grouping or timestamp choice to different data without making those checks again.
+
+Verified course plan date: 2026-11-04

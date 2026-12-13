@@ -1,0 +1,31 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 46: Incident report
+Resource: case-046-report.txt
+Purpose: Completed example of a bounded incident report.
+
+Case: LAB-046
+Scope: maya.chen@example.com; LAB-WS-07; supplied records covering 2026-10-15, 09:00–09:30 UTC.
+
+Finding
+A failed sign-in was followed by a successful sign-in for maya.chen@example.com on LAB-WS-07; a PowerShell process started on that device under the same account about four minutes later. A support check was scheduled during this period. Authorization and the relationship between these events remain unresolved.
+
+Evidence
+- identity-fixture.csv, A-201, 2026-10-15 09:12:04 UTC: failed sign-in for maya.chen@example.com on LAB-WS-07.
+- identity-fixture.csv, A-202, 2026-10-15 09:13:20 UTC: successful sign-in for the same account and device.
+- endpoint-fixture.csv, E-310, 2026-10-15 09:17:05 UTC: powershell.exe process start under the same account on that device; command line and parent process not supplied.
+- changes-fixture.csv, M-010: support check scheduled for LAB-WS-07 from 09:00 to 09:30 UTC; operator not listed.
+
+Impact
+Observed activity: one successful sign-in and one PowerShell process start for the account and device in scope. Confirmed adverse impact: none established by these records. The available extracts do not establish what the process did, whether data was accessed, or whether the sign-in was unauthorized.
+
+Confidence and limits
+High confidence in the listed observations as represented in the supplied records. Low confidence that the sign-in caused the process start or that the activity was authorized. Scheduled maintenance is a plausible explanation, not verified attribution. The listed extracts do not establish activity outside their stated scope.
+
+Disposition
+Suspicious; authorization unresolved.
+
+Recommendations
+1. Ask the account owner and scheduled maintenance owner whether they performed or authorized this activity; record each answer and when it was obtained.
+2. Review available authentication context for A-202 and endpoint context for E-310, including command line, parent process, and subsequent activity.
+3. If new evidence indicates unauthorized access or harmful follow-on activity, escalate through the case response process and reassess scope and impact. Assign owners to these steps when the team takes the case forward.
+
+Verified course plan date: 2026-11-04

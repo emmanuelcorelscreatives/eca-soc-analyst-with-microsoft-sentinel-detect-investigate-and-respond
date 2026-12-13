@@ -1,0 +1,27 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 32: Hypothesis
+Resource: bounded-hunt-checklist.txt
+Purpose: Provides a quick quality check before a hunt hypothesis is recorded or handed to another analyst.
+
+BOUNDED HUNT QUALITY CHECK
+
+[ ] The question describes observable behavior rather than an assumed conclusion.
+[ ] The overall start and end timestamps are absolute and include the timezone.
+[ ] The question can be tested using the named available sources.
+[ ] Required tables and matching fields are identified.
+[ ] Numeric thresholds are explicit.
+[ ] Event order is explicit.
+[ ] Relationship windows are explicit.
+[ ] Duplicate events cannot inflate the threshold.
+[ ] Supporting evidence retains source identifiers.
+[ ] Strengthening criteria define a complete qualifying match.
+[ ] Weakening criteria define meaningful partial or failed matches.
+[ ] Missing events are distinguished from missing source coverage.
+[ ] One stop condition covers a strengthened hypothesis.
+[ ] One stop condition covers a weakened hypothesis for the defined dataset.
+[ ] One stop condition covers an inconclusive result caused by insufficient visibility.
+[ ] Known blind spots are recorded.
+[ ] The conclusion limit prevents claims of intent or attribution that the evidence cannot support.
+[ ] Microsoft Sentinel hunt status remains New until work begins.
+[ ] Hypothesis state remains Unknown until the evidence criteria have actually been tested.
+
+Verified course plan date: 2026-11-04

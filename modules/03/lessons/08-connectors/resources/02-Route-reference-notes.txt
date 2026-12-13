@@ -1,0 +1,12 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 8: Connectors
+Resource: Route reference notes
+Purpose: Provide factual checkpoints for the worksheet’s example routes.
+
+For a live Microsoft Entra sign-in feed, check the connector’s sign-in licensing, workspace and tenant roles, diagnostic-settings access, and SigninLogs destination. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/sentinel/connect-azure-active-directory))
+For Windows Security events, check the machine scope, agent and data collection rule, Azure Arc requirement where applicable, and the difference between SecurityEvent and WindowsEvent destinations. ([learn.microsoft.com](https://learn.microsoft.com/azure/sentinel/connect-services-windows-based))
+For a live Syslog sender, check the Linux origin or forwarder, agent, data collection rule, and device forwarding. ([learn.microsoft.com](https://learn.microsoft.com/azure/sentinel/cef-syslog-ama-overview))
+For a synthetic-file import, check the Logs Ingestion API’s table, data collection rule, application identity, and Monitoring Metrics Publisher assignment on the rule; a suitable rule can expose its own ingestion endpoint. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview))
+In the Microsoft Defender portal, inspect a connector under Microsoft Sentinel > Configuration > Data connectors and read its prerequisites before configuration. ([learn.microsoft.com](https://learn.microsoft.com/azure/sentinel/microsoft-sentinel-defender-portal?utm_source=openai))
+Compare event volume, tier, and retention with the lab budget; raw-log ingestion and extended retention can carry charges. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/sentinel/billing))
+
+Verified course plan date: 2026-11-04

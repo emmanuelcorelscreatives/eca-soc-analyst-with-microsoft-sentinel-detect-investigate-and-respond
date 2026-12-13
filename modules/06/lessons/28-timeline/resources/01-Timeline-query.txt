@@ -1,0 +1,18 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 28: Timeline
+Resource: Timeline query
+Purpose: Copyable synthetic authentication-and-host query for comparing recorded event order with arrival order.
+
+let AuthFixture = datatable(EventTime:datetime, ArrivalTime:datetime, Source:string, SourceEventId:string, Account:string, Device:string, IPAddress:string, Activity:string, TimeQualification:string) [
+    datetime(2025-03-14T09:01:00Z), datetime(2025-03-14T09:02:00Z), "AuthFixture", "AUTH-101", "case.user@example.com", "LAB-HOST-01", "192.0.2.24", "Sign-in failed", "UTC recorded",
+    datetime(2025-03-14T09:04:00Z), datetime(2025-03-14T09:12:00Z), "AuthFixture", "AUTH-102", "case.user@example.com", "LAB-HOST-01", "192.0.2.24", "Sign-in succeeded", "UTC recorded"
+];
+let HostFixture = datatable(EventTime:datetime, ArrivalTime:datetime, Source:string, SourceEventId:string, Account:string, Device:string, IPAddress:string, Activity:string, TimeQualification:string) [
+    datetime(2025-03-14T09:05:00Z), datetime(2025-03-14T09:06:00Z), "HostFixture", "HOST-201", "case.user@example.com", "LAB-HOST-01", "", "powershell.exe started", "UTC; possible host clock offset +/-2 min",
+    datetime(2025-03-14T09:08:00Z), datetime(2025-03-14T09:09:00Z), "HostFixture", "HOST-202", "case.user@example.com", "LAB-HOST-01", "", "notepad.exe started", "UTC; possible host clock offset +/-2 min"
+];
+union AuthFixture, HostFixture
+| extend DelayMinutes = (ArrivalTime - EventTime) / 1m
+| project EventTime, ArrivalTime, DelayMinutes, Source, SourceEventId, Activity, Account, Device, IPAddress, TimeQualification
+| sort by EventTime asc, SourceEventId asc
+
+Verified course plan date: 2026-11-04

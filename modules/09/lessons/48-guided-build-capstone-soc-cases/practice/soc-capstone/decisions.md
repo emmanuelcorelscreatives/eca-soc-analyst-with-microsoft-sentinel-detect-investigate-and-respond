@@ -1,0 +1,4 @@
+# Decision record
+D01: Initial negative test, with maintenance_exclusion=false and ApplyMaintenanceException=false: fixture candidates C-01 and C-02 are both retained. This does not meet the expected retained set [C-01]. Preserve C-02 and its source IDs as the benign control.
+D02: Set both switches to true. Exclude only a candidate covered from first authentication event through endpoint event by a nonempty ticket for the same account and host. Expected candidates remain C-01 and C-02; expected retained set is C-01. Run the verifier twice on unchanged saved files and record actual results in the handover before claiming completion.
+Residual risk: inaccurate or stale ticket context could conceal a concerning match. This narrow exception is not a general allowlist and must be revisited against real source quality before deployment.

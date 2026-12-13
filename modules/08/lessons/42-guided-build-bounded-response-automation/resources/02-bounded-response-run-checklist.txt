@@ -1,0 +1,16 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 42: Guided build: Bounded response automation
+Resource: bounded-response-run-checklist
+Purpose: Provide a short execution-order check without substituting expected outcomes for observations.
+
+1. Confirm the designated test incident and its full resource ID against the lab plan.
+2. Inspect its activity log for an existing matching comment; stop if one is present.
+3. Complete the SIMULATED PROPOSAL fields; leave approval and results blank.
+4. Confirm the saved playbook nests the sole comment action inside both the target-match and Approve True branches.
+5. Confirm the approved mailbox, connector permissions, and authorization for a live lab run. Otherwise classify the action as simulated.
+6. If authorized, start the reserved playbook once from the designated incident.
+7. Record the approver’s explicit decision and independent approval-record reference.
+8. Inspect the specific Logic Apps run and its target, approval, and comment-action steps. Do not infer a write from overall run status.
+9. Inspect the designated incident’s activity log for exactly one new matching comment.
+10. Keep actual run and comment IDs, before-and-after observations, approval record, and reversal-plan reference together. Classify unconfirmed results as unresolved.
+
+Verified course plan date: 2026-11-04

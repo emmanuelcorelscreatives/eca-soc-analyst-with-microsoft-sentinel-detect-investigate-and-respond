@@ -1,0 +1,59 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 4: Data costs
+Resource: lab-cost-plan.txt
+Purpose: Record a lab-specific ingestion estimate, checked billing settings, retention decision, spending limit, and stop conditions.
+
+LAB COST PLAN
+Checked date: [enter date]
+Subscription and currency: [enter]
+Resource group and scope: [enter; dedicated or shared]
+Log Analytics workspace and Azure region: [enter]
+Spending owner and alert recipient: [enter]
+
+FIXTURE ESTIMATE — replace example inputs with your measured fixture
+Event count: 2,400 example events
+Average source-file event size: 1,500 example bytes
+One copy: 2,400 × 1,500 = 3,600,000 bytes = 0.0036 GB
+Planned imports: 3; estimated source-file total: 0.0108 GB
+Planning margin: 2×; working volume estimate: 0.0216 GB
+Measured billable ingestion: [enter after activity; do not substitute file size]
+Unrelated workspace ingestion or baseline: [enter]
+
+CHECKED BILLING SETTINGS
+Microsoft Sentinel current tier: [enter]
+Applicable effective ingestion price and currency per GB: [enter]
+Trial or benefit, limits, and expiry, if applicable: [enter]
+Estimated ingestion amount: 0.0216 GB × [verified effective price per GB] = [calculate]
+Existing spend at selected budget scope and checked date: [enter]
+
+RETENTION DECISION
+Workspace default Analytics retention: [enter observed days]
+Relevant table Analytics retention: [enter observed setting for each table]
+Relevant table Total retention: [enter observed setting for each table]
+Example planned maximum: no Analytics extension beyond 90 days; no additional long-term retention
+Any proposed exception, estimated charge, and approver: [enter before changing]
+
+VOLUME GUARDRAILS — example decisions, not Azure product limits
+Review at 0.025 GB cumulative measured lab ingestion.
+Pause imports at 0.03 GB measured lab ingestion in one day.
+Stop pending approval at 0.04 GB cumulative measured lab ingestion.
+If only shared-workspace totals are available, investigate their source before attributing them to the lab.
+Daily Cap existing state: [enter observed state; no change planned]
+
+SPENDING GUARDRAILS — example for a dedicated lab resource group
+Monthly budget ceiling: 20 USD, subject to spending-owner approval.
+At 50% actual cost (10 USD): notify owner; review charges.
+At 75% actual cost (15 USD): pause new lab activity; require approval to continue.
+Budget scope, recipient, and saved-alert status: [enter actual values]
+Before each import and after each session: check Cost analysis at the selected scope and workspace ingestion usage.
+A budget alert is a notification, not an automatic spending shutoff.
+
+OPTIONAL HOSTED AUTOMATION
+Logic Apps playbooks: 0 authorized hosted runs; no deployment for this stage.
+Before any later approval, record target scope, expected runs, pricing model, separate spending limit, and approver: [enter]
+
+STOP-AND-REVIEW OWNER: [enter]
+Approval to exceed a threshold: [enter decision and date before resuming]
+
+Source grounding for the worksheet’s Azure billing, retention, cap, budget, and playbook behavior: ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/sentinel/billing?utm_source=openai))
+
+Verified course plan date: 2026-11-04

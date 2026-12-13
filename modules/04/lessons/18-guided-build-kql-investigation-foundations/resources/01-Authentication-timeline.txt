@@ -1,0 +1,30 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 18: Guided build: KQL investigation foundations
+Resource: Authentication timeline
+Purpose: A self-contained, copyable Kusto query using an inline fixture, fixed inputs, projected source references, and stable ordering. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/datatableoperator?utm_source=openai))
+
+Paste and run this entire query as one query:
+
+let startTime = datetime(2026-10-28T09:00:00Z);
+let endTime = datetime(2026-10-28T09:10:00Z);
+let asOf = datetime(2026-10-28T09:25:00Z);
+let caseUser = "analyst.one@contoso.example";
+let AuthRows = datatable(EventTime:datetime, ArrivedAt:datetime, SourceEventId:string, UserName:string, SourceIp:string, Outcome:string) [
+    datetime(2026-10-28T09:01:00Z), datetime(2026-10-28T09:01:30Z), "A-100", "analyst.one@contoso.example", "192.0.2.10", "Failure",
+    datetime(2026-10-28T09:03:00Z), datetime(2026-10-28T09:03:30Z), "A-101", "analyst.one@contoso.example", "192.0.2.10", "Failure",
+    datetime(2026-10-28T09:05:00Z), datetime(2026-10-28T09:06:00Z), "A-102", "analyst.one@contoso.example", "192.0.2.10", "Success",
+    datetime(2026-10-28T09:08:00Z), datetime(2026-10-28T09:08:10Z), "A-103", "other.user@contoso.example", "192.0.2.20", "Success"
+];
+AuthRows
+| where EventTime >= startTime and EventTime < endTime
+| where ArrivedAt <= asOf
+| where UserName == caseUser
+| project EventTime, ArrivedAt, SourceLabel = "AuthRows", SourceEventId, UserName, SourceIp, Outcome
+| order by EventTime asc, SourceEventId asc
+
+Expected selected source identifiers: A-100, A-101, A-102. To inspect an original row, make a copy of the entire query and replace its final pipeline, beginning with the standalone AuthRows line, with:
+
+AuthRows | where SourceEventId == "A-102"
+
+Keep the definitions above that line. The lookup deliberately returns the unprojected fixture row.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,34 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 29: Disposition
+Resource: case-packets.txt
+Purpose: Four synthetic, source-identified case packets for practicing evidence-based outcomes.
+
+SYNTHETIC TRAINING RECORDS — not live Microsoft Sentinel incidents
+All times below are UTC on 2026-10-14. Names, addresses, alerts, records, and approvals are exercise data.
+
+CASE S-10
+A-10 | Alert | Concerning sign-in pattern for alex@training.example.
+E-12 | Authentication source | 13:01 | Two failed sign-in attempts for alex@training.example from 198.51.100.24. No session ID recorded for these attempts.
+E-11 | Authentication source | 13:04 | Successful sign-in for alex@training.example from 198.51.100.24; session sid-10.
+Available context | No owner confirmation or authorization record for this attempt is supplied. No device record links the failed attempts to sid-10.
+
+CASE C-20
+A-20 | Alert | Concerning mailbox activity for robin@training.example.
+E-21 | Authentication source | 14:01 | Successful sign-in for robin@training.example; session sid-21.
+E-22 | Mailbox audit source | 14:03 | Session sid-21 created a mailbox forwarding rule on robin@training.example.
+R-21 | Controlled change-authorization record | No approved mailbox change for robin@training.example at this time.
+R-22 | Controlled account-owner confirmation | The owner identifies session sid-21 and its mailbox-rule change as unauthorized.
+Available context | No message-delivery record or activity for another account is supplied.
+
+CASE B-30
+A-30 | Alert | Unusual sign-in for taylor@training.example from host LAB-07.
+E-31 | Authentication source | 15:12 | Successful sign-in for taylor@training.example from host LAB-07.
+R-31 | Approved test record | taylor@training.example, host LAB-07, approved test window 15:00–15:30.
+R-32 | Test-operator confirmation | The 15:12 sign-in was part of the approved test.
+Available context | The authorization applies to the described test, account, host, and window; it is not blanket authorization for other activity.
+
+CASE U-40
+A-40 | Alert | High-severity sign-in-pattern alert for morgan@training.example at approximately 16:05.
+G-40 | Collection-gap record | Underlying authentication events for 16:00–16:15 are absent from the supplied record set because collection was missing for that interval.
+Available context | No independent sign-in event or authorization record is supplied for the alert interval.
+
+Verified course plan date: 2026-11-04

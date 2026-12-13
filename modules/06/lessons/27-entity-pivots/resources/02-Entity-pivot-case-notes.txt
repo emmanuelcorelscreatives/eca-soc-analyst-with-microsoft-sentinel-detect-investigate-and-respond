@@ -1,0 +1,20 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 27: Entity pivots
+Resource: Entity pivot case notes
+Purpose: Keep each synthetic relationship, query condition, event reference, and unresolved attribution question together.
+
+File: entity-pivots.txt
+Case seed: A01 (synthetic authentication fixture event)
+Evidence scope: inline AuthFixture and EndpointFixture rows in Entity pivot queries; no ingested source records are asserted.
+Event-time window (UTC): 2026-10-20 09:00:00 inclusive to 2026-10-20 09:35:00 exclusive.
+Query record: preserve the complete starter query and the inserted filter for each Q reference.
+
+Q0 | Window only | EventId: A01, E02, A03, E04, E05, A06, E07 | A08 is outside the selected window.
+Q1 | Account == "alex@contoso.example" | EventId: A01, E02, E05, A06 | Observed: these four rows name the same account; they do not all describe the same action or device.
+Q2 | Device == "LAB-PC-07" | EventId: E02, E05, E07 | Observed: endpoint rows for the same device name include Alex and svc-backup account values. Common human ownership is not established.
+Q3 | Device == "LAB-PC-07" AND Account == "alex@contoso.example" | EventId: E02, E05 | Observed: both values coexist in these two endpoint rows. This does not identify the device behind A01.
+Q4 | IPAddress == "198.51.100.44" AND AddressContext == "Sign-in source" | EventId: A01, A03 | Observed: two authentication rows use this public source address; A01 names Alex, while A03 names Blake. Address ownership and device of origin are unresolved.
+
+Open questions: Which device, if any, can an independent sign-in record associate with A01? Is the public sign-in-source address shared, and by whom? Is LAB-PC-07's displayed name backed by a stable device identifier? Do not assign A01 to LAB-PC-07 or equate Alex with Blake based on these matches.
+Real-case substitution: retain the actual source table, original event or record identifier, event-time field, full query, time boundary, and source-specific meaning of each account, device, and address field.
+
+Verified course plan date: 2026-11-04

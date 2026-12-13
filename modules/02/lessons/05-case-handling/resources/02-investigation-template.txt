@@ -1,0 +1,44 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 5: Case handling
+Resource: investigation-template.txt
+Purpose: A blank case record that links evidence entries, analyst work, access limits, and unanswered questions without preselecting an outcome.
+
+Case ID:
+Related Sentinel incident number if any:
+Record owner:
+Opened at:
+Access marking:
+Storage or sharing restriction:
+
+Initial question or reason for record:
+Scope being considered:
+Scope not yet established:
+
+Evidence index — repeat this entry for each item
+Evidence ID:
+Source and exact locator:
+Event time as shown:
+What this item can establish:
+What this item cannot establish:
+
+Analyst work log — repeat this entry for each note
+Recorded at:
+Action or check:
+Source consulted:
+Observation:
+Interpretation:
+Confidence and reason:
+Next check:
+
+Open questions and gaps — repeat this entry for each question
+Question:
+Why it matters:
+Evidence needed:
+Access or visibility limit:
+Next owner or step:
+
+Working notes:
+Supported observations:
+Conclusion or disposition: not entered
+
+
+Verified course plan date: 2026-11-04

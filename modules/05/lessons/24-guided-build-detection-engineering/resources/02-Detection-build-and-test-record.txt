@@ -1,0 +1,29 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 24: Guided build: Detection engineering
+Resource: Detection build and test record
+Purpose: Keep rule configuration, fixture expectations, actual observations, and deployment status together.
+
+Detection name: Lab repeated failed sign-ins by account and IP
+Behavior: At least three non-success SigninLogs records for the same UserPrincipalName and IPAddress in a one-hour TimeGenerated lookback.
+Input inventory: Nine fixture rows, IDs P1–P3, B1–B3, S1–S2, OK1. Attach the fixture query and its rows.
+Expected positive: One Alex/address group; FailedCount 3; SourceIds P1, P2, P3.
+Expected negative: Three separate Pat/address groups; FailedCount 1 each; one Sam/address group; FailedCount 2. OK1 contributes to no failure group.
+Observed fixture groups, counts, IDs, and run date/time: ____________________
+Observed positive-only result and run date/time: ____________________
+Fixture check status, with reason for any difference: ____________________
+Source for deployed rule: SigninLogs in approved training workspace; record workspace identification here: ____________________
+Saved live query: Attach exact query text from commands resource, including TimeGenerated output.
+Schedule: Run query every 1 hour; lookup data from the last 1 hour.
+Alert threshold: Number of query results is greater than 0; query includes FailedCount >= 3.
+Event grouping: Trigger an alert for each event. Suppression: Off.
+Entities: Account Name = AccountName; Account UPNSuffix = AccountUPNSuffix; IP Address = IPAddress.
+Optional custom details if available: FailedCount; SourceIds.
+Severity: Low. Automated responses added: None.
+Incident creation setting and lab reason: ____________________
+Results simulation with current workspace data, if run; observation and time: ____________________
+Tuning decision: Group by account and IP rather than account alone, so three failures across three addresses do not qualify.
+Residual limit: Address rotation may evade this condition; nonzero ResultType alone does not establish cause or compromise. Delayed availability beyond the configured window is not covered by the fixture check.
+Deployment status: Simulated / Created in approved lab. Choose only what occurred: ____________________
+If created, actual displayed rule status and saved configuration reference: ____________________
+Evidence saved: Fixture query and rows ______; five-group output ______; positive-only output ______; live rule query ______; rule configuration if created ______.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,26 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 31: Challenge and review: Incident investigation
+Resource: CASE-31 inline evidence query
+Purpose: Run the same controlled input first with the original records, then with the two supplemental records. Interface, query, and navigation details are grounded in Microsoft documentation. ([learn.microsoft.com](https://learn.microsoft.com/en-gb/azure/sentinel/microsoft-sentinel-defender-portal))
+
+Paste and run this query in Advanced hunting. The records are invented exercise input; the query does not read workspace event tables.
+
+datatable(Version:string, EventTime:datetime, Source:string, SourceRef:string, Account:string, Host:string, Detail:string, Session:string)
+[
+    "Original", datetime(2026-10-14T08:10:00Z), "AuthFixture", "AUTH-201", "mara@contoso.example", "LAB-WS07", "Six rejected sign-ins", "",
+    "Original", datetime(2026-10-14T08:12:00Z), "AuthFixture", "AUTH-202", "mara@contoso.example", "LAB-WS07", "Successful sign-in", "S-17",
+    "Original", datetime(2026-10-14T08:16:00Z), "ProxyFixture", "PROXY-441", "mara@contoso.example", "LAB-WS07", "Outbound connection to maintenance.example", "",
+    "Added", datetime(2026-10-14T08:03:00Z), "ApprovalRegister", "APR-17", "mara@contoso.example", "LAB-WS07", "Approved maintenance 08:00-08:30 UTC", "",
+    "Added", datetime(2026-10-14T08:27:00Z), "SensorHealth", "HEALTH-03", "", "LAB-WS07", "Endpoint coverage absent 08:13-08:25 UTC", ""
+]
+| where Version == "Original"
+| project Version, EventTime, Source, SourceRef, Account, Host, Detail, Session
+| sort by EventTime asc
+
+For the second run, replace only:
+| where Version == "Original"
+with:
+| where Version in ("Original", "Added")
+
+Check the input against the results: the first selection contains AUTH-201, AUTH-202, and PROXY-441; the second selection includes those references plus APR-17 and HEALTH-03. The approval's record time is earlier than the authentication records, while its addition to this review is later. Empty Session values do not establish a session association.
+
+Verified course plan date: 2026-11-04

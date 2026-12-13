@@ -1,0 +1,20 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 17: Reusable queries
+Resource: auth_focus_original.kql
+Purpose: Preserve the runnable starting query for comparison.
+
+let fromTime = datetime(2026-10-01T09:00:00Z);
+let untilTime = datetime(2026-10-01T10:00:00Z);
+let account = "alex@example.test";
+let AuthFixture = datatable(TimeGenerated:datetime, SourceEventId:string, UserPrincipalName:string, Result:string)
+[
+    datetime(2026-10-01T09:12:00Z), "AUTH-001", "alex@example.test", "Failure",
+    datetime(2026-10-01T09:14:00Z), "AUTH-002", "alex@example.test", "Success",
+    datetime(2026-10-01T09:16:00Z), "AUTH-003", "sam@example.test", "Failure"
+];
+AuthFixture
+| where TimeGenerated >= fromTime and TimeGenerated < untilTime
+| where UserPrincipalName == account
+| project TimeGenerated, SourceEventId, UserPrincipalName, Result
+| order by TimeGenerated asc, SourceEventId asc
+
+Verified course plan date: 2026-11-04

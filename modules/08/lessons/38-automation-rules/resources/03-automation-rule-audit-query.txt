@@ -1,0 +1,19 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 38: Automation rules
+Resource: automation-rule-audit-query.txt
+Purpose: Provides an optional Advanced Hunting query for reviewing incident records modified by automation.
+
+SecurityIncident
+| where TimeGenerated > ago(1d)
+| where ModifiedBy contains "Automation"
+| project TimeGenerated, IncidentNumber, Title, Severity, Status, ModifiedBy, Tags
+| order by TimeGenerated desc
+
+Usage notes:
+1. Run this in Microsoft Defender under Investigation & response > Hunting > Advanced hunting.
+2. Run it only when automation evidence should exist for the selected time range.
+3. Match records to the controlled incident by IncidentNumber and TimeGenerated.
+4. Treat rows as incident-state records. Do not assume each row represents a unique incident.
+5. Confirm the target incident received only the permitted tag.
+6. Confirm the unrelated incident was not modified by the proposed rule.
+
+Verified course plan date: 2026-11-04

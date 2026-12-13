@@ -1,0 +1,39 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 34: Indicators
+Resource: Synthetic indicator evaluation queries
+Purpose: Run a self-contained indicator match, inspect surrounding authentication records, and check the supplied asset-register entry.
+
+Paste the complete block below into Advanced hunting. Run it to inspect the indicator matches. To inspect surrounding events or the asset entry, keep all three let definitions and replace only the lines beginning with Auth after the final semicolon with one of the alternate final queries below.
+
+let Indicator = datatable(IndicatorId:string, IP:string, ValidFrom:datetime, ValidUntil:datetime, FeedClaim:string, IndicatorSource:string)
+[
+    "SYN-IP-07", "203.0.113.77", datetime(2026-11-02T10:00:00Z), datetime(2026-11-02T11:00:00Z), "Possible hostile address", "Synthetic indicator sheet"
+];
+let Auth = datatable(EventTime:datetime, RecordId:string, Account:string, SourceIP:string, Outcome:string)
+[
+    datetime(2026-11-02T09:57:00Z), "AUTH-401", "mara", "198.51.100.14", "Failure",
+    datetime(2026-11-02T10:04:00Z), "AUTH-402", "mara", "203.0.113.77", "Success",
+    datetime(2026-11-02T10:06:00Z), "AUTH-403", "theo", "203.0.113.77", "Success",
+    datetime(2026-11-02T10:09:00Z), "AUTH-404", "mara", "203.0.113.77", "Success",
+    datetime(2026-11-02T10:12:00Z), "AUTH-405", "theo", "198.51.100.18", "Success"
+];
+let Asset = datatable(AssetId:string, PublicIP:string, Role:string, RegisterSource:string, RecordedAt:datetime)
+[
+    "vpn-gw-01", "203.0.113.77", "VPN gateway", "Synthetic asset register", datetime(2026-11-02T08:00:00Z)
+];
+Auth
+| join kind=inner Indicator on $left.SourceIP == $right.IP
+| where EventTime between (ValidFrom .. ValidUntil)
+| project EventTime, RecordId, Account, SourceIP, Outcome, IndicatorId, IndicatorSource, FeedClaim, ValidFrom, ValidUntil
+| order by EventTime asc
+
+Alternate final query — surrounding events:
+Auth
+| where EventTime between (datetime(2026-11-02T09:50:00Z) .. datetime(2026-11-02T10:15:00Z))
+| project EventTime, RecordId, Account, SourceIP, Outcome
+| order by EventTime asc
+
+Alternate final query — supplied asset entry:
+Asset
+| project AssetId, PublicIP, Role, RegisterSource, RecordedAt
+
+Verified course plan date: 2026-11-04

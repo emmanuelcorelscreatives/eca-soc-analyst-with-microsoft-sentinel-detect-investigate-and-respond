@@ -1,0 +1,53 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 39: Playbook permissions
+Resource: playbook-permissions.txt
+Purpose: Record the proposed lab boundary, the identities involved, actual access observations, and a no-action simulation when authorization cannot be checked.
+
+PLAYBOOK PERMISSION RECORD
+
+Proposed playbook: [name; mark proposed if not present]
+Playbook type: [Consumption or Standard; not checked if unknown]
+Proposed task: Receive a Microsoft Sentinel incident and add a comment to a lab incident.
+Workflow execution in this review: none
+
+RESOURCE BOUNDARY
+Tenant: [verified value or not checked]
+Subscription: [verified value or not checked]
+Playbook resource group: [verified value or not checked]
+Target lab workspace and resource ID: [verified values or not checked]
+Target workspace resource group: [verified value or not checked]
+Allowed targets: incidents in the verified lab workspace only.
+Disallowed targets: production workspaces; other subscriptions or tenants; incidents with an unknown workspace or subscription.
+Proposed identifier check: stop before the comment if the incident identifier does not identify the allowed subscription and workspace, or if either value is missing.
+Identifier check implementation and test status: not checked.
+
+PRINCIPAL / TASK / TARGET / PROPOSED ROLE / OBSERVED ROLE AND ASSIGNMENT SCOPE / CHECK / STATUS
+Microsoft Sentinel service account / invoke incident-triggered playbook / dedicated lab playbook resource group / Microsoft Sentinel Automation Contributor / [not checked] / Microsoft Sentinel > Settings > Settings > Playbook permissions / [not checked]
+Connector action identity: [actual connection principal or not checked] / add comment to lab incident / dedicated lab workspace boundary / Microsoft Sentinel Responder / [not checked] / Logic App connection details; workspace Access control (IAM) > Check access / [not checked]
+Signed-in account: [record only planned task] / [manual run, edit, or review only] / [playbook resource group and incident workspace as applicable] / [Microsoft Sentinel Playbook Operator for manual run; Microsoft Sentinel Responder for incident access; Logic App Contributor for editing a Consumption playbook; none requested solely for review] / [not checked] / resource group Access control (IAM) > Check access > View my access / [not checked]
+
+IDENTITY AND CONNECTION
+Logic App system-assigned identity state: [on, off, not created, or not checked]
+Object ID, if actually present: [copy from portal; otherwise not checked]
+Sentinel connector authentication method: [observed method or not checked]
+Does the connection use the identity checked above? [observed answer or not checked]
+
+SCOPE REVIEW
+Assignment origin for each observed role: [workspace, resource group, subscription, or other]
+Inherited broad assignment found: [observed answer or not checked]
+Other resources reachable through that assignment: [verified list or not checked]
+Lab-only boundary established from observed scopes: [yes, no, or not checked]
+
+CHECK RECORD
+Check date and time with timezone: [fill after checking]
+Portal view or administrator-provided access record: [identify actual evidence]
+What was observed: [role, principal, scope, and inheritance; or not checked]
+What remains untested: connector operation and incident comment unless separately authorized and executed in a later exercise.
+Do not turn an observed role assignment into a claim that an action succeeded.
+
+IF AUTHORIZATION IS UNAVAILABLE
+Unavailable view and reason: [record specifics]
+Requested administrator review: [principal, proposed role, narrow target scope]
+Simulated path: incident target unknown OR lab action permission unverified -> stop before comment.
+Simulation status: paper exercise only; no role granted and no action executed.
+
+Verified course plan date: 2026-11-04

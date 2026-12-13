@@ -1,0 +1,43 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 11: Quality checks
+Resource: quality-checks.kql
+Purpose: Complete in-memory KQL query for the fixture inventory, snapshot, count, and timing checks. Its table construction, outer comparison, conditional counts, null handling, and timestamp arithmetic use documented KQL behavior. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/datatableoperator?utm_source=openai))
+
+let WindowStart = datetime(2026-10-08 09:00:00);
+let WindowEnd = datetime(2026-10-08 09:30:00);
+let AsOf = datetime(2026-10-08 10:00:00);
+let AllowedLag = 10m;
+let Expected = datatable(Source:string, EventId:string, ExpectedCount:long, ExpectedEventTime:datetime) [
+    "AuthFixture", "AUTH-01", 1, datetime(2026-10-08 09:05:00),
+    "AuthFixture", "AUTH-02", 1, datetime(2026-10-08 09:10:00),
+    "EndpointFixture", "END-01", 1, datetime(2026-10-08 09:12:00),
+    "EndpointFixture", "END-02", 1, datetime(2026-10-08 09:20:00)
+];
+let Observed = datatable(Source:string, EventId:string, EventTime:datetime, ArrivalTime:datetime) [
+    "AuthFixture", "AUTH-01", datetime(2026-10-08 09:05:00), datetime(2026-10-08 09:06:00),
+    "AuthFixture", "AUTH-01", datetime(2026-10-08 09:05:00), datetime(2026-10-08 09:07:00),
+    "AuthFixture", "AUTH-02", datetime(2026-10-08 09:10:00), datetime(2026-10-08 09:26:00),
+    "EndpointFixture", "END-02", datetime(2026-10-08 09:20:00), datetime(2026-10-08 09:22:00)
+];
+let Checked = Observed
+    | where ArrivalTime <= AsOf
+    | summarize Seen = count(),
+                LateCopies = countif(ArrivalTime - EventTime > AllowedLag),
+                OutsideCopies = countif(EventTime < WindowStart or EventTime >= WindowEnd),
+                FirstEvent = min(EventTime),
+                LastArrival = max(ArrivalTime)
+        by Source, EventId;
+Expected
+| join kind=leftouter Checked on Source, EventId
+| extend Seen = coalesce(Seen, tolong(0)),
+         LateCopies = coalesce(LateCopies, tolong(0)),
+         OutsideCopies = coalesce(OutsideCopies, tolong(0))
+| extend Missing = Seen < ExpectedCount,
+         Duplicate = Seen > ExpectedCount,
+         Delayed = LateCopies > 0,
+         OutsideWindow = OutsideCopies > 0
+| project Source, EventId, ExpectedEventTime, ExpectedCount, Seen,
+          FirstEvent, LastArrival, LateCopies, OutsideCopies,
+          Missing, Duplicate, Delayed, OutsideWindow
+| order by Source asc, EventId asc
+
+Verified course plan date: 2026-11-04

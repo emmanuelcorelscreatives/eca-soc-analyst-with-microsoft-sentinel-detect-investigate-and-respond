@@ -1,0 +1,17 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 35: Evidence preservation
+Resource: HUNT-035-selection.kql
+Purpose: Ready-to-run synthetic selection query. The inline fixture and supported query operators provide a repeatable extraction exercise. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/datatableoperator?pivots=azuredataexplorer&utm_source=openai))
+
+datatable(SelectionId:string, FixtureSource:string, RawEventId:string, EventTime:datetime, Account:string, Action:string)
+[
+  "HUNT-101", "training-auth-fixture-v1", "evt-101", datetime(2026-10-14T09:15:00Z), "analyst@example.invalid", "SignInFailure",
+  "HUNT-102", "training-auth-fixture-v1", "evt-102", datetime(2026-10-14T09:18:00Z), "analyst@example.invalid", "SignInSuccess",
+  "HUNT-103", "training-auth-fixture-v1", "evt-103", datetime(2026-10-14T09:40:00Z), "other@example.invalid", "SignInSuccess"
+]
+| where EventTime >= datetime(2026-10-14T09:00:00Z)
+    and EventTime < datetime(2026-10-14T09:30:00Z)
+    and SelectionId in ("HUNT-101", "HUNT-102")
+| project SelectionId, FixtureSource, RawEventId, EventTime, Account, Action
+| order by EventTime asc
+
+Verified course plan date: 2026-11-04

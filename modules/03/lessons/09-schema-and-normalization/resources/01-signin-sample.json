@@ -1,0 +1,21 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 9: Schema and normalization
+Resource: signin-sample.json
+Purpose: Untouched synthetic authentication record for the field-mapping demonstration.
+
+{
+  "table": "SigninLogs",
+  "Id": "auth-001",
+  "CreatedDateTime": "2026-10-15T09:14:00Z",
+  "TimeGenerated": "2026-10-15T09:15:12Z",
+  "UserPrincipalName": "morgan.lee@example.invalid",
+  "UserId": "entra-user-001",
+  "IPAddress": "198.51.100.24",
+  "AppDisplayName": "Lab Portal",
+  "ResultType": "0",
+  "DeviceDetail": {
+    "deviceId": "entra-device-047",
+    "browser": "Edge"
+  }
+}
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,22 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 28: Timeline
+Resource: Case timeline note
+Purpose: Plain-text example that preserves record references and separates recorded order from qualified interpretation.
+
+Case time basis: March 14, 2025, UTC. These are synthetic fixture records. Arrival is the fixture's collection-point time, not a measured workspace ingestion time.
+
+Recorded event-time order:
+March 14, 2025, 09:01 UTC; AuthFixture; AUTH-101; sign-in failed; arrived 09:02 UTC; delay 1 minute; UTC recorded.
+March 14, 2025, 09:04 UTC; AuthFixture; AUTH-102; sign-in succeeded; arrived 09:12 UTC; delay 8 minutes; UTC recorded.
+March 14, 2025, 09:05 UTC; HostFixture; HOST-201; powershell.exe started; arrived 09:06 UTC; delay 1 minute; possible host clock offset +/-2 minutes.
+March 14, 2025, 09:08 UTC; HostFixture; HOST-202; notepad.exe started; arrived 09:09 UTC; delay 1 minute; possible host clock offset +/-2 minutes.
+
+Ordering interpretation:
+AUTH-101 precedes AUTH-102 on the supplied authentication timestamps.
+HOST-201 possible activity-time range: 09:03–09:07 UTC. HOST-202 possible activity-time range: 09:06–09:10 UTC. Their ranges overlap, so their actual order is not established by these timestamps.
+HOST-201's range overlaps AUTH-102 at 09:04 UTC; their actual order is not established by these timestamps.
+If the authentication timestamps are reliable as supplied, AUTH-102 precedes the earliest possible time for HOST-202. No supplied session identifier establishes that the sign-in caused either process start.
+Arrival order differs from recorded event-time order: AUTH-101, HOST-201, HOST-202, AUTH-102.
+
+Record check: Four entries; match each entry to its Source plus SourceEventId and compare its activity, event time, and arrival time with the query row. Do not transfer the authentication IP address to a host row whose IPAddress field is empty.
+
+Verified course plan date: 2026-11-04

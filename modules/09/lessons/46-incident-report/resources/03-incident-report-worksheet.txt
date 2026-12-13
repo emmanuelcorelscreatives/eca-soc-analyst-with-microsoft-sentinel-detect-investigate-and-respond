@@ -1,0 +1,33 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 46: Incident report
+Resource: incident-report-worksheet.txt
+Purpose: Reusable structure for writing a report from another controlled case.
+
+Case identifier:
+Account, device, and other entities in scope:
+Review window and time zone:
+
+Finding — What happened according to the records? What remains unresolved?
+
+Evidence — For each observation, record source, original record ID, event time and time zone, relevant fields, and the action observed. For queried records, retain the query and retrieval time range.
+1.
+2.
+3.
+
+Impact — Observed activity:
+Confirmed adverse impact supported by evidence:
+Impact questions not answered by the available evidence:
+
+Confidence — Confidence in recorded observations and why:
+Confidence in causal or authorization claims and why:
+Relevant gaps or alternative explanations:
+
+Working disposition:
+
+Recommendations — State a proportionate next check, the evidence it should produce, and the condition for escalation. Add an owner when assigned.
+1.
+2.
+3.
+
+Final read: Can another analyst find every cited record? Are all times qualified? Does the finding distinguish sequence from causation? Does the impact statement avoid treating an unexamined area as cleared?
+
+Verified course plan date: 2026-11-04

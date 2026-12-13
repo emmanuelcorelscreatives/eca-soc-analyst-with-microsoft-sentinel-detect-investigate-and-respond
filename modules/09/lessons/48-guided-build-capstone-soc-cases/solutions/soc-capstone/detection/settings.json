@@ -1,0 +1,4 @@
+{
+  "maintenance_exclusion": true,
+  "expected_retained_cases": ["C-01"]
+}

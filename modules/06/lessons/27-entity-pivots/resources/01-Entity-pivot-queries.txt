@@ -1,0 +1,45 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 27: Entity pivots
+Resource: Entity pivot queries
+Purpose: Provide a reproducible inline fixture and exact bounded pivot filters for Advanced hunting.
+
+Paste this complete starter query into Advanced hunting in Advanced mode, then select Run query. This is an inline synthetic fixture; its A and E references are fixture IDs, not product-generated event IDs.
+
+let CaseStart = datetime(2026-10-20T09:00:00Z);
+let CaseEnd = datetime(2026-10-20T09:35:00Z);
+let Events = datatable(EventId:string, EventTime:datetime, Source:string, Account:string, Device:string, IPAddress:string, AddressContext:string, Activity:string)
+[
+    "A01", datetime(2026-10-20T09:10:00Z), "AuthFixture", "alex@contoso.example", "", "198.51.100.44", "Sign-in source", "Success",
+    "E02", datetime(2026-10-20T09:14:00Z), "EndpointFixture", "alex@contoso.example", "LAB-PC-07", "10.20.0.7", "Private device address", "Process start",
+    "A03", datetime(2026-10-20T09:17:00Z), "AuthFixture", "blake@contoso.example", "", "198.51.100.44", "Sign-in source", "Success",
+    "E04", datetime(2026-10-20T09:19:00Z), "EndpointFixture", "blake@contoso.example", "LAB-PC-22", "10.20.0.22", "Private device address", "Process start",
+    "E05", datetime(2026-10-20T09:22:00Z), "EndpointFixture", "alex@contoso.example", "LAB-PC-07", "10.20.0.7", "Private device address", "Network connection",
+    "A06", datetime(2026-10-20T09:29:00Z), "AuthFixture", "alex@contoso.example", "", "203.0.113.18", "Sign-in source", "Success",
+    "E07", datetime(2026-10-20T09:33:00Z), "EndpointFixture", "svc-backup@contoso.example", "LAB-PC-07", "10.20.0.7", "Private device address", "Scheduled task",
+    "A08", datetime(2026-10-20T11:30:00Z), "AuthFixture", "alex@contoso.example", "", "198.51.100.44", "Sign-in source", "Success"
+];
+Events
+| where EventTime >= CaseStart and EventTime < CaseEnd
+| project EventId, EventTime, Source, Account, Device, IPAddress, AddressContext, Activity
+
+For each pivot, start again from that complete query. Insert the specified line or lines between the existing time-filter line and the project line, and select Run query. Do not append a filter after project if it needs a column that project has removed.
+
+Q0 — bounded inventory: insert nothing. Expected fixture references: A01, E02, A03, E04, E05, A06, E07. A08 is outside the window.
+
+Q1 — account pivot; insert:
+| where Account == "alex@contoso.example"
+Expected fixture references: A01, E02, E05, A06.
+
+Q2 — device pivot; insert:
+| where Device == "LAB-PC-07"
+Expected fixture references: E02, E05, E07.
+
+Q3 — account and device in the same row; insert both lines:
+| where Device == "LAB-PC-07"
+| where Account == "alex@contoso.example"
+Expected fixture references: E02, E05.
+
+Q4 — public sign-in-source pivot; insert:
+| where IPAddress == "198.51.100.44" and AddressContext == "Sign-in source"
+Expected fixture references: A01, A03. The accounts differ.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,30 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 31: Challenge and review: Incident investigation
+Resource: Changed-case report worksheet
+Purpose: Preserve the input, observed comparison, and reason for defending or revising a controlled case. Incident comments and closure classifications depend on the incident interface being used. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/sentinel/investigate-incidents?utm_source=openai))
+
+Case identifier:
+Original conclusion and confidence:
+Original supporting source references:
+
+Changed input:
+- Source and source reference:
+- Account, host, and time or period described:
+- What this record directly states:
+- When it was added to the case:
+
+Comparison:
+- Original claim affected:
+- Original records that remain valid:
+- Plausible competing explanation:
+- Missing or contradictory evidence:
+- Does the changed record actually connect to the same session or activity? How?
+
+Decision:
+- Defend, revise, or leave unresolved:
+- Revised conclusion and confidence:
+- Source references supporting the decision:
+- Specific missing fact that would distinguish the competing explanations:
+
+CASE-31 worked decision: The authentication and proxy sequence remains observed in AUTH-201, AUTH-202, and PROXY-441. APR-17 records approval for the account, host, and overlapping period but does not connect the approval to session S-17 or the proxy connection. HEALTH-03 records absent endpoint coverage from 08:13 through 08:25 UTC; it does not invalidate the proxy record. Outcome: unresolved. Confidence in either explanation: low. Remaining question: Were S-17 and the connection in PROXY-441 part of the work covered by APR-17?
+
+Verified course plan date: 2026-11-04

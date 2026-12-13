@@ -1,0 +1,70 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 16: Joins
+Resource: Join fixture and verification queries
+Purpose: Runnable synthetic Kusto fixture with final-query replacements for checking relationships, repeated partners, counts, and unmatched source events.
+
+In Microsoft Sentinel Logs, paste the fixture definitions and Pairs definition below. Add exactly one final query from the choices that follow, then run the entire block. To test a two-minute window, change 5min to 2min in the Pairs definition and rerun the checks.
+
+let Auth = datatable(AuthId:string, User:string, Host:string, AuthTime:datetime)
+[
+    'A01','alex','ws-17',datetime(2026-10-01 09:00:00),
+    'A02','alex','ws-17',datetime(2026-10-01 09:02:00),
+    'A03','alex','ws-17',datetime(2026-10-01 09:12:00),
+    'A04','priya','ws-22',datetime(2026-10-01 09:20:00),
+    'A05','alex','ws-17',datetime(2026-10-01 09:40:00)
+];
+let Endpoint = datatable(EndpointId:string, User:string, Host:string, EndpointTime:datetime, Activity:string)
+[
+    'E01','alex','ws-17',datetime(2026-10-01 09:03:00),'process',
+    'E02','alex','ws-17',datetime(2026-10-01 09:04:00),'network',
+    'E03','alex','ws-17',datetime(2026-10-01 09:13:00),'process',
+    'E04','priya','ws-22',datetime(2026-10-01 09:25:00),'process',
+    'E05','sam','ws-33',datetime(2026-10-01 09:33:00),'process'
+];
+let Pairs =
+    Auth
+    | join kind=inner Endpoint on User, Host
+    | where (EndpointTime - AuthTime) between (0min .. 5min)
+    | project AuthId, EndpointId, User, Host, AuthTime, EndpointTime, Activity, Delay=EndpointTime-AuthTime;
+
+Choose one final query:
+
+// Inspect qualifying relationships.
+Pairs
+| order by AuthTime asc, AuthId asc, EndpointTime asc, EndpointId asc
+
+// Find Auth records with multiple Endpoint partners.
+Pairs
+| summarize PartnerCount=count(), EndpointIds=make_set(EndpointId) by AuthId
+| where PartnerCount > 1
+| order by AuthId asc
+
+// Find Endpoint records with multiple Auth partners.
+Pairs
+| summarize PartnerCount=count(), AuthIds=make_set(AuthId) by EndpointId
+| where PartnerCount > 1
+| order by EndpointId asc
+
+// Compare joined rows with distinct participating records.
+Pairs
+| summarize PairRows=count(), AuthEvents=count_distinct(AuthId), EndpointEvents=count_distinct(EndpointId)
+
+// Auth records absent from the qualifying pairs.
+Auth
+| join kind=leftanti (Pairs | distinct AuthId) on AuthId
+| project AuthId, User, Host, AuthTime
+| order by AuthTime asc
+
+// Endpoint records absent from the qualifying pairs.
+Endpoint
+| join kind=leftanti (Pairs | distinct EndpointId) on EndpointId
+| project EndpointId, User, Host, EndpointTime, Activity
+| order by EndpointTime asc
+
+For the preliminary key-only candidate check, omit the Pairs definition and use this final query after the two datatable definitions:
+Auth
+| join kind=inner Endpoint on User, Host
+| summarize CandidateRows=count()
+
+At five minutes, check for 13 key-only candidates; six qualified pairs; four distinct Auth IDs and four distinct Endpoint IDs in Pairs; unmatched A05 and E05. These are counts of different things. Do not interpret pair rows as unique source events.
+
+Verified course plan date: 2026-11-04

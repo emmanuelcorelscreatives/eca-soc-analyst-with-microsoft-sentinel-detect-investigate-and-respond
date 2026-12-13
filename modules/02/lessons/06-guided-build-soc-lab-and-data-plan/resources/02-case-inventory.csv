@@ -1,0 +1,17 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 6: Guided build: SOC lab and data plan
+Resource: case-inventory.csv
+Purpose: Ten-row synthetic case inventory of planned events, including a benign control; not an event dataset or evidence of collection.
+
+synthetic_id,case_id,question_id,planned_source,event_time_utc,expected_type,account,host,source_or_destination_ip,control_status,purpose
+A01,CASE-A,Q1,auth-fixture.csv,2026-10-15T09:00:00Z,sign-in failure,alex.training,,198.51.100.24,concerning candidate,first planned failure
+A02,CASE-A,Q1,auth-fixture.csv,2026-10-15T09:01:00Z,sign-in failure,alex.training,,198.51.100.24,concerning candidate,second planned failure
+A03,CASE-A,Q1,auth-fixture.csv,2026-10-15T09:02:00Z,sign-in failure,alex.training,,198.51.100.24,concerning candidate,third planned failure
+A04,CASE-A,Q1,auth-fixture.csv,2026-10-15T09:03:00Z,sign-in failure,alex.training,,198.51.100.24,concerning candidate,fourth planned failure
+A05,CASE-A,Q1,auth-fixture.csv,2026-10-15T09:04:00Z,sign-in failure,alex.training,,198.51.100.24,concerning candidate,fifth planned failure
+A06,CASE-A,Q1,auth-fixture.csv,2026-10-15T09:06:00Z,sign-in success,alex.training,,198.51.100.24,concerning candidate,planned success after failures
+H01,CASE-H,Q2,endpoint-fixture.csv,2026-10-15T09:08:00Z,script start,,lab-host-01,,concerning candidate,planned script activity
+H02,CASE-H,Q2,endpoint-fixture.csv,2026-10-15T09:10:00Z,outbound connection,,lab-host-01,203.0.113.45,concerning candidate,planned later connection
+C01,CASE-C,Q1,auth-fixture.csv,2026-10-15T11:00:00Z,sign-in failure,jamie.training,,203.0.113.10,benign control,only planned control failure
+C02,CASE-C,Q1,auth-fixture.csv,2026-10-15T11:02:00Z,sign-in success,jamie.training,,203.0.113.10,benign control,planned control success
+
+Verified course plan date: 2026-11-04

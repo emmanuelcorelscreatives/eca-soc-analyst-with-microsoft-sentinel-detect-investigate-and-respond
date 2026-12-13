@@ -1,0 +1,16 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 7: Challenge and review: SOC lab and data plan
+Resource: Stage 1 failed-check exercise record
+Purpose: Provide the controlled example used in the demonstration without representing its observations as live Azure results.
+
+EXERCISE RECORD — synthetic, not a tenant observation
+Plan resource group: rg-soc-lab
+Plan Microsoft Sentinel workspace: law-soc-lab
+Planned analyst task: open the workspace for read-only review of planned case evidence
+Planned access: Microsoft Sentinel Reader for the intended analyst at the appropriate lab scope
+Supplied access observation: an attempt to open law-soc-lab was denied
+Supplied assignment-check observation: the planned assignment was not shown at the checked resource-group scope
+Supplied source observation: the synthetic endpoint file named in the host-case plan was not supplied
+Unknown in this exercise: actual tenant account, check time, denial cause, whether either planned source has workspace events, and whether an administrator will change access
+Instruction: Treat the observations above as exercise inputs. Record unknown fields as unknown; do not manufacture a successful retest.
+
+Verified course plan date: 2026-11-04

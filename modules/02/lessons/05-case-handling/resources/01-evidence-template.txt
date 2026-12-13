@@ -1,0 +1,35 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 5: Case handling
+Resource: evidence-template.txt
+Purpose: A blank, repeatable entry for tracing one evidence item to its source while keeping observations and uncertainty separate.
+
+Case ID:
+Evidence ID:
+Recorded by:
+Recorded at:
+Access marking:
+Storage or sharing restriction:
+
+Source product or system:
+Workspace or collection:
+Table or file:
+Native incident, alert, or record ID:
+Exact locator:
+Source owner or contact:
+Retrieval method or saved-query reference:
+
+Event time as shown by source:
+Source time zone or offset:
+Time received or imported if available:
+Time recorded by analyst:
+Time qualification:
+
+Observed content:
+Analyst interpretation:
+Basis for interpretation:
+Uncertainty or alternative explanation:
+Follow-up needed:
+Preservation or attachment location:
+Handling note:
+
+
+Verified course plan date: 2026-11-04

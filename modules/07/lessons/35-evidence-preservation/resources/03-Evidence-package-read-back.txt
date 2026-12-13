@@ -1,0 +1,14 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 35: Evidence preservation
+Resource: Evidence-package read-back
+Purpose: Short final check before a restricted handoff; workspace access and access to an exported copy are separate handling decisions. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/sentinel/resource-context-rbac?utm_source=openai))
+
+[ ] The accepted CSV contains only the selected records and required columns.
+[ ] The CSV retains the source label, raw event identifiers, and event times.
+[ ] The saved KQL exactly matches the query used for the accepted export.
+[ ] The manifest identifies the actual source and separately identifies the workspace used to execute the query.
+[ ] Extraction time and observed row count were entered from the completed action, not guessed.
+[ ] Files and any transfers have a recorded restricted location and named permitted recipients.
+[ ] No confidential value was added to a shared manifest or unrestricted copy.
+[ ] Any redacted or replacement copy has its own filename and handling entry.
+
+Verified course plan date: 2026-11-04

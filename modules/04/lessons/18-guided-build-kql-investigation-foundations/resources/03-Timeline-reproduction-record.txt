@@ -1,0 +1,29 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 18: Guided build: KQL investigation foundations
+Resource: Timeline reproduction record
+Purpose: A compact record of inputs, results, and source-row lookups to keep beside the two complete queries. The observation cutoff is distinct from event time. ([learn.microsoft.com](https://learn.microsoft.com/en-us/kusto/query/ingestion-time-function?view=azure-data-explorer&utm_source=openai))
+
+Case or exercise: ____________________
+Workspace or fixture used: ____________________
+Authentication source table or fixture: ____________________
+Endpoint source table or fixture: ____________________
+Field-guide version or location: ____________________
+Event window, UTC: start ____________________; end, exclusive ____________________
+Observation cutoff, UTC: ____________________
+Authentication scope value and field: ____________________
+Endpoint scope value and field: ____________________
+Saved full authentication query location: ____________________
+Saved full endpoint query location: ____________________
+
+Authentication result count and ordered source references: ____________________
+Endpoint result count and ordered source references: ____________________
+Representative authentication result retained at: ____________________
+Representative endpoint result retained at: ____________________
+Original authentication row looked up by source and identifier: ____________________
+Original endpoint row looked up by source and identifier: ____________________
+Do the looked-up original rows agree with their projected timeline entries? ____________________
+Expected counts or references from the validated inventory: ____________________
+Difference from inventory, if any, and what the result does or does not establish: ____________________
+
+Inline-fixture check: authentication 3 rows, A-100 / A-101 / A-102; endpoint at 09:25 UTC 3 rows, E-200 / E-201 / E-202. These fixture counts are not substitutes for the validated dataset’s inventory.
+
+Verified course plan date: 2026-11-04

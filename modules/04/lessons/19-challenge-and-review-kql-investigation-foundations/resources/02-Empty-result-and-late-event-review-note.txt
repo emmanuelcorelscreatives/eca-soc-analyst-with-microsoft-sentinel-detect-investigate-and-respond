@@ -1,0 +1,44 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 19: Challenge and review: KQL investigation foundations
+Resource: Empty-result and late-event review note
+Purpose: Preserve each changed input, expected and observed source IDs, and the reason for the revision.
+
+Case date and timezone: October 20, 2026, UTC
+Investigation window: 10:00 inclusive to 10:15 exclusive
+
+Run 1 — authentication, intended window
+Source: AuthFixture
+WindowEnd: 10:15
+AsOf: 10:20
+Expected SourceId values: AUTH-101
+Observed SourceId values: [copy from your run]
+Query version or saved text: [location]
+
+Run 2 — authentication, changed window
+Source: AuthFixture
+Changed input: WindowEnd = 10:03
+AsOf: 10:20
+Expected SourceId values: none
+Observed SourceId values: [copy from your run]
+Explanation of empty result: [state which bound excludes the expected row]
+Decision: [restore 10:15 if that is the intended window, or retain and describe the narrow window]
+
+Run 3 — endpoint, first observation cutoff
+Source: EndpointFixture
+WindowEnd: 10:15
+AsOf: 10:20
+Expected SourceId values: none
+Observed SourceId values: [copy from your run]
+Explanation of empty result: [state why END-201 and END-202 each fail]
+
+Run 4 — endpoint, later observation cutoff
+Source: EndpointFixture
+Changed input: AsOf = 10:25; WindowEnd remains 10:15
+Expected SourceId values: END-201
+Observed SourceId values: [copy from your run]
+Explanation of change: [distinguish event time from simulated availability time]
+Query version or saved text: [location]
+
+Final conclusion: [one sentence limited to the returned records, source, event window, and observation cutoff]
+Remaining visibility limit, if any: [state what these runs do not establish about records outside the fixture]
+
+Verified course plan date: 2026-11-04

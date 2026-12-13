@@ -1,0 +1,39 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 44: Case comparison
+Resource: case-comparison.txt
+Purpose: Completed worked comparison plus a reusable blank case-comparison template.
+
+Shared signal: 2026-10-20, 14:02–14:05 UTC: five failed sign-ins, then one success from the same address in each case.
+
+A-101
+Outcome: suspicious
+Differentiator: Success in S-A connects to an interactive session on LAB-WS-01 and a PowerShell process with an encoded-command argument; the owner reports no scheduled drill.
+Sources: I-A01–I-A06; E-A07; M-A01.
+Limit: The command’s purpose and the identity of the person using the account are not established. Suspicious does not mean confirmed compromise.
+
+B-202
+Outcome: benign—expected lab test
+Differentiator: The observed session and endpoint runner connect to approved run R-42 within its stated account, address, host, and time window.
+Sources: I-B01–I-B06; E-B07; M-B01.
+Limit: This conclusion applies to the documented run, not every future use of the address or account. The sign-in pattern really occurred.
+
+C-303
+Outcome: unresolved
+Differentiator: Inventory names a candidate device, but no observed device session connects to S-C; endpoint telemetry is missing across the relevant window.
+Sources: I-C01–I-C06; INV-C01; V-C01.
+Limit: Missing telemetry neither proves there was no device activity nor proves an attack. No approved-test record is supplied, which is not proof that none existed.
+
+Compact comparison
+A-101 | suspicious | connected concerning activity | I-A06; E-A07; M-A01.
+B-202 | benign—expected lab test | connected approved activity | I-B06; E-B07; M-B01.
+C-303 | unresolved | missing endpoint coverage and no observed session-to-host link | I-C06; INV-C01; V-C01.
+
+Blank template for another case
+Case:
+Shared signal:
+Observed events and sources:
+Context and sources:
+Differentiator:
+Limit or gap:
+Supported outcome:
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,23 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 9: Schema and normalization
+Resource: process-sample.json
+Purpose: Untouched synthetic endpoint process record for the field-mapping demonstration.
+
+{
+  "table": "DeviceProcessEvents",
+  "Timestamp": "2026-10-15T09:16:04Z",
+  "ProcessCreationTime": "2026-10-15T09:16:03Z",
+  "ReportId": 417,
+  "DeviceId": "defender-device-047",
+  "DeviceName": "lab-ws-07.example.invalid",
+  "AccountUpn": "morgan.lee@example.invalid",
+  "AccountObjectId": "entra-user-001",
+  "AccountSid": "S-1-5-21-111-222-333-1047",
+  "InitiatingProcessAccountUpn": "morgan.lee@example.invalid",
+  "ActionType": "ProcessCreated",
+  "FileName": "notepad.exe",
+  "FolderPath": "C:\\Windows\\System32\\notepad.exe",
+  "ProcessCommandLine": "notepad.exe",
+  "ProcessId": 4820
+}
+
+Verified course plan date: 2026-11-04

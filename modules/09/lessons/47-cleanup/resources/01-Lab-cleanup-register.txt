@@ -1,0 +1,40 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 47: Cleanup
+Resource: Lab cleanup register
+Purpose: Record the actual end state of test rules, data paths, evidence, and cloud resources without confusing planned actions with verified changes.
+
+Save this register outside any resource group that may be removed. Replace bracketed fields with your lab's actual values. Do not mark an action verified until you have checked its result.
+
+Lab identification
+Decision date and time: [include timezone]
+Subscription: [name and ID]
+Resource group or groups: [exact names]
+Microsoft Sentinel / Log Analytics workspace: [exact name and resource ID]
+Register owner: [person or team]
+Final-package storage location: [approved location]
+
+Repeat this entry for every relevant resource or data path.
+Resource type: [analytics rule / automation rule / playbook / data producer / association / data collection rule / table / workspace / machine / storage / other]
+Exact name and scope: [name, workspace or resource group, and resource ID where applicable]
+Purpose and dependencies: [what it does; shared resources it depends on]
+Decision: [retain for final assembly / safely retain / disable / stop collection / remove / pending]
+Reason: [why this end state is appropriate]
+Evidence or configuration to preserve: [filename or approved location; include original-event references where required]
+Action taken and time: [exact action and time, or 'not yet taken']
+Observed end state: [what the interface or subsequent check actually showed; otherwise 'pending']
+Verification method and time: [how and when you checked; otherwise 'pending']
+Owner of retained resource or follow-up: [person or team]
+Review or removal date: [date]
+Continuing ingestion, retention, compute, storage, or automation cost consideration: [specific consideration or 'needs review']
+Next action if pending: [action and owner]
+
+Final review
+[ ] Final rule definition and test record can be found.
+[ ] Case reports and source-event references remain available under the approved handling arrangement.
+[ ] Approval, action, and rollback records remain available where relevant.
+[ ] Every enabled test rule and active data producer has an owner and review date.
+[ ] Shared resources are distinguished from disposable lab-only resources.
+[ ] Each removal or disablement marked verified has an observed check.
+[ ] Retained cloud resources and possible continuing costs have owners and review dates.
+[ ] This register is stored outside any resource planned for removal.
+
+Verified course plan date: 2026-11-04

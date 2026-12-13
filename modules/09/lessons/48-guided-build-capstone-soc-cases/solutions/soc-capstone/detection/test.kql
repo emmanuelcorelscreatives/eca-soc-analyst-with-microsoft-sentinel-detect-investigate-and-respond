@@ -1,0 +1,32 @@
+let ApplyMaintenanceException = true;
+let Auth = datatable(EventId:string, EventTime:datetime, Account:string, Host:string, IP:string, Result:string)
+[
+  "A01", datetime(2026-10-14T09:00:00Z), "noa@example.test", "workstation-a", "198.51.100.24", "Failure",
+  "A02", datetime(2026-10-14T09:02:00Z), "noa@example.test", "workstation-a", "198.51.100.24", "Failure",
+  "A03", datetime(2026-10-14T09:05:00Z), "noa@example.test", "workstation-a", "198.51.100.24", "Success",
+  "A04", datetime(2026-10-14T11:00:00Z), "help@example.test", "workstation-b", "203.0.113.8", "Failure",
+  "A05", datetime(2026-10-14T11:02:00Z), "help@example.test", "workstation-b", "203.0.113.8", "Failure",
+  "A06", datetime(2026-10-14T11:05:00Z), "help@example.test", "workstation-b", "203.0.113.8", "Success"
+];
+let Endpoint = datatable(EventId:string, EventTime:datetime, Account:string, Host:string, Process:string)
+[
+  "E01", datetime(2026-10-14T09:06:00Z), "noa@example.test", "workstation-a", "powershell.exe",
+  "E02", datetime(2026-10-14T11:06:00Z), "help@example.test", "workstation-b", "powershell.exe"
+];
+let Maintenance = datatable(Account:string, Host:string, StartTime:datetime, EndTime:datetime, Ticket:string)
+[
+  "help@example.test", "workstation-b", datetime(2026-10-14T10:55:00Z), datetime(2026-10-14T11:10:00Z), "T-17"
+];
+let Candidates = Auth
+| summarize FailureCount=countif(Result == "Failure"), SuccessCount=countif(Result == "Success"), FirstSeen=min(EventTime), LastSeen=max(EventTime), LastFailure=maxif(EventTime, Result == "Failure"), FirstSuccess=minif(EventTime, Result == "Success"), SourceIds=make_set(EventId) by Account, Host, IP
+| where FailureCount >= 2 and SuccessCount >= 1 and LastSeen - FirstSeen <= 10m and LastFailure < FirstSuccess
+| join kind=inner (Endpoint | where Process == "powershell.exe" | project Account, Host, EndpointTime=EventTime, EndpointId=EventId) on Account, Host
+| where EndpointTime between (LastSeen .. LastSeen + 5m)
+| extend CaseId=iff(Account == "noa@example.test", "C-01", "C-02");
+Candidates
+| join kind=leftouter Maintenance on Account, Host
+| extend TicketCovers=iff(isnotempty(trim(@"\s+", Ticket)) and FirstSeen >= StartTime and EndpointTime <= EndTime, 1, 0)
+| summarize Covers=max(TicketCovers), take_any(SourceIds, FailureCount, SuccessCount) by CaseId, Account, Host, IP, FirstSeen, LastSeen, EndpointTime, EndpointId
+| extend ExceptionApplies=Covers == 1
+| where ApplyMaintenanceException == false or ExceptionApplies == false
+| project CaseId, Account, Host, IP, FirstSeen, LastSeen, EndpointTime, SourceIds, EndpointId, FailureCount, SuccessCount, ExceptionApplies

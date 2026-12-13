@@ -1,0 +1,128 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 48: Guided build: Capstone SOC cases
+Resource: Synthetic capstone package files
+Purpose: Complete file contents for the demonstrated local package. Save each FILE block at the named relative path inside a folder named soc-capstone; save the separate verifier resource at its stated path.
+
+FILE: START-HERE.md
+# Start here
+1. Read plan/scope.md for the controlled scope, inventory, gaps, access, and cost boundary.
+2. Check evidence/01-auth.csv, evidence/02-endpoint.csv, and context/maintenance.csv before reading conclusions.
+3. Review detection/test.kql and detection/settings.json together. detection/rule-spec.md describes deployment prerequisites, not a deployed rule.
+4. Run `python .\verify_pack.py` from this folder; on a system using python3, run `python3 ./verify_pack.py`. A nonzero exit means do not hand over as checked.
+5. Read cases/C-01.md, cases/C-02.md, decisions.md, evidence/03-response.csv, and response.md.
+6. Read RECOVERY.md and HANDOVER.md. Record a repeated successful check only after performing it.
+Stage map: lab and data plan = plan/scope.md; onboarding and quality = evidence inventory and verifier; investigation queries = detection/test.kql; detection = detection/rule-spec.md and decisions.md; incident investigation = cases; hunt and enrichment = context/maintenance.csv and case alternatives; bounded response = response files; capstone = this guide, recovery, and handover.
+All identities, addresses, records, and outcomes here are synthetic. Do not add secrets or live exports to a shared copy.
+
+FILE: plan/scope.md
+# Controlled scope
+Question: Which supplied failure-failure-success authentication sequences have a matching subsequent endpoint process observation, and does a ticket-bound maintenance record change their disposition?
+Inventory: six authentication rows A01–A06; two endpoint rows E01–E02; one maintenance row M01; two simulated response rows R01–R02. Event times are UTC. Source IDs are unique within this inventory.
+Visibility: the endpoint fixture has no source IP or command line; the authentication fixture has no process details. The maintenance row is supplied context, not an original authentication or endpoint event. No independent ticket validation, data-transfer evidence, or production incident record is supplied.
+Access and costs: local files and a Python standard-library check suffice. Optional execution of the self-contained query in an authorized Sentinel query editor uses inline fixture data. This package does not require enabling connectors, ingesting files, creating a scheduled rule, or running a playbook. Review your own workspace permissions and cost limits before substituting real data.
+Handling: retain only synthetic records in the shared package. Review all replacements for secrets and personal data before handover.
+
+FILE: evidence/01-auth.csv
+EventId,EventTime,Account,Host,IP,Result
+A01,2026-10-14T09:00:00Z,noa@example.test,workstation-a,198.51.100.24,Failure
+A02,2026-10-14T09:02:00Z,noa@example.test,workstation-a,198.51.100.24,Failure
+A03,2026-10-14T09:05:00Z,noa@example.test,workstation-a,198.51.100.24,Success
+A04,2026-10-14T11:00:00Z,help@example.test,workstation-b,203.0.113.8,Failure
+A05,2026-10-14T11:02:00Z,help@example.test,workstation-b,203.0.113.8,Failure
+A06,2026-10-14T11:05:00Z,help@example.test,workstation-b,203.0.113.8,Success
+
+FILE: evidence/02-endpoint.csv
+EventId,EventTime,Account,Host,Process
+E01,2026-10-14T09:06:00Z,noa@example.test,workstation-a,powershell.exe
+E02,2026-10-14T11:06:00Z,help@example.test,workstation-b,powershell.exe
+
+FILE: context/maintenance.csv
+ContextId,Account,Host,StartTime,EndTime,Ticket
+M01,help@example.test,workstation-b,2026-10-14T10:55:00Z,2026-10-14T11:10:00Z,T-17
+
+FILE: evidence/03-response.csv
+ResponseId,CaseId,Approval,Action,Result
+R01,C-01,Denied,Add-lab-tag,No action
+R02,C-01,Approved,Add-lab-tag,Simulated lab tag added
+
+FILE: detection/settings.json
+{
+  "maintenance_exclusion": false,
+  "expected_retained_cases": ["C-01"]
+}
+
+FILE: detection/test.kql
+let ApplyMaintenanceException = false;
+let Auth = datatable(EventId:string, EventTime:datetime, Account:string, Host:string, IP:string, Result:string)
+[
+  "A01", datetime(2026-10-14T09:00:00Z), "noa@example.test", "workstation-a", "198.51.100.24", "Failure",
+  "A02", datetime(2026-10-14T09:02:00Z), "noa@example.test", "workstation-a", "198.51.100.24", "Failure",
+  "A03", datetime(2026-10-14T09:05:00Z), "noa@example.test", "workstation-a", "198.51.100.24", "Success",
+  "A04", datetime(2026-10-14T11:00:00Z), "help@example.test", "workstation-b", "203.0.113.8", "Failure",
+  "A05", datetime(2026-10-14T11:02:00Z), "help@example.test", "workstation-b", "203.0.113.8", "Failure",
+  "A06", datetime(2026-10-14T11:05:00Z), "help@example.test", "workstation-b", "203.0.113.8", "Success"
+];
+let Endpoint = datatable(EventId:string, EventTime:datetime, Account:string, Host:string, Process:string)
+[
+  "E01", datetime(2026-10-14T09:06:00Z), "noa@example.test", "workstation-a", "powershell.exe",
+  "E02", datetime(2026-10-14T11:06:00Z), "help@example.test", "workstation-b", "powershell.exe"
+];
+let Maintenance = datatable(Account:string, Host:string, StartTime:datetime, EndTime:datetime, Ticket:string)
+[
+  "help@example.test", "workstation-b", datetime(2026-10-14T10:55:00Z), datetime(2026-10-14T11:10:00Z), "T-17"
+];
+let Candidates = Auth
+| summarize FailureCount=countif(Result == "Failure"), SuccessCount=countif(Result == "Success"), FirstSeen=min(EventTime), LastSeen=max(EventTime), SourceIds=make_set(EventId) by Account, Host, IP
+| where FailureCount >= 2 and SuccessCount >= 1 and LastSeen - FirstSeen <= 10m
+| join kind=inner (Endpoint | where Process == "powershell.exe" | project Account, Host, EndpointTime=EventTime, EndpointId=EventId) on Account, Host
+| where EndpointTime between (LastSeen .. LastSeen + 5m)
+| extend CaseId=iff(Account == "noa@example.test", "C-01", "C-02");
+Candidates
+| join kind=leftouter Maintenance on Account, Host
+| extend ExceptionApplies=isnotempty(Ticket) and FirstSeen >= StartTime and EndpointTime <= EndTime
+| where ApplyMaintenanceException == false or ExceptionApplies == false
+| project CaseId, Account, Host, IP, FirstSeen, LastSeen, EndpointTime, SourceIds, EndpointId, FailureCount, SuccessCount, ExceptionApplies
+
+FILE: detection/rule-spec.md
+# Detection decision, not a deployed rule
+Fixture hypothesis: at least two failures and one success for an account, host, and IP over no more than ten minutes, followed within five minutes by the named process on the same account and host. Preserve source IDs. A maintenance exception requires matching account and host, a nonempty ticket, and a window covering the candidate from first authentication event through endpoint event.
+Positive fixture: C-01, A01–A03 plus E01. Benign control: C-02, A04–A06 plus E02; contextual record M01. Initial negative test retains both when the exception is false. Intended corrected setting retains C-01 only.
+Before use with actual sources: identify supported connectors and real table and column names; reconcile source-specific field meanings, event time, arrival delay, duplicate IDs, cadence, query window, access, cost, grouping, and entity mappings. Test the positive, benign control, and possible missed cases. The datatables and the local case IDs are fixture-only; this document is not an importable analytics rule or evidence of deployment.
+
+FILE: cases/C-01.md
+# C-01 — suspicious; not confirmed compromise
+Sources: authentication A01 at 09:00 UTC, A02 at 09:02 UTC, A03 at 09:05 UTC on October 14, 2026; endpoint E01 at 09:06 UTC. Original rows: evidence/01-auth.csv and evidence/02-endpoint.csv.
+Finding: two failures, then a success for noa@example.test on workstation-a from 198.51.100.24; E01 records powershell.exe on the same account and host one minute after the success. These observations meet the fixture candidate logic. No maintenance record covers this account and host.
+Scope and impact: activity on the named synthetic account and host is in scope; actual compromise, executed command, data movement, and business impact are unknown. Do not infer an endpoint connection to the authentication IP.
+Confidence: moderate that these supplied rows match the stated pattern; low that the pattern alone proves malicious activity. Disposition: suspicious; investigate with authorized additional evidence before consequential action. Alternative: legitimate administration or other authorized process use remains possible.
+
+FILE: cases/C-02.md
+# C-02 — benign control on supplied context
+Sources: authentication A04 at 11:00 UTC, A05 at 11:02 UTC, A06 at 11:05 UTC on October 14, 2026; endpoint E02 at 11:06 UTC. Original rows: evidence/01-auth.csv and evidence/02-endpoint.csv. Separate context: M01 and ticket T-17 in context/maintenance.csv.
+Finding: the same candidate pattern occurs for help@example.test and workstation-b. M01 names that account and host and covers 10:55–11:10 UTC, including the whole candidate. The corrected, ticket-bound exception removes C-02 from the retained detection result without removing its source rows.
+Scope and impact: the fixture supports a benign maintenance explanation; actual production impact is not established. Confidence: moderate for the fixture-based benign disposition, conditional on the supplied ticket context being accurate. Uncertainty: M01 has not been independently authenticated. Reopen this decision if the ticket, time, account, or host is disputed.
+
+FILE: decisions.md
+# Decision record
+D01: Initial negative test, with maintenance_exclusion=false and ApplyMaintenanceException=false: fixture candidates C-01 and C-02 are both retained. This does not meet the expected retained set [C-01]. Preserve C-02 and its source IDs as the benign control.
+D02: Set both switches to true. Exclude only a candidate covered from first authentication event through endpoint event by a nonempty ticket for the same account and host. Expected candidates remain C-01 and C-02; expected retained set is C-01. Run the verifier twice on unchanged saved files and record actual results in the handover before claiming completion.
+Residual risk: inaccurate or stale ticket context could conceal a concerning match. This narrow exception is not a general allowlist and must be revisited against real source quality before deployment.
+
+FILE: response.md
+# Bounded synthetic response record
+R01 in evidence/03-response.csv: approval denied for adding a tag to synthetic case C-01; result is no action. R02: simulated approval for the same lab-only tag; result recorded as simulated lab tag added. Neither row identifies or changes a live Sentinel incident.
+Decision boundary: an approval applies only to the specified synthetic lab case and proposed tag. A denial ends the attempt. Record any new attempt separately; do not silently repeat an action. For a lab-tag reversal, follow RECOVERY.md. Do not reuse these simulated approvals for a live target.
+
+FILE: RECOVERY.md
+# Recovery and revision
+If a lab-only tag was added in the exercise, confirm its target is synthetic C-01, record the original tag state, remove only the test tag, and verify the original state. Stop if the target or original state is uncertain. A denied attempt R01 needs no rollback because its recorded result is no action.
+If a package check fails: preserve the original files; compare inventory, timestamps, references, both exception switches, and the reported retained IDs. Fix the smallest identifiable inconsistency, describe the change in decisions.md, then repeat the same check without further edits. Never change original evidence merely to obtain a pass.
+
+FILE: HANDOVER.md
+# Handover
+Start: START-HERE.md. Controlled scope: plan/scope.md. Original evidence: evidence/01-auth.csv, evidence/02-endpoint.csv, evidence/03-response.csv; separate context: context/maintenance.csv. Analysis and test settings: detection/test.kql and detection/settings.json. Deployment prerequisites: detection/rule-spec.md.
+Case decisions: cases/C-01.md and cases/C-02.md. Correction: decisions.md. Simulated response and recovery: response.md and RECOVERY.md.
+Check status: record the actual first corrected run and the actual unchanged repeat run here after running them. Do not replace this instruction with an assumed result.
+Retention: these synthetic files can be kept as an exercise package; separately review or remove any real workspace data introduced during adaptation. Before sharing, inspect every file for confidential values.
+Remaining uncertainty: no independent validation of M01, no command line or endpoint IP in the fixture, no established compromise or production impact, and no live-rule or playbook execution. Reopen the disposition if new source records or validated context change it.
+
+Verified course plan date: 2026-11-04

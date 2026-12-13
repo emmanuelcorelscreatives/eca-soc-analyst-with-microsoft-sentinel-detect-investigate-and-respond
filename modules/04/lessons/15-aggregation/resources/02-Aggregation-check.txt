@@ -1,0 +1,7 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 15: Aggregation
+Resource: Aggregation check
+Purpose: A compact inventory for checking the synthetic summary and its drill-back.
+
+Question: Count Failure rows per Account and ten-minute UTC window. Outer range: November 2, 2026, 09:00 inclusive to 09:30 exclusive. Eligible SourceEventIds from the fixture: A01, A02, B01, A04, A05, A06, A07. Expected arithmetic total: 7. Expected ten-minute groups: ana@lab.example at 09:00 → 2; ana@lab.example at 09:10 → 3; ben@lab.example at 09:10 → 1; ana@lab.example at 09:20 → 1. Drill-back for ana@lab.example at 09:10: A04, A05, A06. With a five-minute bucket, the eligible-row total remains 7. If the outer end changes to 09:31 exclusive, A08 enters the 09:30 bucket and the eligible-row total becomes 8. These are expectations calculated from the printed fixture; compare them with the results of your executed queries.
+
+Verified course plan date: 2026-11-04

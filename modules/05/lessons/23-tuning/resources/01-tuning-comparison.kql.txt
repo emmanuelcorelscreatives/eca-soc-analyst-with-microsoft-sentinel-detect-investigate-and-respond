@@ -1,0 +1,22 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 23: Tuning
+Resource: tuning-comparison.kql
+Purpose: Run the complete seven-case comparison in the Kusto query editor.
+
+let Cases = datatable(CaseId:string, Expected:string, Failures:int, Host:string, ApprovedTest:bool) [
+    'P1','positive',8,'WK-17',false,
+    'P2','positive',6,'WK-21',false,
+    'P3','positive',7,'LAB-01',false,
+    'B1','benign',7,'LAB-01',true,
+    'B2','benign',4,'WK-32',false,
+    'M1','positive',5,'WK-44',false,
+    'M2','positive',3,'WK-55',false
+];
+Cases
+| extend Baseline = Failures >= 6,
+         Candidate = Failures >= 5 and not(Host == 'LAB-01' and ApprovedTest),
+         Broad = Failures >= 5 and Host != 'LAB-01',
+         Low = Failures >= 3 and not(Host == 'LAB-01' and ApprovedTest)
+| project CaseId, Expected, Failures, Host, ApprovedTest, Baseline, Candidate, Broad, Low
+| sort by CaseId asc
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,33 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 10: Time and ingestion
+Resource: Four-record time reconciliation fixture
+Purpose: Run the synthetic records in Sentinel Logs without ingesting data, then calculate UTC event time and event-to-arrival lag.
+
+Start with this query to inspect the supplied values:
+let Fixture = datatable(EventId:string, Source:string, SourceEventTime:string, FixtureArrival:string)
+[
+    "AUTH-101", "Auth", "2026-10-14T09:10:00+02:00", "2026-10-14T07:12:00Z",
+    "HOST-202", "Endpoint", "2026-10-14T00:18:00-07:00", "2026-10-14T07:19:00Z",
+    "AUTH-103", "Auth", "2026-10-14T07:25:00Z", "2026-10-14T08:05:00Z",
+    "HOST-204", "Endpoint", "2026-10-14T09:30:00+02:00", "2026-10-14T07:33:00Z"
+];
+Fixture
+| project EventId, Source, SourceEventTime, FixtureArrival
+| sort by EventId asc
+
+For the completed event-ordered reconciliation, run:
+let Fixture = datatable(EventId:string, Source:string, SourceEventTime:string, FixtureArrival:string)
+[
+    "AUTH-101", "Auth", "2026-10-14T09:10:00+02:00", "2026-10-14T07:12:00Z",
+    "HOST-202", "Endpoint", "2026-10-14T00:18:00-07:00", "2026-10-14T07:19:00Z",
+    "AUTH-103", "Auth", "2026-10-14T07:25:00Z", "2026-10-14T08:05:00Z",
+    "HOST-204", "Endpoint", "2026-10-14T09:30:00+02:00", "2026-10-14T07:33:00Z"
+];
+Fixture
+| extend EventUtc = todatetime(SourceEventTime), ArrivalUtc = todatetime(FixtureArrival)
+| extend ArrivalLag = ArrivalUtc - EventUtc
+| project EventId, Source, SourceEventTime, FixtureArrival, EventUtc, ArrivalUtc, ArrivalLag
+| sort by EventUtc asc
+
+To inspect receipt order instead, replace only the last line with: | sort by ArrivalUtc asc
+
+Verified course plan date: 2026-11-04

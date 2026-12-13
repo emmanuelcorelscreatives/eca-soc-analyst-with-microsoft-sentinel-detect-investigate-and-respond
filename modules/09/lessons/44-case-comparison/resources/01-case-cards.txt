@@ -1,0 +1,37 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 44: Case comparison
+Resource: case-cards.txt
+Purpose: Self-contained synthetic source cards for the comparison demonstration.
+
+Controlled case cards — all times UTC on 2026-10-20. These are supplied exercise records, not live incident results. Each I-reference identifies one identity event; E identifies an endpoint event; M identifies a supplied owner or approval record; INV identifies inventory; V identifies a coverage record.
+
+A-101
+I-A01 14:02 failed sign-in; alex@lab.example; 198.51.100.24.
+I-A02 14:02 failed sign-in; alex@lab.example; 198.51.100.24.
+I-A03 14:03 failed sign-in; alex@lab.example; 198.51.100.24.
+I-A04 14:03 failed sign-in; alex@lab.example; 198.51.100.24.
+I-A05 14:04 failed sign-in; alex@lab.example; 198.51.100.24.
+I-A06 14:05 successful sign-in; alex@lab.example; 198.51.100.24; session S-A.
+E-A07 14:07 endpoint record; LAB-WS-01; alex@lab.example; interactive session S-A; powershell.exe launched with -EncodedCommand. The supplied record does not establish the command’s purpose.
+M-A01 Asset owner statement: no authorized drill scheduled for LAB-WS-01 during 14:00–14:10. This is a scheduling statement, not an identification of the person who signed in.
+
+B-202
+I-B01 14:02 failed sign-in; svc-auth@lab.example; 203.0.113.20.
+I-B02 14:02 failed sign-in; svc-auth@lab.example; 203.0.113.20.
+I-B03 14:03 failed sign-in; svc-auth@lab.example; 203.0.113.20.
+I-B04 14:03 failed sign-in; svc-auth@lab.example; 203.0.113.20.
+I-B05 14:04 failed sign-in; svc-auth@lab.example; 203.0.113.20.
+I-B06 14:05 successful sign-in; svc-auth@lab.example; 203.0.113.20; session S-B.
+M-B01 Approved test record: run R-42; svc-auth@lab.example; 203.0.113.20; LAB-TEST-02; authorized window 14:00–14:10.
+E-B07 14:07 endpoint record; LAB-TEST-02; test runner identifies run R-42 and session S-B.
+
+C-303
+I-C01 14:02 failed sign-in; maya@lab.example; 192.0.2.30.
+I-C02 14:02 failed sign-in; maya@lab.example; 192.0.2.30.
+I-C03 14:03 failed sign-in; maya@lab.example; 192.0.2.30.
+I-C04 14:03 failed sign-in; maya@lab.example; 192.0.2.30.
+I-C05 14:04 failed sign-in; maya@lab.example; 192.0.2.30.
+I-C06 14:05 successful sign-in; maya@lab.example; 192.0.2.30; session S-C.
+INV-C01 Asset inventory: LAB-WS-03 is Maya’s assigned device. The inventory does not identify the device used for session S-C.
+V-C01 Coverage record: endpoint telemetry for LAB-WS-03 is missing from 14:00–14:15. No endpoint event tied to S-C is supplied. No approved-test record is supplied for C-303.
+
+Verified course plan date: 2026-11-04

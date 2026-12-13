@@ -1,0 +1,13 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 6: Guided build: SOC lab and data plan
+Resource: lab-plan-handoff-check.txt
+Purpose: Short final consistency check before attempting any controlled data load.
+
+1. Replace environment placeholders with values from your workspace record; leave untested visibility explicitly pending.
+2. Confirm Q1 and Q2 each name a candidate source, needed fields, and an omitted source with a stated consequence.
+3. Confirm the inventory has A01-A06, H01-H02, and C01-C02: six plus two plus two equals ten planned rows.
+4. Confirm the plan and inventory use the same case IDs, question IDs, and proposed source-file names.
+5. Record the authorized principal, assignment scope, approver, and task separately for reading and loading.
+6. Replace illustrative spending and ingestion allowances with approved values; record actual workspace retention and any budget-alert recipient.
+7. Record the locations of the existing blank evidence and investigation templates. Do not treat a planned inventory row as a collected event.
+
+Verified course plan date: 2026-11-04

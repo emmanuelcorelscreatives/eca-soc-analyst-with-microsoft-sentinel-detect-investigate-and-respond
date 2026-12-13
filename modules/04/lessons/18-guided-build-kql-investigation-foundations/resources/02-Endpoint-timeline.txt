@@ -1,0 +1,32 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 18: Guided build: KQL investigation foundations
+Resource: Endpoint timeline
+Purpose: A second self-contained query for the same event window, with a separate host scope and an observation cutoff that can be checked by changing one value. ([learn.microsoft.com](https://learn.microsoft.com/en-us/kusto/query/syntax-conventions?view=microsoft-fabric&utm_source=openai))
+
+Paste and run this entire query in a separate query tab:
+
+let startTime = datetime(2026-10-28T09:00:00Z);
+let endTime = datetime(2026-10-28T09:10:00Z);
+let asOf = datetime(2026-10-28T09:25:00Z);
+let caseHost = "lab-win-07";
+let EndpointRows = datatable(EventTime:datetime, ArrivedAt:datetime, SourceEventId:string, HostName:string, UserName:string, Activity:string, Detail:string) [
+    datetime(2026-10-28T09:02:00Z), datetime(2026-10-28T09:02:20Z), "E-200", "lab-win-07", "analyst.one@contoso.example", "ProcessStart", "explorer.exe",
+    datetime(2026-10-28T09:06:00Z), datetime(2026-10-28T09:06:15Z), "E-201", "lab-win-07", "analyst.one@contoso.example", "ProcessStart", "powershell.exe",
+    datetime(2026-10-28T09:07:00Z), datetime(2026-10-28T09:20:00Z), "E-202", "lab-win-07", "analyst.one@contoso.example", "NetworkConnection", "198.51.100.8:443",
+    datetime(2026-10-28T09:09:00Z), datetime(2026-10-28T09:09:10Z), "E-203", "lab-win-08", "other.user@contoso.example", "ProcessStart", "notepad.exe"
+];
+EndpointRows
+| where EventTime >= startTime and EventTime < endTime
+| where ArrivedAt <= asOf
+| where HostName == caseHost
+| project EventTime, ArrivedAt, SourceLabel = "EndpointRows", SourceEventId, HostName, UserName, Activity, Detail
+| order by EventTime asc, SourceEventId asc
+
+Expected selected source identifiers at 09:25 UTC: E-200, E-201, E-202. With only asOf changed to datetime(2026-10-28T09:12:00Z), expect E-200 and E-201. Restore 09:25 UTC for the final result.
+
+To inspect an original row, make a copy of the entire query and replace its final pipeline, beginning with the standalone EndpointRows line, with:
+
+EndpointRows | where SourceEventId == "E-202"
+
+Keep the definitions above that line.
+
+Verified course plan date: 2026-11-04

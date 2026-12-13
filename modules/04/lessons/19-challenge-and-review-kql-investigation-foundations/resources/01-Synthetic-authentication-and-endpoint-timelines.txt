@@ -1,0 +1,45 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 19: Challenge and review: KQL investigation foundations
+Resource: Synthetic authentication and endpoint timelines
+Purpose: Two self-contained KQL queries with traceable fixture events. Run each separately; change only the specified bound for each challenge.
+
+AUTHENTICATION TIMELINE — paste and run as one query:
+let WindowStart = datetime(2026-10-20T10:00:00Z);
+let WindowEnd = datetime(2026-10-20T10:15:00Z);
+let AsOf = datetime(2026-10-20T10:20:00Z);
+let Events = datatable(TimeGenerated:datetime, AvailableAt:datetime, Source:string, SourceId:string, Account:string, Device:string, Detail:string)
+[
+    datetime(2026-10-20T10:04:00Z), datetime(2026-10-20T10:06:00Z), "AuthFixture", "AUTH-101", "alex@contoso.example", "LAB-WS01", "Sign-in failure",
+    datetime(2026-10-20T10:08:00Z), datetime(2026-10-20T10:23:00Z), "EndpointFixture", "END-201", "alex@contoso.example", "LAB-WS01", "Process start",
+    datetime(2026-10-20T10:16:00Z), datetime(2026-10-20T10:17:00Z), "EndpointFixture", "END-202", "alex@contoso.example", "LAB-WS01", "Process start"
+];
+Events
+| where Source == "AuthFixture"
+| where TimeGenerated >= WindowStart and TimeGenerated < WindowEnd
+| where AvailableAt <= AsOf
+| project TimeGenerated, AvailableAt, Source, SourceId, Account, Device, Detail
+| order by TimeGenerated asc, SourceId asc
+
+Authentication challenge: Save the original query, then change only WindowEnd to datetime(2026-10-20T10:03:00Z) and run again. Restore datetime(2026-10-20T10:15:00Z) for the requested investigation window. Predicted SourceId values: original AUTH-101; narrowed window none; restored AUTH-101. Record what your own runs return.
+
+ENDPOINT TIMELINE — paste and run separately:
+let WindowStart = datetime(2026-10-20T10:00:00Z);
+let WindowEnd = datetime(2026-10-20T10:15:00Z);
+let AsOf = datetime(2026-10-20T10:20:00Z);
+let Events = datatable(TimeGenerated:datetime, AvailableAt:datetime, Source:string, SourceId:string, Account:string, Device:string, Detail:string)
+[
+    datetime(2026-10-20T10:04:00Z), datetime(2026-10-20T10:06:00Z), "AuthFixture", "AUTH-101", "alex@contoso.example", "LAB-WS01", "Sign-in failure",
+    datetime(2026-10-20T10:08:00Z), datetime(2026-10-20T10:23:00Z), "EndpointFixture", "END-201", "alex@contoso.example", "LAB-WS01", "Process start",
+    datetime(2026-10-20T10:16:00Z), datetime(2026-10-20T10:17:00Z), "EndpointFixture", "END-202", "alex@contoso.example", "LAB-WS01", "Process start"
+];
+Events
+| where Source == "EndpointFixture"
+| where TimeGenerated >= WindowStart and TimeGenerated < WindowEnd
+| where AvailableAt <= AsOf
+| project TimeGenerated, AvailableAt, Source, SourceId, Account, Device, Detail
+| order by TimeGenerated asc, SourceId asc
+
+Endpoint challenge: Save the original query, then change only AsOf to datetime(2026-10-20T10:25:00Z) and run again. Predicted SourceId values: initial cutoff none; later cutoff END-201. END-202 remains outside the event-time window. Record what your own runs return.
+
+AvailableAt is a simulation supplied in these literal rows. These queries do not measure ingestion time in a workspace.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,28 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 17: Reusable queries
+Resource: auth_focus_annotated.kql
+Purpose: Provide the reusable annotated query with explicit edit points, input requirements, assumptions, and output behavior.
+
+// Intent: inspect authentication outcomes for one account in a bounded interval.
+// Input: AuthFixture is an inline test table, not a workspace log table.
+// Requires: TimeGenerated datetime; SourceEventId, UserPrincipalName, Result strings.
+// Assumes: UTC event time; exact account match; start included, end excluded.
+// Edit: fromTime, untilTime, account; keep fromTime earlier than untilTime.
+// Output: one row per match; TimeGenerated, SourceEventId, UserPrincipalName, Result.
+// Order: TimeGenerated ascending, then SourceEventId ascending.
+// Empty: no input row matched these filters; not proof of no activity.
+let fromTime = datetime(2026-10-01T09:00:00Z);
+let untilTime = datetime(2026-10-01T10:00:00Z);
+let account = "alex@example.test";
+let AuthFixture = datatable(TimeGenerated:datetime, SourceEventId:string, UserPrincipalName:string, Result:string)
+[
+    datetime(2026-10-01T09:12:00Z), "AUTH-001", "alex@example.test", "Failure",
+    datetime(2026-10-01T09:14:00Z), "AUTH-002", "alex@example.test", "Success",
+    datetime(2026-10-01T09:16:00Z), "AUTH-003", "sam@example.test", "Failure"
+];
+AuthFixture
+| where TimeGenerated >= fromTime and TimeGenerated < untilTime
+| where UserPrincipalName == account
+| project TimeGenerated, SourceEventId, UserPrincipalName, Result
+| order by TimeGenerated asc, SourceEventId asc
+
+Verified course plan date: 2026-11-04

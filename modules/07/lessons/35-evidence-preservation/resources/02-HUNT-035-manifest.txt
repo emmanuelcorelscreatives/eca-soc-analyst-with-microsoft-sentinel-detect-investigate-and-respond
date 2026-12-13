@@ -1,0 +1,29 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 35: Evidence preservation
+Resource: HUNT-035-manifest.txt
+Purpose: Fill-in evidence manifest for the demonstrated CSV export. Log Analytics provides the CSV export choice; the manifest distinguishes the inline fixture from the workspace where its query ran. ([learn.microsoft.com](https://learn.microsoft.com/en-za/azure/azure-monitor/logs/log-analytics-tutorial?utm_source=openai))
+
+Hunt reference: HUNT-035
+Purpose: Preserve two previously selected synthetic authentication records for review.
+Evidence classification: Synthetic lab fixture; not production telemetry.
+Fixture source: Inline KQL datatable, training-auth-fixture-v1.
+Execution application: Azure portal > Log Analytics workspace > Logs, KQL mode.
+Execution workspace: [record the workspace actually used]
+Selection IDs: HUNT-101; HUNT-102
+Fixture raw event IDs: evt-101; evt-102
+Event-time selection: 2026-10-14T09:00:00Z inclusive to 2026-10-14T09:30:00Z exclusive
+Time basis: UTC event time in the inline fixture
+Projected fields: SelectionId, FixtureSource, RawEventId, EventTime, Account, Action
+Exact query file: HUNT-035-selection.kql
+Export action: Share > Export to CSV - all columns
+Accepted export file: HUNT-035-evidence.csv
+Extracted at (UTC): [fill in after export]
+Observed CSV data-row count: [fill in after opening the download]
+Prepared by: EMMANUEL CORELS [change to your own name when you prepare your copy]
+Working storage location: [record the actual restricted location]
+Authorized recipients: Preparer and named course reviewer via the approved lab submission location
+Transfer record: [date and time in UTC; destination; recipient or permitted group; fill in only when transferred]
+Redacted derivative, if any: [separate filename, omitted fields, reason, and authorized original location; otherwise write none]
+Replacement export, if any: [reason, replacement filename, and time; otherwise write none]
+Review check: Confirm header, observed data-row count, both SelectionId values, both RawEventId values, and event times against the saved query before sharing.
+
+Verified course plan date: 2026-11-04

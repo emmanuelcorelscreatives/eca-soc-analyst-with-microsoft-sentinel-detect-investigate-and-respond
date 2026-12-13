@@ -1,0 +1,3 @@
+# Recovery and revision
+If a lab-only tag was added in the exercise, confirm its target is synthetic C-01, record the original tag state, remove only the test tag, and verify the original state. Stop if the target or original state is uncertain. A denied attempt R01 needs no rollback because its recorded result is no action.
+If a package check fails: preserve the original files; compare inventory, timestamps, references, both exception switches, and the reported retained IDs. Fix the smallest identifiable inconsistency, describe the change in decisions.md, then repeat the same check without further edits. Never change original evidence merely to obtain a pass.

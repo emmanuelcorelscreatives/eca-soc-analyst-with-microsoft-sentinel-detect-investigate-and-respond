@@ -1,0 +1,19 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 12: Guided build: Data onboarding and quality
+Resource: lab_commands.txt
+Purpose: Keep the executable local steps and transformation together.
+
+Save soc_fixture.py in a new empty exercise folder.
+
+python soc_fixture.py --prepare
+python -m pip install azure-identity azure-monitor-ingestion
+
+In the custom-table Transformation editor, use:
+source
+| extend TimeGenerated = todatetime(EventTime)
+
+Replace each placeholder below with the value from your own lab route. Use the DCE Logs ingestion URI and the actual incoming stream name shown in the DCR. Do not put a secret in this command.
+python soc_fixture.py --upload --endpoint <LOGS_INGESTION_URI> --rule <DCR_IMMUTABLE_ID> --stream <DCR_STREAM_NAME> --workspace <WORKSPACE_NAME>
+
+The script prompts for tenant ID, client ID and a hidden client secret. Open schema.kql, counts.kql, rows.kql and duplicates.kql individually in the lab workspace's Logs view. Preserve fixture.json, inventory.json, the queries, and any upload_receipt.json together.
+
+Verified course plan date: 2026-11-04

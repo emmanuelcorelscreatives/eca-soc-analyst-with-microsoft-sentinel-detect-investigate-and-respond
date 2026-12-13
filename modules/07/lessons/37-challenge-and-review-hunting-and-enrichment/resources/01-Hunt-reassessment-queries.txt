@@ -1,0 +1,26 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 37: Challenge and review: Hunting and enrichment
+Resource: Hunt reassessment queries
+Purpose: Run the synthetic event and context records in the advanced hunting KQL editor.
+
+Event query:
+
+datatable(EventTime:datetime, EventRef:string, Source:string, Host:string, AccountLabel:string, PrincipalId:string, Observation:string) [
+ datetime(2026-10-20 09:14:00), 'AUTH-17', 'Identity', 'WS-14', 'alex', 'U-144', 'Successful sign-in',
+ datetime(2026-10-20 09:19:00), 'END-09', 'Endpoint', 'WS-14', 'alex', '', 'remote-support.exe started',
+ datetime(2026-10-20 09:20:00), 'NET-03', 'Network', 'WS-14', '', '', 'Outbound connection to 198.51.100.42'
+]
+| order by EventTime asc
+
+Context query: Run with the where line to inspect the older entries. Remove only that line and run again to inspect all five entries.
+
+datatable(Effective:datetime, Recorded:datetime, ContextRef:string, Source:string, Host:string, AccountLabel:string, PrincipalId:string, Statement:string) [
+ datetime(2026-10-01), datetime(2026-10-01), 'AS-OLD', 'Asset inventory', 'WS-14', '', 'U-144', 'Assigned to U-144',
+ datetime(2026-10-19), datetime(2026-10-21), 'AS-NEW', 'Asset inventory', 'WS-14', '', 'TECH-7', 'Reassigned to support pool',
+ datetime(2026-10-01), datetime(2026-10-01), 'ID-OLD', 'Identity directory', 'WS-14', 'alex', 'U-144', 'Local alias mapping',
+ datetime(2026-10-19), datetime(2026-10-21), 'ID-NEW', 'Identity directory', 'WS-14', 'alex', 'U-908', 'Local alias mapping',
+ datetime(2026-10-19 08:00:00), datetime(2026-10-19 08:00:00), 'CHG-22', 'Change schedule', 'WS-14', '', 'TECH-7', 'Approved support window 2026-10-20 09:00 to 09:30'
+]
+| where ContextRef in ('AS-OLD', 'ID-OLD')
+| order by Effective asc, ContextRef asc
+
+Verified course plan date: 2026-11-04

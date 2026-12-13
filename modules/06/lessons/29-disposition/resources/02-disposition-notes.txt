@@ -1,0 +1,36 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 29: Disposition
+Resource: disposition-notes.txt
+Purpose: Completed example of bounded case outcomes with evidence, confidence, limits, and unanswered questions.
+
+S-10
+Outcome: Suspicious
+Supported finding: E-12 records two failed attempts; E-11 records a later successful sign-in for the same account and address.
+Evidence confidence: Moderate for the observed pattern; low for attribution or authorization.
+Limit: Shared account and address do not prove the same person made every attempt. No direct session link or authorization record is supplied.
+Unanswered question: Was sid-10 authorized, and can session or device records connect it to the earlier failures?
+
+C-20
+Outcome: Confirmed
+Supported finding: An unauthorized mailbox forwarding rule was created through sid-21.
+Evidence: E-21 establishes the session; E-22 links the rule creation to it; R-21 and R-22 provide authorization context.
+Evidence confidence: High for unauthorized rule creation within this controlled case.
+Limit: These records do not establish message delivery or activity affecting another account.
+Unanswered question: Did any message match and use the forwarding rule?
+
+B-30
+Outcome: Benign
+Supported finding: The observed sign-in was part of an approved test.
+Evidence: E-31 records the sign-in; R-31 matches the account, host, and time; R-32 confirms the test activity.
+Evidence confidence: High for this specific sign-in.
+Limit: The approval does not cover other accounts, hosts, or times.
+Unanswered question: None required to explain this specific observed sign-in; reassess any activity outside the approved scope.
+
+U-40
+Outcome: Unresolved
+Supported finding: A-40 exists, but the underlying sign-in activity cannot be established from the supplied records.
+Evidence: A-40 is the alert; G-40 documents missing authentication collection for its time interval.
+Evidence confidence: Low for the claimed underlying activity.
+Limit: Missing records do not show that the sign-in happened or that it did not happen.
+Unanswered question: Did the sign-in occur, and was it authorized?
+
+Verified course plan date: 2026-11-04

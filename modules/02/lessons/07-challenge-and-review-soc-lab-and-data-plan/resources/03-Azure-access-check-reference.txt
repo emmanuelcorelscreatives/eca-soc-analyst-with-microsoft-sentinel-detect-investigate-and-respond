@@ -1,0 +1,11 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 7: Challenge and review: SOC lab and data plan
+Resource: Azure access-check reference
+Purpose: Support the portal check and keep role, scope, and authorization claims precise.
+
+At the intended Azure resource or resource group, use Access control (IAM) > Check access > View my access to inspect the signed-in account’s assignments at that scope and inherited from broader scopes. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/role-based-access-control/check-access?utm_source=openai))
+A check at one scope does not list assignments made only at child scopes; record which scope you selected. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/role-based-access-control/check-access?utm_source=openai))
+Microsoft Sentinel Reader supports viewing Sentinel data and resources; choose access for the actual task rather than treating a broader administrative role as the default fix. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/sentinel/roles?utm_source=openai))
+The Defender portal’s Sentinel navigation depends on appropriate Sentinel access; an analyst’s ability to enter the wider Defender portal alone does not establish Sentinel access. ([learn.microsoft.com](https://learn.microsoft.com/en-us/unified-secops/overview-plan?utm_source=openai))
+Assigning Azure roles requires role-assignment permissions; an analyst who cannot grant access should record a request for an authorized owner, not claim to have changed permissions. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal?WT.mc_id=AZ-MVP-5003556&utm_source=openai))
+
+Verified course plan date: 2026-11-04

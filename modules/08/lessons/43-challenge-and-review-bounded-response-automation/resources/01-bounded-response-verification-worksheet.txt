@@ -1,0 +1,108 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 43: Challenge and review: Bounded response automation
+Resource: bounded-response-verification-worksheet.txt
+Purpose: Record expected and observed behavior for the denial, approval, and recovery tests while preserving the evidence needed to reproduce the verification.
+
+BOUNDED RESPONSE VERIFICATION WORKSHEET
+
+Scope
+Incident: ______________________________________________
+Incident ID: ___________________________________________
+Playbook: ______________________________________________
+Protected target: ______________________________________
+Bounded test action: ___________________________________
+Known-good target state: _______________________________
+
+Evidence locations
+Workflow evidence: Logic Apps Runs history
+Target evidence: Microsoft Defender incident details and Activities
+
+TEST D-01 — INITIAL DENIAL CHALLENGE
+Precondition: __________________________________________
+Input decision: Deny
+Expected branch: False
+Expected protected-action status: Skipped
+Expected target state after test: ______________________
+Expectation recorded before execution: Yes / No
+Run start time: ________________________________________
+Observed approval output: ______________________________
+Observed branch: _______________________________________
+Observed protected-action status: ______________________
+Observed target state after test: ______________________
+Workflow status: _______________________________________
+Incident activity evidence: ____________________________
+Result: Passed / Failed / Unresolved
+Notes: __________________________________________________
+
+CORRECTION RECORD
+Observed discrepancy: __________________________________
+Evidence supporting the cause: __________________________
+Workflow change made: __________________________________
+Change saved and visually rechecked: Yes / No
+Baseline restored before retest: Yes / No
+Baseline restoration evidence: __________________________
+
+TEST D-02 — CORRECTED DENIAL RETEST
+Precondition: Protected target is in known-good state
+Input decision: Deny
+Expected branch: False
+Expected protected-action status: Skipped
+Expected target state after test: Known-good state unchanged
+Expectation recorded before execution: Yes / No
+Run start time: ________________________________________
+Observed approval output: ______________________________
+Observed branch: _______________________________________
+Observed protected-action status: ______________________
+Observed target state after test: ______________________
+Workflow status: _______________________________________
+Incident activity evidence: ____________________________
+Result: Passed / Failed / Unresolved
+Notes: __________________________________________________
+
+TEST A-01 — APPROVED LAB-ONLY ACTION
+Precondition: Protected target is in known-good state
+Input decision: Approve lab action
+Expected branch: True
+Expected protected-action status: Succeeded
+Expected target state after test: Intended lab change present exactly once
+Expectation recorded before execution: Yes / No
+Run start time: ________________________________________
+Observed approval output: ______________________________
+Observed branch: _______________________________________
+Observed protected-action status: ______________________
+Observed target state after test: ______________________
+Unintended target changes found: Yes / No
+Workflow status: _______________________________________
+Incident activity evidence: ____________________________
+Result: Passed / Failed / Unresolved
+Notes: __________________________________________________
+
+TEST R-01 — RECOVERY
+Precondition: Approved lab-only change is present
+Recovery method: _______________________________________
+Expected target state after recovery: Original known-good state
+Recovery start time: ___________________________________
+Observed target state after recovery: __________________
+Incident activity evidence: ____________________________
+Status unchanged from baseline: Yes / No
+Severity unchanged from baseline: Yes / No
+Owner unchanged from baseline: Yes / No
+Unintended tags or properties remaining: Yes / No
+Result: Passed / Failed / Unresolved
+Notes: __________________________________________________
+
+FINAL REVIEW
+Denied request is explicitly recorded: Yes / No
+Denied request leaves protected target unchanged: Yes / No
+Protected action is skipped on denial: Yes / No
+Approval identifies the exact target and action: Yes / No
+Approved action occurs exactly once: Yes / No
+Approved action is visible in target-side evidence: Yes / No
+Recovery returns target to known-good state: Yes / No
+Recovery is visible in target-side evidence: Yes / No
+Failed attempts and corrections are retained: Yes / No
+Another analyst can repeat the tests from this record: Yes / No
+
+Final outcome: Passed / Failed / Unresolved
+Reviewer notes: _________________________________________
+
+Verified course plan date: 2026-11-04

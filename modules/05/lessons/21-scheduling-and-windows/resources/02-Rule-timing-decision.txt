@@ -1,0 +1,21 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 21: Scheduling and windows
+Resource: Rule timing decision
+Purpose: Record the selected schedule, the evidence behind it, and the repeated-match handling.
+
+Behavioral query name: ____________________
+Source table and original event reference field: ____________________
+Fixture event-time field: TimeGenerated
+Fixture availability field: ArrivalTime
+Measured fixture lags: auth-A 8 minutes; auth-B 1 minute; auth-C 9 minutes; auth-D 1 minute.
+Largest observed fixture lag: 9 minutes.
+Chosen evaluation cadence: 5 minutes.
+Chosen event-time lookback: 15 minutes.
+Reason: 9 minutes observed lag + up to nearly 5 minutes until the next evaluation = nearly 14 minutes; test a 15-minute lookback.
+Five-minute lookback test: auth-B and auth-D selected; auth-A and auth-C missed.
+Fifteen-minute lookback without arrival gate: 8 selections across 4 source identifiers; auth-B and auth-D each selected 3 times.
+Fifteen-minute lookback with five-minute arrival gate: each of the 4 source identifiers selected once in the fixed-time simulation.
+Intended handling in an ingested-source query: retain the extended TimeGenerated lookback and restrict to newly ingested records using a verified, usable ingestion_time() value.
+Recheck condition: revisit the design if measured lag grows beyond the tested allowance or ingestion_time() is unavailable for the source.
+Live-rule validation notes, when performed: ____________________
+
+Verified course plan date: 2026-11-04

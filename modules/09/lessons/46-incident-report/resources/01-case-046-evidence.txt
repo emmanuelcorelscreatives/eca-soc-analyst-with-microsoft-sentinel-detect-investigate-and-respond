@@ -1,0 +1,20 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 46: Incident report
+Resource: case-046-evidence.txt
+Purpose: Controlled source inventory for following the report demonstration.
+
+SYNTHETIC CASE LAB-046
+All times UTC, 2026-10-15. These are supplied case records, not live Microsoft Sentinel results.
+
+Source: identity-fixture.csv
+A-201 | 09:12:04 | account=maya.chen@example.com | device=LAB-WS-07 | action=sign-in | result=failure
+A-202 | 09:13:20 | account=maya.chen@example.com | device=LAB-WS-07 | action=sign-in | result=success
+
+Source: endpoint-fixture.csv
+E-310 | 09:17:05 | account=maya.chen@example.com | device=LAB-WS-07 | action=process start | process=powershell.exe | command line not supplied | parent process not supplied
+
+Source: changes-fixture.csv
+M-010 | scheduled interval=09:00–09:30 | device=LAB-WS-07 | activity=support check | operator not listed
+
+Inventory limits: No actor confirmation, demonstrated sign-in-to-process linkage, process command line, follow-on activity, or complete data-access review is supplied.
+
+Verified course plan date: 2026-11-04

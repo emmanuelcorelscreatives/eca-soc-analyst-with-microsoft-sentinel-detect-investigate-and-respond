@@ -1,0 +1,94 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 38: Automation rules
+Resource: automation-rule-specification.txt
+Purpose: Provides a complete, auditable specification for the narrow incident-enrichment automation rule.
+
+AUTOMATION RULE SPECIFICATION
+
+Rule name: SOC-LAB | Route authentication incidents
+Lifecycle state: Proposed
+Workspace: [record workspace]
+Prepared by: [record analyst]
+Prepared time: [record time and timezone]
+
+PURPOSE
+Tag new medium-severity incidents from the controlled authentication analytics rule for the lab identity queue.
+
+PORTAL PATH
+security.microsoft.com
+Microsoft Sentinel > Configuration > Automation > Automation rules
+
+TRIGGER
+When incident is created
+
+CONDITIONS
+Condition group: AND
+Condition 1 property: Analytic rule name
+Condition 1 operator: Contains
+Condition 1 value: SOC-LAB | Authentication sequence
+Condition 2 property: Severity
+Condition 2 operator: Equals
+Condition 2 value: Medium
+
+ACTIONS
+Action 1: Add tags
+Tag value: route-identity-lab
+
+ALLOWED OUTPUTS
+Add the incident tag route-identity-lab.
+
+PROHIBITED OUTPUTS
+Do not assign an owner.
+Do not change incident status.
+Do not change incident severity.
+Do not close or classify the incident.
+Do not run a playbook.
+Do not send a message or notification.
+Do not create or update an external ticket.
+Do not modify a user, device, mailbox, application, network resource, or other security control.
+
+EXECUTION SETTINGS
+Rule expiration: Indefinite
+Order decision: Use the next available order unless a documented dependency requires otherwise.
+Documented order dependency: None identified / [describe dependency]
+
+POSITIVE VALIDATION
+Incident ID: [record value]
+Incident creation time and timezone: [record value]
+Created after deployment: [yes/no]
+Analytic rule: SOC-LAB | Authentication sequence
+Severity: Medium
+Expected result: Add route-identity-lab
+Actual result: [leave blank until observed]
+Observation evidence: [incident activity reference]
+
+UNRELATED-INCIDENT VALIDATION
+Incident ID: [record value]
+Incident creation time and timezone: [record value]
+Created after deployment: [yes/no]
+Analytic rule: [different analytics rule]
+Severity: Medium
+Expected result: No route-identity-lab tag and no other change by this automation
+Actual result: [leave blank until observed]
+Observation evidence: [incident activity reference]
+
+SEVERITY-BOUNDARY VALIDATION
+Incident ID: [record value]
+Analytic rule: SOC-LAB | Authentication sequence
+Severity: [value other than Medium]
+Expected result: No route-identity-lab tag and no other change by this automation
+Actual result: [leave blank until observed]
+
+DEPLOYMENT EVIDENCE
+Apply selected: [yes/no]
+Rule visible in Automation rules list: [yes/no]
+Observed state: [Enabled/Disabled/Not deployed]
+Deployment time and timezone: [record value]
+Deployment evidence reference: [record value]
+
+FINAL STATUS
+[Proposed / Deployed and unvalidated / Deployed and validated / Deployed with discrepancy]
+
+NOTES
+[Record observations without replacing expected results with assumptions.]
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,28 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 8: Connectors
+Resource: Source onboarding decision sheet
+Purpose: Record one justified, availability-qualified onboarding route for each live producer or supplied fixture.
+
+Duplicate one row for each distinct source.
+
+Source ID: ______
+Producer and location: ______
+Source owner or file identity: ______
+Live source or supplied fixture: ______
+Needed event type and category: ______
+Planned scope and approximate volume: ______
+Selected supported route: ______
+Why this route fits this producer: ______
+Expected destination table or offline file: ______
+Required workspace, tenant, machine, rule, and sending-identity access: ______
+Access checked; approval still required: ______
+Collection tier, retention, and budget boundary: ______
+Fallback if the selected route is unavailable: ______
+Availability status — selected and available / selected, approval required / offline fixture / not available: ______
+Evidence for the route decision — connector page or product documentation consulted: ______
+
+Conditional worked examples; replace their assumptions with your lab's actual inventory:
+Source A | Live interactive sign-ins from an approved Microsoft Entra lab tenant | Microsoft Entra ID connector, sign-in logs only | Expected destination: SigninLogs | Status: approval required until license and permissions are checked.
+Source B | Live Security events from a managed Azure Windows virtual machine | Windows Security Events via AMA | Expected destination: SecurityEvent | Status: blocked pending machine and rule access if those rights are absent.
+Source C | Supplied synthetic JSON file | Bounded Logs Ingestion API import to a clearly identified custom table if approved; otherwise retain as an offline fixture | Status: planned API import, approval required, or offline fixture. No live Microsoft Entra connection is implied.
+
+Verified course plan date: 2026-11-04

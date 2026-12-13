@@ -1,0 +1,14 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 33: Context
+Resource: Context lookup query
+Purpose: Reproduce the synthetic lead-to-asset and lead-to-identity comparison in Microsoft Sentinel Logs without ingesting data.
+
+let lead=datatable(LeadId:string,EventId:string,EventUtc:datetime,EventKind:string,Host:string,Account:string,LeadSource:string)["L-033","E-033",datetime(2026-10-14 09:12:00),"Process start","LAB-WS-17","svc-build@lab.example","endpoint-fixture-v1"];
+let assets=datatable(Host:string,AssetId:string,Role:string,Owner:string,Pattern:string,Maintenance:string,AssetAsOf:datetime,AssetSource:string)["LAB-WS-17","A-17","Shared lab workstation","Workplace Ops","Interactive tests","",datetime(2026-10-12 12:00:00),"asset-register-v1"];
+let identities=datatable(Account:string,IdentityId:string,IdentityRole:string,IdentityOwner:string,ExpectedHost:string,ExpectedHours:string,IdentityAsOf:datetime,IdentitySource:string)["svc-build@lab.example","I-04","Build automation","Build Ops","LAB-BLD-02","06:00-07:00 UTC",datetime(2026-08-01 12:00:00),"identity-roster-v1"];
+lead
+| lookup kind=leftouter assets on Host
+| lookup kind=leftouter identities on Account
+| extend AssetGap=iff(isempty(AssetId),"asset record absent",iff(isempty(Maintenance),"maintenance window absent","none recorded")), IdentityGap=iff(isempty(IdentityId),"identity record absent",iff(EventUtc-IdentityAsOf>30d,"identity record over 30 days old at event","none recorded"))
+| project LeadId,EventId,EventUtc,EventKind,Host,Account,LeadSource,AssetId,Role,Owner,Pattern,Maintenance,AssetAsOf,AssetSource,IdentityId,IdentityRole,IdentityOwner,ExpectedHost,ExpectedHours,IdentityAsOf,IdentitySource,AssetGap,IdentityGap
+
+Verified course plan date: 2026-11-04

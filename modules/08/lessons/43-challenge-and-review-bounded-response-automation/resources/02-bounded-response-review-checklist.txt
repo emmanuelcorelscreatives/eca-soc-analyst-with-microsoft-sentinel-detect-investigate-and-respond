@@ -1,0 +1,28 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 43: Challenge and review: Bounded response automation
+Resource: bounded-response-review-checklist.txt
+Purpose: Provide a short completion check before submitting the bounded-response challenge evidence.
+
+BOUNDED RESPONSE REVIEW CHECKLIST
+
+[ ] I named one exact protected target.
+[ ] I recorded the known-good target state before testing.
+[ ] I wrote the expected denial result before running the workflow.
+[ ] I launched the playbook from the intended Sentinel incident.
+[ ] I verified the approval response in Logic Apps Runs history.
+[ ] I verified which condition branch executed.
+[ ] I verified the protected action was skipped after denial.
+[ ] I refreshed and inspected the target after denial.
+[ ] I retained evidence from any failed test.
+[ ] I documented the workflow correction.
+[ ] I restored and verified the baseline before retesting.
+[ ] I repeated the denial test after the correction.
+[ ] I verified explicit approval for the exact incident and action.
+[ ] I verified the approved action ran exactly once.
+[ ] I checked the target for unintended property changes.
+[ ] I performed the recovery procedure.
+[ ] I verified the target returned to its known-good state.
+[ ] I found the forward and recovery transitions in incident Activities.
+[ ] I kept workflow status separate from control-test result.
+[ ] I marked unresolved results as unresolved rather than passed.
+
+Verified course plan date: 2026-11-04

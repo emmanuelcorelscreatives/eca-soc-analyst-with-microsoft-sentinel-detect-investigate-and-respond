@@ -1,0 +1,40 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 14: Filtering and projection
+Resource: Filtering and projection fixture
+Purpose: Run the synthetic KQL example, inspect its matching records, and retrieve an original fixture record by source label and ID.
+
+Paste and run this complete query in the Microsoft Defender Advanced hunting query editor:
+
+let FixtureEvents = datatable(TimeGenerated:datetime, SourceStream:string, SourceRecordId:string, Account:string, Computer:string, IPAddress:string, Result:string, ClientApp:string, OriginalDetail:string) [
+    datetime(2026-10-28T08:58:00Z), 'auth', 'auth-001', 'alex@contoso.example', 'WS-17', '198.51.100.24', 'Failure', 'Browser', 'password rejected',
+    datetime(2026-10-28T09:02:00Z), 'auth', 'auth-002', 'alex@contoso.example', 'WS-17', '198.51.100.24', 'Failure', 'Browser', 'password rejected',
+    datetime(2026-10-28T09:04:00Z), 'auth', 'auth-003', 'alex@contoso.example', 'WS-17', '198.51.100.24', 'Success', 'Browser', 'test sign-in completed',
+    datetime(2026-10-28T09:06:00Z), 'endpoint', 'endpoint-001', 'alex@contoso.example', 'WS-17', '198.51.100.24', 'Failure', 'EndpointTest', 'synthetic endpoint check',
+    datetime(2026-10-28T09:09:00Z), 'auth', 'auth-004', 'alex@contoso.example', 'WS-17', '203.0.113.8', 'Failure', 'LegacyClient', 'retry after test reset',
+    datetime(2026-10-28T09:10:00Z), 'auth', 'auth-005', 'sam@contoso.example', 'WS-17', '198.51.100.24', 'Failure', 'Browser', 'password rejected',
+    datetime(2026-10-28T09:11:00Z), 'auth', 'auth-007', 'alex@contoso.example', 'WS-18', '198.51.100.24', 'Failure', 'Browser', 'password rejected',
+    datetime(2026-10-28T09:15:00Z), 'auth', 'auth-006', 'alex@contoso.example', 'WS-17', '198.51.100.24', 'Failure', 'Browser', 'password rejected'
+];
+FixtureEvents
+| where TimeGenerated >= datetime(2026-10-28T09:00:00Z)
+| where TimeGenerated < datetime(2026-10-28T09:15:00Z)
+| where SourceStream == 'auth'
+| where Result == 'Failure'
+| where Account == 'alex@contoso.example'
+| where Computer == 'WS-17'
+| project TimeGenerated, SourceStream, SourceRecordId, Account, Computer, IPAddress, Result
+
+Expected matching source-label/ID pairs from the supplied fixture: auth/auth-002 and auth/auth-004. The first is stamped 09:02 UTC; the second, 09:09 UTC. The 09:15 UTC event is excluded because the end condition uses <.
+
+To inspect an original fixture record, retain the complete let FixtureEvents definition above and replace everything after its semicolon with:
+
+FixtureEvents
+| where SourceStream == 'auth' and SourceRecordId == 'auth-004'
+| project TimeGenerated, SourceStream, SourceRecordId, Account, Computer, IPAddress, Result, ClientApp, OriginalDetail
+
+To test a deliberately narrow output, retain the complete original filtering query and replace its final project line with:
+
+| project TimeGenerated, Account, Result
+
+Restore the seven-column project line when you finish the comparison.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,21 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 11: Quality checks
+Resource: quality-record.txt
+Purpose: A completed record for the constructed example that preserves the gap and duplicate instead of altering the observed rows.
+
+Inventory: Four constructed fixture entries in quality-checks.kql
+Event-time window, UTC: 2026-10-08 09:00:00 inclusive to 09:30:00 exclusive
+Audit snapshot, UTC: 2026-10-08 10:00:00; include arrivals at or before this time
+Comparison key: Source + EventId; one event expected for each listed pair
+Delayed-arrival rule: ArrivalTime minus EventTime greater than 10 minutes
+
+EndpointFixture / END-01: expected 1; seen 0 by the audit snapshot. ExpectedEventTime is 09:12 UTC. No observed event or arrival timestamp exists for this entry. Record as a collection gap at this snapshot; recheck without inventing a row.
+AuthFixture / AUTH-01: expected 1; seen 2. Both observed copies have EventTime 09:05 UTC; their ArrivalTime values are 09:06 and 09:07 UTC. Retain both rows and record the duplicate-count finding.
+AuthFixture / AUTH-02: expected 1; seen 1. EventTime 09:10 UTC; ArrivalTime 09:26 UTC; lag 16 minutes. Record a delayed-arrival finding against the 10-minute rule.
+EndpointFixture / END-02: expected 1; seen 1. EventTime 09:20 UTC; ArrivalTime 09:22 UTC; lag 2 minutes. No count or timing finding under these rules.
+
+What the checks establish: discrepancies between this inventory and these observed fixture rows at the stated snapshot.
+Cause of discrepancies: not established by these checks.
+Gap recheck time, UTC: __________
+Recheck observation and disposition: __________
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,17 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 22: Entity mapping
+Resource: Synthetic entity-field inspection query
+Purpose: Create three self-contained sample rows in Advanced hunting to inspect candidate account and host fields without reading workspace data or creating an alert.
+
+datatable(TimeGenerated:datetime, Source:string, SourceEventId:string, AccountName:string, AccountUPNSuffix:string, HostName:string, HostDnsDomain:string)
+[
+    datetime(2026-11-03T10:00:00Z), "identity", "AUTH-101", "mira", "training.example", "", "",
+    datetime(2026-11-03T10:04:00Z), "endpoint", "END-201", "mira", "training.example", "LAB-WS01", "training.example",
+    datetime(2026-11-03T10:09:00Z), "endpoint", "END-202", "mira", "", "LAB-WS01.training.example", ""
+]
+| extend AccountReady = isnotempty(AccountName) and isnotempty(AccountUPNSuffix),
+         HostReady = isnotempty(HostName) and isnotempty(HostDnsDomain) and HostName !contains "."
+| project TimeGenerated, Source, SourceEventId, AccountName, AccountUPNSuffix, HostName, HostDnsDomain, AccountReady, HostReady
+
+These readiness expressions check only the stated sample format. Confirm source meanings separately. Do not use this inline sample as a scheduled detection rule.
+
+Verified course plan date: 2026-11-04

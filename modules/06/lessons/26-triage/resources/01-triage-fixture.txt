@@ -1,0 +1,22 @@
+SOC Analyst with Microsoft Sentinel: Detect, Investigate and Respond — Lesson 26: Triage
+Resource: triage-fixture.txt
+Purpose: Controlled synthetic incident record used for the worked triage example.
+
+SYNTHETIC TRAINING RECORD
+Incident: 26-014
+Alert: AL-17
+Alert title: Failed sign-in followed by success
+Alert severity: Medium
+Alert created: 2026-10-21 14:09 UTC
+
+Supplied authentication events:
+EVT-201 | 2026-10-21 14:02 UTC | Failed sign-in | ops-review@training.example | 198.51.100.24 | finance-admin
+EVT-202 | 2026-10-21 14:06 UTC | Successful sign-in | ops-review@training.example | 198.51.100.24 | finance-admin
+
+Supplied context:
+Training asset inventory: finance-admin is a high-impact application.
+Approved test-egress list: 198.51.100.24 is not listed.
+
+The record supplies no operator confirmation, completeness assessment for the egress list, additional authentication records, device identifier, or post-sign-in application activity.
+
+Verified course plan date: 2026-11-04
