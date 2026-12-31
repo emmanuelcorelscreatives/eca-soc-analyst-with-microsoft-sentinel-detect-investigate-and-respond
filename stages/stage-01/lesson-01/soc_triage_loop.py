@@ -97,15 +97,13 @@ if __name__ == "__main__":
     print(f"True-positive alerts linked: {report['true_positive_alert_count']}")
     print(f"Correlated incidents       : {len(report['incidents'])}")
     for inc in report["incidents"]:
-        print(f"
-  [{inc['incident_id']}] {inc['account_upn']} on {inc['device_name']}")
+        print(f"\n  [{inc['incident_id']}] {inc['account_upn']} on {inc['device_name']}")
         print(f"    Assigned Tier : {inc['assigned_tier']}")
         print(f"    Linked Alerts : {', '.join(inc['alert_ids'])} across {', '.join(inc['tables_involved'])}")
         print(f"    MITRE Chain   : {' -> '.join(inc['mitre_tactics'])} ({', '.join(inc['mitre_techniques'])})")
         print(f"    Source IPs    : {', '.join(inc['source_ips'])}")
         for step_num, act in enumerate(inc["recommended_actions"], start=1):
             print(f"    Action {step_num}      : {act}")
-    print("
-=== SENTINEL DEFENDER-PORTAL WORKFLOW MAP ===")
+    print("\n=== SENTINEL DEFENDER-PORTAL WORKFLOW MAP ===")
     for stage, blade in report["sentinel_blade_map"].items():
         print(f"  {stage:<24} -> {blade}")
