@@ -1,0 +1,9 @@
+// 02_failed_signin_spike.kql
+// Detect accounts hit with repeated failed Entra ID sign-ins over 15-minute windows
+SigninLogs
+| where TimeGenerated > ago(24h)
+| where ResultType != "0"
+| summarize FailedAttempts = count(), DistinctIPs = dcount(IPAddress), SampleIPs = make_set(IPAddress, 5)
+    by UserPrincipalName, bin(TimeGenerated, 15m)
+| where FailedAttempts >= 10
+| sort by FailedAttempts desc

@@ -1,0 +1,10 @@
+// 01_triage_high_severity_incidents.kql
+// Tier 1 shift-start queue: latest snapshot of open High/Medium incidents
+SecurityIncident
+| where TimeGenerated > ago(24h)
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+| where Status in ("New", "Active")
+| where Severity in ("High", "Medium")
+| project IncidentNumber, Title, Severity, Status, Owner = tostring(Owner.assignedTo), CreatedTimeUtc, AlertIds
+| sort by Severity asc, CreatedTimeUtc asc
+| take 25

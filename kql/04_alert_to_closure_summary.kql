@@ -1,0 +1,9 @@
+// 04_alert_to_closure_summary.kql
+// Measure TruePositive vs. FalsePositive closure ratios over the last 7 days
+SecurityIncident
+| where TimeGenerated > ago(7d)
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+| where Status == "Closed"
+| summarize IncidentCount = count(), AvgHoursToClose = round(avg(datetime_diff('minute', ClosedTimeUtc, CreatedTimeUtc)) / 60.0, 2)
+    by Classification
+| sort by IncidentCount desc

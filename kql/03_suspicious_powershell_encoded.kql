@@ -1,0 +1,8 @@
+// 03_suspicious_powershell_encoded.kql
+// Hunt for encoded or hidden PowerShell commands on Defender for Endpoint devices
+DeviceProcessEvents
+| where TimeGenerated > ago(24h)
+| where FileName in~ ("powershell.exe", "pwsh.exe")
+| where ProcessCommandLine has_any ("-enc", "-encodedcommand", "-w hidden", "downloadstring")
+| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, ProcessCommandLine
+| sort by Timestamp desc
