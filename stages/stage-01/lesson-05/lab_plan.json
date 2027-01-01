@@ -1,0 +1,13 @@
+{
+  "company": "Northstar Meridian Logistics",
+  "same_entra_tenant": true,
+  "azure_spending_limit_on": true,
+  "upgrade_to_pay_as_you_go": false,
+  "monthly_budget_usd": 20,
+  "budget_alert_percents": [25, 50, 75, 100],
+  "daily_ingestion_cap_gb": 1,
+  "recurring_billing_off": true,
+  "commitment_tier_selected": false,
+  "synthetic_users_only": true,
+  "resource_group": "rg-sentinel-lab-2027"
+}
