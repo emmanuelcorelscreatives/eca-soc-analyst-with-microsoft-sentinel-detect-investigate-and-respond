@@ -117,3 +117,70 @@ pytest -v: 2 passed
 ### Why the Naive Check Fails
 
 Counting rows and assuming six tasks means six functions fails because two tasks could share one function while another function is missing. The audit counts tasks per function and then names every function whose count is zero.
+
+## Stage 1 — Lesson 3: Attacker Models — Cyber Kill Chain, MITRE ATT&CK v20, Pyramid of Pain & MITRE D3FEND (2027)
+
+This lesson runs completely offline. It needs no Azure trial and no internet connection. Open the cloned course repository in Visual Studio Code, then use the integrated terminal.
+
+### Copy-Pasteable Commands (Run in the VS Code Integrated Terminal)
+
+```bash
+# 1. Confirm the cloned repository, then enter the Lesson 3 lab
+git remote -v && git log -1 --oneline && ls
+cd stages/stage-01/lesson-03 && pwd && ls -la
+
+# 2. Map the phishing-to-ransomware story onto Kill Chain stages, ATT&CK techniques, and Pyramid levels
+python3 map_attack_story.py
+
+# 3. Failure-first check: block only the hash and show what is still possible
+python3 show_hash_only_gap.py
+
+# 4. Verify the mapping and the Pyramid ranking
+pytest -v
+```
+
+### What the Lab Data Contains (`attack_story.json`)
+
+Five synthetic events for Northstar Meridian Logistics, from a phishing email to ransomware.
+
+| Step | Kill Chain stage | ATT&CK | Indicator | Pyramid level |
+|---|---|---|---|---|
+| 1 | Delivery | Initial Access T1566 | invoice-portal.example | 3 Domain names |
+| 2 | Exploitation | Execution T1059.001 | powershell.exe -enc | 6 TTPs |
+| 3 | Installation | Persistence T1547.001 | Run key | 4 Network/host artifacts |
+| 4 | Command and Control | Command and Control T1071.001 | 203.0.113.44 | 2 IP addresses |
+| 5 | Actions on Objectives | Impact T1486 | 9f2c1a7e4b8d0c55 | 1 Hash values |
+
+### Line-by-Line Explanation: `map_attack_story.py`
+
+- **`PYRAMID`:** Maps each indicator type to a Pyramid of Pain level and a label, from hash at level 1 to TTP at level 6. The key is the indicator type stored in the JSON.
+- **`load_story`:** Reads `attack_story.json` beside the script, so the lab still finds the story if the terminal starts in another folder.
+- **`rank_indicator`:** Looks up the type and raises an error if the type is unknown, so a misspelled indicator cannot silently receive the wrong rank.
+- **The report loop:** Prints each step with its Kill Chain stage, ATT&CK tactic, technique ID, and Pyramid level.
+- **`max(...)`:** Compares Pyramid levels and keeps the event with the highest level. That is why the hardest indicator is chosen by durability, not by the order of the story.
+
+### Line-by-Line Explanation: `show_hash_only_gap.py`
+
+- **`blocked`:** Keeps only events whose indicator type is hash.
+- **`remaining`:** Keeps every event a hash-only block would miss.
+- **The printed gap:** Reports `Hash-only blocks: 1 of 5 events` and lists the phishing domain, the PowerShell TTP, the Run key artifact, and the command-and-control IP.
+- **`TTP path still open`:** True when any remaining event is a TTP.
+
+### Verified Output
+
+```text
+Northstar Meridian Logistics: phishing-to-ransomware
+1. Delivery | Initial Access T1566 | invoice-portal.example -> Pyramid 3: Domain names
+2. Exploitation | Execution T1059.001 | powershell.exe -enc -> Pyramid 6: TTPs
+3. Installation | Persistence T1547.001 | HKCU\Software\Microsoft\Windows\CurrentVersion\Run -> Pyramid 4: Network/host artifacts
+4. Command and Control | Command and Control T1071.001 | 203.0.113.44 -> Pyramid 2: IP addresses
+5. Actions on Objectives | Impact T1486 | 9f2c1a7e4b8d0c55 -> Pyramid 1: Hash values
+Hardest indicator to change: powershell.exe -enc (T1059.001)
+Hash-only blocks: 1 of 5 events
+TTP path still open: True
+pytest -v: 2 passed
+```
+
+### Why the Naive Check Fails
+
+Blocking the ransomware hash removes one file, but the attacker can change the file. The phishing domain, the encoded PowerShell behavior, the Run key, and the command-and-control address can still be used. A detection on the behavior is harder for the attacker to abandon.

@@ -25,6 +25,8 @@
 
 - **Stage 1: SOC Foundations, Ethics & Sentinel Platform Orientation (Lessons 1–7)**
   - [Lesson 1: What a SOC Analyst Does — Tiers, Playbooks & Response Loop (2027)](stages/stage-01/lesson-01/README.md) — synthetic alert-to-closure lab, naive vs. entity-correlated triage, Tier 1 job-description map, pytest checks, and [Lesson 1 Cheat Sheet (PDF)](stages/stage-01/lesson-01/Lesson_01_Cheat_Sheet.pdf)
+  - Lesson 2: Security Operations Frameworks — NIST CSF 2.0, NIST SP 800-61 Rev. 3, SOC-CMM & Incident Lifecycle (2027) — [lab](stages/stage-01/lesson-02/) and [Lesson 2 Cheat Sheet (PDF)](stages/stage-01/lesson-02/Lesson_02_Cheat_Sheet.pdf)
+  - Lesson 3: Attacker Models — Cyber Kill Chain, MITRE ATT&CK, Pyramid of Pain & MITRE D3FEND (2027) — [lab](stages/stage-01/lesson-03/) and [Lesson 3 Cheat Sheet (PDF)](stages/stage-01/lesson-03/Lesson_03_Cheat_Sheet.pdf)
 - **Stage 2:** KQL for SOC Analysts (Lessons 8–15)
 - **Stage 3:** Data Connectors, AMA, Custom Logs & ASIM Normalization (Lessons 16–24)
 - **Stage 4:** Data Tiers, Data Lake, Summary Rules & Cost Control (Lessons 25–30)

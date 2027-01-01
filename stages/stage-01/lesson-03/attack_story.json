@@ -1,0 +1,11 @@
+{
+  "company": "Northstar Meridian Logistics",
+  "story": "phishing-to-ransomware",
+  "events": [
+    {"step": 1, "summary": "Phishing email delivers a link to a fake invoice portal", "kill_chain": "Delivery", "attack_tactic": "Initial Access", "technique_id": "T1566", "indicator": "invoice-portal.example", "indicator_type": "domain"},
+    {"step": 2, "summary": "User opens the lure and PowerShell downloads the payload", "kill_chain": "Exploitation", "attack_tactic": "Execution", "technique_id": "T1059.001", "indicator": "powershell.exe -enc", "indicator_type": "ttp"},
+    {"step": 3, "summary": "Payload writes a Run key so it starts again after reboot", "kill_chain": "Installation", "attack_tactic": "Persistence", "technique_id": "T1547.001", "indicator": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run", "indicator_type": "host_artifact"},
+    {"step": 4, "summary": "Host beacons to the command-and-control server", "kill_chain": "Command and Control", "attack_tactic": "Command and Control", "technique_id": "T1071.001", "indicator": "203.0.113.44", "indicator_type": "ip"},
+    {"step": 5, "summary": "Ransomware encrypts shared logistics files", "kill_chain": "Actions on Objectives", "attack_tactic": "Impact", "technique_id": "T1486", "indicator": "9f2c1a7e4b8d0c55", "indicator_type": "hash"}
+  ]
+}
