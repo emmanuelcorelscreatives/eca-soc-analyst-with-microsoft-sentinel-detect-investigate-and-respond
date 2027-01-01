@@ -261,3 +261,97 @@ pytest -v: 2 passed
 ### Why the Naive Upload Fails
 
 Treating every file as safe to upload would copy a real employer VPN log and a real client mailbox export into the practice lab. Those files can identify real people. The classification check blocks them before they enter the lab, which is what ROE-04 requires.
+
+## Stage 1 — Lesson 5: Lab Environment Planning and Cost Guardrails (2027)
+
+This lesson is the offline planning lesson. It checks the planned zero-cost guardrails in Visual Studio Code. It does not start an Azure free account, a Microsoft Sentinel trial, or a Microsoft 365 E5 trial.
+
+### Copy-Pasteable Commands (Run in the VS Code Integrated Terminal)
+
+```bash
+# 1. Confirm the cloned repository, then enter the Lesson 5 lab
+git remote -v && git log -1 --oneline && ls
+cd stages/stage-01/lesson-05 && pwd && ls -la
+
+# 2. Check each planned cost guardrail
+python3 check_cost_guardrails.py
+
+# 3. Failure-first check: a budget is not a hard stop
+python3 show_missing_guardrail_gap.py
+
+# 4. Verify the planned guardrails
+pytest -v
+```
+
+### What the Lab Plan Contains (`lab_plan.json`)
+
+The plan is for the fictional Northstar Meridian Logistics lab.
+
+| Setting | Planned value | Why it matters |
+|---|---|---|
+| Same Microsoft Entra tenant | true | The Azure subscription and the Microsoft 365 E5 trial must share one tenant |
+| Azure spending limit on | true | The spending limit is on by default and equals the credit, USD 200 for an Azure free account |
+| Upgrade to pay-as-you-go | false | Upgrading can remove the spending protection |
+| Monthly budget | 20 USD | Course alert budget, not a hard stop |
+| Budget alerts | 25, 50, 75, and 100 percent | Email alerts at 5, 10, 15, and 20 USD |
+| Daily ingestion cap | 1 GB | Stops billable Analytics or Basic collection for the rest of the 24-hour period |
+| Recurring billing off | true | Prevents the Microsoft 365 trial from renewing into a paid subscription |
+| Commitment tier selected | false | Commitment tiers start at 100 GB/day and are not part of the free lab |
+| Synthetic users only | true | E5 trial licenses are for synthetic users only |
+
+### Line-by-Line Explanation: `check_cost_guardrails.py`
+
+- **`load`:** Reads `lab_plan.json` beside the script, so the plan is found even if the terminal starts in another folder.
+- **`checks`:** Compares nine planned settings with the course guardrails and records true or false for each one.
+- **The result loop:** Prints `PASS` or `FAIL` for the shared tenant, the spending limit, the pay-as-you-go setting, the 20 dollar budget, the four alert levels, the 1 GB daily cap, recurring billing off, no commitment tier, and synthetic users only.
+- **`Guardrails passed`:** Prints `9 of 9` when every planned setting matches. If any required setting is wrong, the script stops with exit code 1.
+- **What this does not do:** The check does not create a resource group, a budget, or a workspace. It only verifies the plan.
+
+### Line-by-Line Explanation: `show_missing_guardrail_gap.py`
+
+- **The opening line:** Asks what would happen if the 20 dollar budget were treated as a hard stop.
+- **Budgets notify only:** Microsoft documents that budget alerts do not stop resources, and that consumption is not stopped when a budget threshold is exceeded.
+- **Cost reporting lag:** Cost and usage data is typically available within 8 to 24 hours, so a quiet budget page is not proof that nothing is running.
+- **The remaining guardrails:** The script repeats the planned budget, confirms the Azure spending limit is on, confirms the daily cap of 1 GB, and names the Azure spending limit as the guardrail that still has to stay on.
+
+### Line-by-Line Explanation: `test_lab_plan.py`
+
+- **`test_guardrails_are_planned`:** Asserts that the nine planned guardrails are present.
+- **`test_budget_is_not_the_only_stop`:** Asserts that the spending limit stays on and the daily ingestion cap stays 1 GB.
+
+### Verified Output
+
+```text
+Northstar Meridian Logistics: planned lab guardrails
+PASS same Entra tenant
+PASS Azure spending limit on
+PASS pay-as-you-go upgrade off
+PASS monthly budget is $20
+PASS budget alerts at 25, 50, 75, and 100 percent
+PASS daily ingestion cap is 1 GB
+PASS recurring billing off
+PASS no commitment tier
+PASS synthetic users only
+Guardrails passed: 9 of 9
+
+If the $20 budget were treated as a hard stop:
+  budgets notify only; they do not stop resources
+  cost reporting can lag 8-24 hours
+Planned monthly budget: $20
+Azure spending limit on: True
+Daily ingestion cap GB: 1
+Guardrail that still has to stay on: Azure spending limit
+
+pytest -v: 2 passed
+```
+
+### Why a Budget Is Not a Hard Stop
+
+A budget is a warning. Microsoft Cost Management sends notifications when a threshold is crossed, but the resources keep running. The Azure spending limit is the guardrail that prevents spending over the credit amount. Keep that spending limit on, and do not upgrade the free account to pay-as-you-go.
+
+### Verified Microsoft Limits Used in the Plan
+
+- Azure free account: 200 dollar credit for 30 days, spending protection on so the credit card is not charged.
+- Microsoft Sentinel free trial: first 10 GB/day of Analytics logs free for 31 days, subject to a 20 workspace limit per Azure tenant. The Training Lab README says a 30-day free trial, so the course plans around 30 days.
+- Microsoft 365 E5 trial: 25 licenses for one month. Turn off recurring billing under Billing, then Your products.
+- Microsoft Sentinel Training Lab sample data is about 10 MB.
