@@ -1,0 +1,8 @@
+{
+  "status": "PASSED",
+  "video": "/workspace/soc-sentinel-2027/lesson02/lesson02_4k.mp4",
+  "is_short": false,
+  "manifest": "/workspace/soc-sentinel-2027/lesson02/beats_manifest.json",
+  "engine_enforced": true,
+  "passed_utc": "2026-12-31T23:59:52.333529Z"
+}

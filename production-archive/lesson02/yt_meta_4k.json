@@ -1,0 +1,24 @@
+{
+  "title": "SOC Frameworks 2027: NIST CSF 2.0, SP 800-61 Rev. 3, SOC-CMM & Incident Lifecycle — Lesson 2",
+  "visibility": "public",
+  "playlist": "SOC Analyst with Microsoft Sentinel 2027: Detect, Investigate and Respond",
+  "category": "Science & Technology",
+  "language": "en",
+  "description": "Welcome to Lesson 2 of SOC Analyst with Microsoft Sentinel 2027: Detect, Investigate and Respond by Emmanuel Corels Academy.\n\nA breach can be contained perfectly, and the audit can still fail. The auditor asks who approved the escalation policy, and where it is written down. That quiet room means nobody owned preparation.\n\nWhat You Will Master in Lesson 2:\n- Why ad-hoc incident response fails an audit when preparation has no owner\n- The six NIST CSF 2.0 functions, with Govern at the center, using a commercial-airline analogy\n- How NIST SP 800-61 Revision 3, published in April 2025, maps incident response onto CSF 2.0 as a Community Profile\n- The five SOC-CMM domains: Business, People, Process, Technology, and Services\n- A Visual Studio Code lab that maps Northstar Meridian Logistics SOC tasks to CSF 2.0, then removes the Govern task and reports the missing Govern gap\n\nChapters:\n00:00 The Audit Question — Why Ad-Hoc Incident Response Breaks Down\n01:17 NIST CSF 2.0 Six Functions — Govern at the Center\n03:00 NIST SP 800-61 Rev. 3 — Incident Response Across the CSF 2.0 Lifecycle\n04:32 SOC-CMM — Measuring SOC Maturity Across Five Domains\n06:02 VS Code Lab — Mapping Northstar Meridian SOC Tasks to CSF 2.0\n08:32 Pause and Predict — Running the Map, the Govern Gap and Pytest\n09:56 Production Reality Check and Recap — Next Up: Attacker Models\n\nFull structured course on Udemy (Course ID 7543551) with the downloadable Commands and Explanations PDF and Lesson 2 Cheat Sheet PDF.\nWebsite: https://www.emmanuelcorels.com",
+  "tags": [
+    "SOC Analyst 2027",
+    "NIST CSF 2.0",
+    "NIST SP 800-61",
+    "SOC-CMM",
+    "Incident Response",
+    "Microsoft Sentinel 2027",
+    "Cybersecurity Tutorial",
+    "Emmanuel Corels Academy"
+  ],
+  "pinned_comment": "Lesson 2 maps SOC work onto NIST CSF 2.0, NIST SP 800-61 Rev. 3, and SOC-CMM. Before running incident_lifecycle_map.py, did you predict three preparation tasks and three response tasks, and that removing SOC-01 leaves Govern missing? Drop your prediction below. Next up: Lesson 3 attacker models.",
+  "thumbnail": "thumb_16x9.jpg",
+  "captions": [
+    "lesson02.srt",
+    "lesson02.vtt"
+  ]
+}

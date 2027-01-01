@@ -1,0 +1,18 @@
+{
+  "udemy_course_id": 7543551,
+  "course_title": "SOC Analyst with Microsoft Sentinel 2027: Detect, Investigate and Respond",
+  "pricing_tier": "Tier 2",
+  "section_number": 1,
+  "section_title": "Stage 1 — SOC Foundations & Zero-Cost Lab Architecture",
+  "lecture_number": 2,
+  "lecture_title": "SOC Frameworks 2027: NIST CSF 2.0, SP 800-61r3, SOC-CMM & IR Lifecycle",
+  "free_preview": false,
+  "description": "Place SOC work inside NIST CSF 2.0, NIST SP 800-61 Rev. 3, and SOC-CMM, then build an incident lifecycle map in Visual Studio Code and prove the missing Govern gap.",
+  "downloadable_resources": [
+    "Lesson_02_Cheat_Sheet.pdf",
+    "COMMANDS_AND_EXPLANATIONS.pdf"
+  ],
+  "captions": [
+    "lesson02.vtt"
+  ]
+}

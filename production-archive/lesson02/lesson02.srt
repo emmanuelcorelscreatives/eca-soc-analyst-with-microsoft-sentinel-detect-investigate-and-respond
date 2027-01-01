@@ -1,0 +1,711 @@
+1
+00:00:00,000 --> 00:00:04,280
+Why do experienced security teams still
+fail audits after they handled an incident
+
+2
+00:00:04,300 --> 00:00:09,080
+perfectly well? Picture the review meeting
+after a serious breach at Northstar
+
+3
+00:00:09,100 --> 00:00:14,740
+Meridian Logistics. The incident was
+contained, the stolen token was revoked, and
+
+4
+00:00:14,760 --> 00:00:20,140
+the laptop was rebuilt. Then the auditor
+asks one simple question: who approved the
+
+5
+00:00:20,160 --> 00:00:23,020
+escalation policy, and
+where is it written down?
+
+6
+00:00:23,660 --> 00:00:28,460
+The room goes quiet. The team responded
+well, but nobody owned the preparation.
+
+7
+00:00:29,320 --> 00:00:33,080
+That gap is exactly what security
+operations frameworks exist to close.
+
+8
+00:00:33,960 --> 00:00:39,680
+Welcome to Lesson 2 of SOC Analyst with
+Microsoft Sentinel 2027: Detect, Investigate
+
+9
+00:00:39,920 --> 00:00:45,960
+and Respond. In Lesson 1 we met the Tier
+1, Tier 2, and Tier 3 roles and the Detect,
+
+10
+00:00:46,120 --> 00:00:50,580
+Investigate, Respond loop. Today we
+place that daily work inside the industry
+
+11
+00:00:50,600 --> 00:00:57,680
+frameworks that employers, auditors, and
+regulators actually use: NIST CSF 2.0, NIST
+
+12
+00:00:57,700 --> 00:01:02,780
+SP 800-61 Revision 3, and
+the SOC-CMM maturity model.
+
+13
+00:01:03,440 --> 00:01:08,240
+By the end, you will be able to tag any
+SOC task to a framework function, explain
+
+14
+00:01:08,260 --> 00:01:13,160
+why preparation matters as much as response,
+and build an incident lifecycle map for
+
+15
+00:01:13,180 --> 00:01:16,740
+a fictional company in Visual
+Studio Code, completely offline.
+
+16
+00:01:17,280 --> 00:01:21,720
+Let's start with the NIST
+Cybersecurity Framework, version 2.0.
+
+17
+00:01:22,280 --> 00:01:23,860
+Think of a commercial airline.
+
+18
+00:01:24,420 --> 00:01:29,880
+Before a single passenger boards, someone
+owns the safety policy, decides who is
+
+19
+00:01:29,900 --> 00:01:32,220
+accountable, and signs off on the rules.
+
+20
+00:01:32,880 --> 00:01:38,140
+That is governance. Then the airline lists
+every aircraft, route, and crew member,
+
+21
+00:01:38,340 --> 00:01:40,860
+which is identifying what it must protect.
+
+22
+00:01:41,560 --> 00:01:44,960
+It services engines and trains
+staff, which is protecting.
+
+23
+00:01:45,720 --> 00:01:48,880
+It watches instruments for warning
+lights, which is detecting.
+
+24
+00:01:49,500 --> 00:01:53,040
+It follows checklists when something
+goes wrong, which is responding.
+
+25
+00:01:53,060 --> 00:01:58,180
+And it repairs, reviews, and returns the
+aircraft to service, which is recovering.
+
+26
+00:01:59,080 --> 00:02:04,140
+CSF 2.0 organizes cybersecurity risk
+management into those same six functions:
+
+27
+00:02:04,960 --> 00:02:09,660
+Govern, Identify, Protect,
+Detect, Respond, and Recover.
+
+28
+00:02:10,440 --> 00:02:12,900
+The big change in version 2.0 is Govern.
+
+29
+00:02:13,600 --> 00:02:17,180
+It sits at the center of the wheel because
+it decides how the other five functions
+
+30
+00:02:17,200 --> 00:02:19,620
+are directed, funded, and measured.
+
+31
+00:02:20,140 --> 00:02:25,840
+For a SOC analyst, Govern shows up as the
+escalation policy, the RACI matrix that
+
+32
+00:02:25,860 --> 00:02:30,100
+says who is responsible and who is
+accountable, and the risk appetite leadership
+
+33
+00:02:30,120 --> 00:02:35,520
+agrees to. Identify covers asset inventories
+and watchlists of high-risk accounts.
+
+34
+00:02:36,160 --> 00:02:40,840
+Protect covers Conditional Access, multi-factor
+authentication, and least-privilege
+
+35
+00:02:40,860 --> 00:02:42,680
+permissions in Microsoft Sentinel.
+
+36
+00:02:43,640 --> 00:02:47,640
+Detect is where most analysts spend
+their shift: analytics rules and incident
+
+37
+00:02:47,660 --> 00:02:50,720
+queues. Respond is
+containment and communication.
+
+38
+00:02:51,420 --> 00:02:54,160
+Recover is restoring services
+and learning from what happened.
+
+39
+00:02:54,680 --> 00:02:58,780
+When you can place your own task on this
+wheel, you can explain to anyone why that
+
+40
+00:02:58,800 --> 00:03:02,420
+task matters. Now let's connect
+that wheel to incident response.
+
+41
+00:03:03,380 --> 00:03:10,260
+NIST Special Publication 800-61 Revision
+3 was published in final form in April
+
+42
+00:03:10,280 --> 00:03:14,540
+2025, and it supersedes
+Revision 2 from August 2012.
+
+43
+00:03:15,520 --> 00:03:19,640
+The older revision described incident
+response as its own four-phase lifecycle:
+
+44
+00:03:20,340 --> 00:03:26,680
+preparation, detection and analysis,
+containment eradication and recovery, and
+
+45
+00:03:26,700 --> 00:03:30,680
+post-incident activity. Revision
+3 takes a different approach.
+
+46
+00:03:31,180 --> 00:03:36,760
+Its full title calls it a CSF 2.0 Community
+Profile, which means it maps incident
+
+47
+00:03:36,780 --> 00:03:42,520
+response recommendations directly onto the
+six CSF 2.0 functions, so response is no
+
+48
+00:03:42,540 --> 00:03:46,720
+longer treated as a separate activity
+that starts only after an alert fires.
+
+49
+00:03:47,400 --> 00:03:51,540
+In practice, we can still group the work
+into two pillars that are easy to remember.
+
+50
+00:03:52,260 --> 00:03:57,640
+The preparation pillar is Govern, Identify,
+and Protect: the policies, inventories,
+
+51
+00:03:57,660 --> 00:04:00,000
+and safeguards you build
+before anything happens.
+
+52
+00:04:00,460 --> 00:04:05,080
+The response pillar is Detect, Respond,
+and Recover: finding the incident,
+
+53
+00:04:05,400 --> 00:04:07,840
+containing it, and
+restoring normal operations.
+
+54
+00:04:07,860 --> 00:04:13,560
+Our lab uses familiar phase labels next
+to each task, Prepare, Detect and Analyze,
+
+55
+00:04:14,080 --> 00:04:19,160
+Contain Eradicate and Recover, and
+Post-Incident Activity, so you can see how the
+
+56
+00:04:19,180 --> 00:04:22,900
+classic lifecycle language lines
+up with the CSF 2.0 functions.
+
+57
+00:04:23,600 --> 00:04:25,300
+The lesson for an analyst is simple.
+
+58
+00:04:25,760 --> 00:04:30,940
+If preparation is weak, every response
+becomes slower, more expensive, and harder to
+
+59
+00:04:30,960 --> 00:04:34,320
+defend afterwards. Frameworks
+tell you what good looks like.
+
+60
+00:04:34,880 --> 00:04:38,200
+A maturity model tells you how
+good your own SOC is today.
+
+61
+00:04:39,180 --> 00:04:44,040
+SOC-CMM, the Security Operations
+Center Capability Maturity Model, is a
+
+62
+00:04:44,060 --> 00:04:47,780
+self-assessment model built specifically
+for security operations centers.
+
+63
+00:04:48,620 --> 00:04:54,640
+It looks at five domains: Business,
+People, Process, Technology, and Services.
+
+64
+00:04:55,540 --> 00:05:00,160
+Business asks whether the SOC has a clear
+mandate, budget, and reporting line.
+
+65
+00:05:00,700 --> 00:05:04,160
+People asks whether analysts are
+hired, trained, and retained.
+
+66
+00:05:04,900 --> 00:05:10,100
+Process asks whether triage, escalation,
+and handover are documented and repeatable.
+
+67
+00:05:10,520 --> 00:05:15,340
+Technology asks whether the SIEM, endpoint,
+and automation tools actually support
+
+68
+00:05:15,360 --> 00:05:21,080
+those processes. Services asks what the
+SOC delivers, such as monitoring, incident
+
+69
+00:05:21,100 --> 00:05:23,660
+response, threat hunting, and reporting.
+
+70
+00:05:24,420 --> 00:05:28,520
+Each domain is scored on maturity
+levels, from ad-hoc work that depends on
+
+71
+00:05:28,540 --> 00:05:32,540
+individual heroes up to measured,
+continuously improved operations.
+
+72
+00:05:33,260 --> 00:05:35,380
+Here is why this matters to you as an analyst.
+
+73
+00:05:35,940 --> 00:05:40,480
+When a SOC scores low on Process, you
+feel it as unclear escalation rules and
+
+74
+00:05:40,500 --> 00:05:45,140
+inconsistent ticket notes. When it scores
+low on Technology, you feel it as missing
+
+75
+00:05:45,160 --> 00:05:50,660
+logs and noisy alerts. Mapping a painful
+task to a SOC-CMM domain helps you explain
+
+76
+00:05:50,680 --> 00:05:54,180
+the root cause to a manager instead
+of just complaining about the symptom.
+
+77
+00:05:54,800 --> 00:05:59,920
+In our lab, each Northstar Meridian task
+also carries a SOC-CMM domain, so you can
+
+78
+00:05:59,940 --> 00:06:01,580
+see the frameworks side by side.
+
+79
+00:06:01,880 --> 00:06:06,200
+Now let's switch into Visual Studio Code,
+where our cloned course repository is
+
+80
+00:06:06,220 --> 00:06:11,040
+open, with the file tree on the left,
+the source file in the editor, and the
+
+81
+00:06:11,060 --> 00:06:16,460
+integrated terminal at the bottom
+showing the corels@ecacademy-lab prompt.
+
+82
+00:06:17,100 --> 00:06:21,580
+Every command and line-by-line explanation
+here is also in the downloadable Commands
+
+83
+00:06:21,600 --> 00:06:27,480
+and Explanations guide. Open
+stages, stage-01, lesson-02.
+
+84
+00:06:28,320 --> 00:06:31,520
+This lesson needs no Azure trial
+and no internet connection.
+
+85
+00:06:32,420 --> 00:06:35,560
+First, open csf_soc_tasks.json.
+
+86
+00:06:36,320 --> 00:06:39,440
+It lists six SOC tasks for
+Northstar Meridian Logistics.
+
+87
+00:06:40,280 --> 00:06:46,920
+Each task has a task ID, a plain
+description, a CSF 2.0 function, an incident
+
+88
+00:06:46,940 --> 00:06:52,680
+lifecycle phase label, a SOC-CMM domain,
+and the Microsoft Sentinel or Defender
+
+89
+00:06:52,700 --> 00:06:54,840
+portal area where the work happens.
+
+90
+00:06:55,560 --> 00:07:00,520
+SOC-01 defines the escalation policy
+and RACI matrix, tagged Govern.
+
+91
+00:07:01,280 --> 00:07:06,400
+SOC-02 maintains the crown-jewel asset
+inventory and Entra ID risk watchlists,
+
+92
+00:07:06,900 --> 00:07:12,700
+tagged Identify. SOC-03 enforces Conditional
+Access, multi-factor authentication,
+
+93
+00:07:13,240 --> 00:07:16,140
+and least-privilege Sentinel
+roles, tagged Protect.
+
+94
+00:07:16,840 --> 00:07:22,200
+SOC-04 correlates SigninLogs, OfficeActivity,
+and DeviceProcessEvents through
+
+95
+00:07:22,220 --> 00:07:24,380
+analytics rules, tagged Detect.
+
+96
+00:07:25,140 --> 00:07:32,300
+SOC-05 isolates workstation NSM-WKS-042
+and revokes a stolen token through a
+
+97
+00:07:32,320 --> 00:07:34,560
+human-approved playbook, tagged Respond.
+
+98
+00:07:35,260 --> 00:07:40,000
+SOC-06 validates a clean endpoint
+rebuild, restores service, and runs the
+
+99
+00:07:40,020 --> 00:07:42,180
+lessons-learned review, tagged Recover.
+
+100
+00:07:42,860 --> 00:07:47,800
+Next, open incident_lifecycle_map.py
+and walk through it line by line.
+
+101
+00:07:48,400 --> 00:07:52,840
+CSF_ORDER lists the six functions in
+framework order, so the report always prints
+
+102
+00:07:52,860 --> 00:07:57,860
+them the same way. PREPARE_FUNCTIONS
+groups Govern, Identify, and Protect, and
+
+103
+00:07:57,880 --> 00:08:01,060
+RESPONSE_FUNCTIONS groups
+Detect, Respond, and Recover.
+
+104
+00:08:01,640 --> 00:08:05,680
+The naive way to audit coverage would be
+to count rows and assume six tasks means
+
+105
+00:08:05,700 --> 00:08:10,560
+six functions. That fails because two tasks
+could share one function while another
+
+106
+00:08:10,580 --> 00:08:15,040
+function is missing entirely. So
+audit_lifecycle_coverage counts tasks per function
+
+107
+00:08:15,060 --> 00:08:19,220
+with Counter, then builds missing as the
+list of functions whose count is zero.
+
+108
+00:08:19,760 --> 00:08:24,640
+It adds the preparation and response pillar
+totals, and sets csf2_complete to true
+
+109
+00:08:24,660 --> 00:08:29,180
+only when missing is empty. That is why
+the check is reliable: it tests every
+
+110
+00:08:29,200 --> 00:08:31,820
+function by name, not
+just the number of tasks.
+
+111
+00:08:32,280 --> 00:08:39,040
+Before I run python3 incident_lifecycle_map.py,
+take five seconds to pause and
+
+112
+00:08:39,060 --> 00:08:43,740
+predict: how many tasks will land in
+the preparation pillar, how many in the
+
+113
+00:08:43,760 --> 00:08:47,580
+response pillar, and will
+CSF 2.0 coverage be complete?
+
+114
+00:08:48,320 --> 00:08:50,340
+Let's run it now in the integrated terminal.
+
+115
+00:08:51,220 --> 00:08:55,780
+Here is the report. All six tasks print
+with their function and lifecycle phase.
+
+116
+00:08:56,640 --> 00:09:01,000
+Prepare, meaning Govern, Identify,
+and Protect, has three tasks.
+
+117
+00:09:01,580 --> 00:09:06,500
+Respond, meaning Detect, Respond,
+and Recover, also has three tasks.
+
+118
+00:09:07,140 --> 00:09:11,840
+CSF 2.0 Full Coverage prints True,
+with missing equal to an empty list.
+
+119
+00:09:11,860 --> 00:09:14,100
+Now let's prove the gap check works.
+
+120
+00:09:14,680 --> 00:09:18,720
+Watch what happens when the Govern task
+is removed, just like the audit meeting at
+
+121
+00:09:18,740 --> 00:09:22,820
+the start of this lesson. In the
+integrated terminal I run python3
+
+122
+00:09:22,840 --> 00:09:29,420
+show_govern_gap.py, a short check from this
+lesson folder that loads the same tasks,
+
+123
+00:09:29,860 --> 00:09:33,240
+drops SOC-01, and calls
+the same audit function.
+
+124
+00:09:33,860 --> 00:09:37,900
+The result prints csf2_complete
+False and missing_functions Govern.
+
+125
+00:09:37,920 --> 00:09:42,380
+That is the quiet room from our opening,
+turned into a measurable finding.
+
+126
+00:09:43,420 --> 00:09:46,740
+Finally, run pytest -v
+in the lesson-02 folder.
+
+127
+00:09:47,320 --> 00:09:51,860
+Two tests pass: one confirms full coverage
+with three preparation and three response
+
+128
+00:09:51,880 --> 00:09:55,840
+tasks, and one confirms that
+removing Govern is detected as a gap.
+
+129
+00:09:56,180 --> 00:09:59,040
+Let's pause for a quick thirty-second
+Production Reality Check.
+
+130
+00:09:59,760 --> 00:10:04,680
+In a real organization, framework mapping
+is not a one-time spreadsheet exercise.
+
+131
+00:10:05,240 --> 00:10:09,780
+Auditors and customers ask for evidence,
+so each task should point to a real
+
+132
+00:10:09,800 --> 00:10:14,920
+artifact: the written escalation
+policy, the current asset inventory, the
+
+133
+00:10:14,940 --> 00:10:19,060
+Conditional Access configuration, or
+the incident ticket with its timeline.
+
+134
+00:10:19,940 --> 00:10:24,100
+Frameworks also overlap, and different
+teams may tag the same task slightly
+
+135
+00:10:24,120 --> 00:10:28,520
+differently, so agree on definitions with
+your lead and apply them consistently.
+
+136
+00:10:29,200 --> 00:10:32,560
+And maturity scores are a guide
+for improvement, not a competition.
+
+137
+00:10:33,200 --> 00:10:38,060
+Now let's recap Lesson 2. You learned why
+ad-hoc response fails when preparation has
+
+138
+00:10:38,080 --> 00:10:44,220
+no owner. You mapped the six NIST CSF 2.0
+functions, with Govern at the center, and
+
+139
+00:10:44,240 --> 00:10:51,280
+saw how NIST SP 800-61 Revision 3, published
+in April 2025, ties incident response
+
+140
+00:10:51,300 --> 00:10:54,640
+to those functions as a
+CSF 2.0 Community Profile.
+
+141
+00:10:55,320 --> 00:11:01,300
+You met the five SOC-CMM domains,
+Business, People, Process, Technology, and
+
+142
+00:11:01,320 --> 00:11:06,480
+Services. And in Visual Studio Code you
+built and tested an incident lifecycle map
+
+143
+00:11:06,500 --> 00:11:10,140
+for Northstar Meridian Logistics,
+including the missing Govern gap.
+
+144
+00:11:10,800 --> 00:11:16,240
+Next up in Lesson 3, we study attacker
+models: the Cyber Kill Chain, MITRE ATT&CK,
+
+145
+00:11:16,560 --> 00:11:19,180
+the Pyramid of Pain, and MITRE D3FEND.
+
+146
+00:11:19,660 --> 00:11:22,580
+I'm Emmanuel Corels, and I'll
+see you in the next lesson.

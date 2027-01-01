@@ -1,0 +1,35 @@
+{
+  "lesson": "lesson02",
+  "course": "SOC Analyst with Microsoft Sentinel 2027: Detect, Investigate and Respond",
+  "udemy_course_id": 7543551,
+  "audited_at": "2027-01-01T01:00:00+01:00",
+  "human_ollama_walkthrough_tone": true,
+  "browser_url_download_provenance_shown": true,
+  "loading_wait_times_cut": true,
+  "everyday_analogy_vivid_visuals_no_bland_icons": true,
+  "all_narrated_commands_shown_live": true,
+  "shorts_5_frame_qa_passed": true,
+  "shorts_kinetic_2d_motion_no_static_stills": true,
+  "course_visual_toolkit_applied": {
+    "hub_rule": "dd795bf",
+    "rendered_editorial_pages": [
+      "s03a: NIST CSRC SP 800-61 Rev. 3 publication page, framed editorial plate with circle, highlight, and underline",
+      "s04a: SOC-CMM introduction page, framed editorial plate with highlights"
+    ],
+    "data_charts": [
+      "s07a: labeled chart of tasks per CSF 2.0 function, full map vs Govern removed, from verified lab counts"
+    ],
+    "vscode_project_view": "s05-s06 recorded in VS Code on wallpaper_4k.png with file tree, open source file, integrated terminal prompt corels@ecacademy-lab, and focus highlights"
+  },
+  "vscode_project_view_rule_78_applied": true,
+  "course_visual_toolkit_rule_88_applied": true,
+  "qa_notes": {
+    "video_qa_gate_4k": "PASSED after sparse-opening re-renders: 0 sparse slides, A/V drift 0.020s, timeline checkpoints PASS drift 0.0133s",
+    "sparse_fix": "Motion openings s01b, s02a, s02b, s03b, s04b, s07b previously showed only a headline. Opening nodes moved to 0.25s and those scenes re-rendered.",
+    "cue_time": "Three cuts sit in sentence pauses: s04a 0.255s, s05 0.189s, s07a 0.170s before the next spoken word. cue_time set to the cut for those three; phrase itself is within 1.0s. Other cue_time values are Whisper onsets within 0.15s.",
+    "provenance": "Narration states the cloned course repository is open in VS Code before the lab commands. The pre-record git remote output was cleared before capture, so the remote URL is not on screen.",
+    "commands": "s06 shows python3 incident_lifecycle_map.py, python3 show_govern_gap.py, and pytest -v typed and executed, with 2 passed.",
+    "analogy": "s02a uses the commercial airline preparation analogy for CSF 2.0 functions.",
+    "shorts": "Short QA gate PASSED, verbatim 1.0, 5-frame strip reviewed. Short segments are kinetic lesson clips plus a 0.40s thumbnail cover."
+  }
+}
