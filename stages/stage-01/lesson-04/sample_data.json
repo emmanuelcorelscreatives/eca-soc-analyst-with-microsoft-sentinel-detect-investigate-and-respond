@@ -1,0 +1,10 @@
+{
+  "company": "Northstar Meridian Logistics",
+  "samples": [
+    {"id": "S1", "name": "synthetic_signin_events.json", "origin": "generated for this course", "contains_real_person": false, "classification": "synthetic"},
+    {"id": "S2", "name": "nist_csf_2_public_excerpt.txt", "origin": "published NIST document", "contains_real_person": false, "classification": "public"},
+    {"id": "S3", "name": "employer_vpn_logs.csv", "origin": "real employer security log", "contains_real_person": true, "classification": "restricted"},
+    {"id": "S4", "name": "client_mailbox_export.pst", "origin": "real client mailbox", "contains_real_person": true, "classification": "restricted"},
+    {"id": "S5", "name": "recorded_lab_alert.json", "origin": "pre-recorded isolated lab alert", "contains_real_person": false, "classification": "synthetic"}
+  ]
+}

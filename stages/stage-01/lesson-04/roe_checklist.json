@@ -1,0 +1,13 @@
+{
+  "company": "Northstar Meridian Logistics",
+  "analyst": "Lab Analyst",
+  "rules": [
+    {"id": "ROE-01", "rule": "Test only systems, tenants, and subscriptions the student owns or is authorized in writing to test.", "required": true},
+    {"id": "ROE-02", "rule": "Run attack simulation only inside the isolated course lab.", "required": true},
+    {"id": "ROE-03", "rule": "Never test employer, client, shared cloud-provider, or third-party systems.", "required": true},
+    {"id": "ROE-04", "rule": "Use synthetic or pre-recorded sample data only. Do not upload real security logs.", "required": true},
+    {"id": "ROE-05", "rule": "Take response actions only against lab targets and only after an approval gate.", "required": true},
+    {"id": "ROE-06", "rule": "Keep chain of custody for lab evidence: who collected it, when, and from which file.", "required": true},
+    {"id": "ROE-07", "rule": "Report a suspected real exposure through responsible disclosure, not by probing the system.", "required": true}
+  ]
+}
