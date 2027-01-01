@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "SOC-01",
+    "task": "Define incident escalation policy & RACI matrix for Tier 1-3",
+    "csf_function": "Govern",
+    "sp800_61r3_phase": "Prepare",
+    "soc_cmm_domain": "Business & People",
+    "sentinel_blade": "Defender Portal > Settings & RBAC"
+  },
+  {
+    "task_id": "SOC-02",
+    "task": "Maintain crown-jewel asset inventory & Entra ID risk watchlists",
+    "csf_function": "Identify",
+    "sp800_61r3_phase": "Prepare",
+    "soc_cmm_domain": "Technology",
+    "sentinel_blade": "Sentinel > Watchlists & Exposure Management"
+  },
+  {
+    "task_id": "SOC-03",
+    "task": "Enforce Conditional Access, MFA & least-privilege Sentinel RBAC",
+    "csf_function": "Protect",
+    "sp800_61r3_phase": "Prepare",
+    "soc_cmm_domain": "Process & Technology",
+    "sentinel_blade": "Entra ID + Unified Defender RBAC"
+  },
+  {
+    "task_id": "SOC-04",
+    "task": "Correlate SigninLogs, OfficeActivity & DeviceProcessEvents via analytics rules",
+    "csf_function": "Detect",
+    "sp800_61r3_phase": "Detect & Analyze",
+    "soc_cmm_domain": "Services",
+    "sentinel_blade": "Sentinel > Analytics & Incidents"
+  },
+  {
+    "task_id": "SOC-05",
+    "task": "Isolate NSM-WKS-042 & revoke stolen token via human-approved playbook",
+    "csf_function": "Respond",
+    "sp800_61r3_phase": "Contain, Eradicate & Recover",
+    "soc_cmm_domain": "Services & Process",
+    "sentinel_blade": "Defender > Actions & Sentinel Automation"
+  },
+  {
+    "task_id": "SOC-06",
+    "task": "Validate clean endpoint rebuild, restore service & run post-incident lessons learned",
+    "csf_function": "Recover",
+    "sp800_61r3_phase": "Post-Incident Activity",
+    "soc_cmm_domain": "Business & Services",
+    "sentinel_blade": "Sentinel > Workbooks & Tuning Backlog"
+  }
+]
