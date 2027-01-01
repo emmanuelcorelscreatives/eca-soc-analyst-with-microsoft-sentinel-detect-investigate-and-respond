@@ -184,3 +184,80 @@ pytest -v: 2 passed
 ### Why the Naive Check Fails
 
 Blocking the ransomware hash removes one file, but the attacker can change the file. The phishing domain, the encoded PowerShell behavior, the Run key, and the command-and-control address can still be used. A detection on the behavior is harder for the attacker to abandon.
+
+## Stage 1 — Lesson 4: Ethics, Legal Boundaries, and Rules of Engagement (2027)
+
+This lesson runs completely offline. It needs no Azure trial and no internet connection. Open the cloned course repository in Visual Studio Code, then use the integrated terminal.
+
+### Copy-Pasteable Commands (Run in the VS Code Integrated Terminal)
+
+```bash
+# 1. Confirm the cloned repository, then enter the Lesson 4 lab
+git remote -v && git log -1 --oneline && ls
+cd stages/stage-01/lesson-04 && pwd && ls -la
+
+# 2. Sign the seven required rules of engagement
+python3 sign_roe_checklist.py
+
+# 3. Classify each sample as synthetic, public, or restricted
+python3 classify_sample_data.py
+
+# 4. Failure-first check: what an unrestricted upload would do
+python3 show_restricted_upload_gap.py
+
+# 5. Verify the checklist and the restricted samples
+pytest -v
+```
+
+### What the Lab Data Contains (`sample_data.json`)
+
+Five samples for Northstar Meridian Logistics. Synthetic and public samples may enter the lab. Restricted samples stay out.
+
+| Sample | File | Classification | Lab decision |
+|---|---|---|---|
+| S1 | synthetic_signin_events.json | synthetic | allowed in lab |
+| S2 | nist_csf_2_public_excerpt.txt | public | allowed in lab |
+| S3 | employer_vpn_logs.csv | restricted | blocked from lab |
+| S4 | client_mailbox_export.pst | restricted | blocked from lab |
+| S5 | recorded_lab_alert.json | synthetic | allowed in lab |
+
+### Line-by-Line Explanation: `sign_roe_checklist.py`
+
+- **`load`:** Reads `roe_checklist.json` beside the script, so the checklist is found even if the terminal starts in another folder.
+- **The rule loop:** Prints each rule identifier, whether it is required, and the rule text. ROE-01 through ROE-07 cover authorization, isolated attack simulation, third-party systems, sample data, approval gates, chain of custody, and responsible disclosure.
+- **`missing`:** Collects any required rule whose flag is not true. If that list is not empty, the script prints the unsigned identifiers and stops with exit code 1.
+- **The signed line:** Prints `Signed by Lab Analyst: 7 of 7 required rules accepted` only when every required rule is accepted, then states that lab authorization is the isolated course lab only.
+
+### Line-by-Line Explanation: `classify_sample_data.py`
+
+- **`ALLOWED`:** The set of classifications that may enter the lab: synthetic and public.
+- **`classify`:** Returns the stored classification and raises an error for an unknown label, so a misspelled class cannot be treated as allowed.
+- **The sample loop:** Counts each class and prints `allowed in lab` or `blocked from lab`.
+- **The counts line:** Reports synthetic 2, public 1, and restricted 2.
+
+### Line-by-Line Explanation: `show_restricted_upload_gap.py`
+
+- **`restricted`:** Keeps only samples classified as restricted.
+- **The printed gap:** Names the employer VPN log and the client mailbox export that an unrestricted upload would copy into the lab.
+- **`Restricted samples blocked`:** Reports 2 of 5.
+- **`ROE-04`:** Names the rule that an unrestricted upload would break: use synthetic or pre-recorded sample data only.
+
+### Verified Output
+
+```text
+Signed by Lab Analyst: 7 of 7 required rules accepted
+Lab authorization: isolated course lab only
+S1 synthetic_signin_events.json | synthetic | allowed in lab
+S2 nist_csf_2_public_excerpt.txt | public | allowed in lab
+S3 employer_vpn_logs.csv | restricted | blocked from lab
+S4 client_mailbox_export.pst | restricted | blocked from lab
+S5 recorded_lab_alert.json | synthetic | allowed in lab
+Counts: synthetic 2, public 1, restricted 2
+Restricted samples blocked: 2 of 5
+Rule broken by unrestricted upload: ROE-04
+pytest -v: 2 passed
+```
+
+### Why the Naive Upload Fails
+
+Treating every file as safe to upload would copy a real employer VPN log and a real client mailbox export into the practice lab. Those files can identify real people. The classification check blocks them before they enter the lab, which is what ROE-04 requires.
