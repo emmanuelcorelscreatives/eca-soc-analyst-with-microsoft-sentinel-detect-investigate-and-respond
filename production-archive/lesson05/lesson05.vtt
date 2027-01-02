@@ -1,0 +1,374 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.360
+A free trial can be used up before
+the first useful lab begins.
+
+00:00:04.260 --> 00:00:08.240
+Imagine starting an Azure free account on
+the day you only meant to read the setup
+
+00:00:08.260 --> 00:00:12.640
+notes, then discovering later that the
+thirty-day window is already shorter than the
+
+00:00:12.660 --> 00:00:16.480
+course. The account still works,
+but the clock has already moved.
+
+00:00:17.220 --> 00:00:23.040
+Welcome to Lesson 5 of SOC Analyst with
+Microsoft Sentinel 2027: Detect, Investigate
+
+00:00:23.060 --> 00:00:28.280
+and Respond. In Lesson 4 we set the
+ethics and rules of engagement that decide
+
+00:00:28.300 --> 00:00:29.920
+whether a lab is allowed to run.
+
+00:00:30.480 --> 00:00:35.540
+Today we prepare the lab environment itself:
+the Azure free account, the Microsoft
+
+00:00:35.560 --> 00:00:41.960
+Sentinel free trial, the Microsoft 365 E5
+free trial, the cost guardrails, and the
+
+00:00:41.980 --> 00:00:43.580
+Microsoft Sentinel Training Lab.
+
+00:00:44.100 --> 00:00:48.860
+Lessons 1 through 4 stayed offline on
+purpose, so no trial day was spent on
+
+00:00:48.880 --> 00:00:52.740
+preparation. This lesson explains the
+plan and checks that plan offline.
+
+00:00:53.440 --> 00:00:55.340
+It does not start a trial from this recording.
+
+00:00:55.980 --> 00:00:57.320
+Start with the shape of the lab.
+
+00:00:58.040 --> 00:01:02.940
+Think of a shared office key. If the Azure
+subscription and the Microsoft 365 trial
+
+00:01:02.960 --> 00:01:08.220
+are opened in different Microsoft Entra
+tenants, later onboarding of Sentinel to the
+
+00:01:08.240 --> 00:01:12.000
+Microsoft Defender portal is like trying
+to use a key from another building.
+
+00:01:12.840 --> 00:01:15.280
+The course rule is to keep
+them in the same Entra tenant.
+
+00:01:16.040 --> 00:01:20.600
+The Azure free account gives a 200 dollar
+credit for 30 days, and the spending limit
+
+00:01:20.620 --> 00:01:25.240
+stays on. Do not upgrade to pay as you
+go, and do not remove that spending limit.
+
+00:01:25.940 --> 00:01:29.760
+The Microsoft Sentinel free trial covers
+up to 10 gigabytes a day of ingestion.
+
+00:01:30.640 --> 00:01:35.700
+The billing page says 31 days, and the
+Training Lab README says 30 days, so the
+
+00:01:35.720 --> 00:01:41.560
+course plans around 30 days. The Microsoft
+365 E5 free trial includes 25 licenses
+
+00:01:41.580 --> 00:01:45.360
+for one month. Use those licenses
+for synthetic users only.
+
+00:01:46.240 --> 00:01:50.520
+Immediately turn off recurring billing
+in the Microsoft 365 admin center, under
+
+00:01:50.540 --> 00:01:55.680
+Billing, then Your products. GitHub Copilot
+Free is a separate free tier used later,
+
+00:01:56.180 --> 00:01:58.260
+not a cloud trial that has to start today.
+
+00:01:58.800 --> 00:02:01.100
+A budget is a warning, not a locked door.
+
+00:02:01.900 --> 00:02:06.020
+In Azure Cost Management, the course creates
+a 20 dollar monthly budget with email
+
+00:02:06.040 --> 00:02:13.600
+alerts at 25 percent, which is 5 dollars,
+at 50 percent, which is 10 dollars, at 75
+
+00:02:13.620 --> 00:02:17.640
+percent, which is 15 dollars, and
+at 100 percent, which is 20 dollars.
+
+00:02:18.280 --> 00:02:21.340
+Those alerts notify you.
+They do not stop resources.
+
+00:02:22.240 --> 00:02:27.840
+Cost reporting can also lag 8 to 24 hours,
+so a quiet budget page is not proof that
+
+00:02:27.860 --> 00:02:32.320
+nothing is running. The Azure spending limit
+is the guardrail that still has to stay
+
+00:02:32.340 --> 00:02:37.920
+on. A 1 gigabyte daily ingestion cap is
+set on the Log Analytics workspace, and it
+
+00:02:37.940 --> 00:02:39.840
+applies to Analytics and Basic tables.
+
+00:02:40.480 --> 00:02:45.160
+Small lab virtual machines are deallocated
+after each session so compute credit is
+
+00:02:45.180 --> 00:02:49.040
+not burned overnight. The lab resource
+group is the folder that holds these
+
+00:02:49.060 --> 00:02:53.360
+resources, so deleting that group at the
+end of the window removes the lab together.
+
+00:02:53.860 --> 00:02:58.700
+Use synthetic users, documentation
+addresses from the reserved test ranges, and
+
+00:02:58.720 --> 00:03:01.200
+made-up hostnames from
+Northstar Meridian Logistics.
+
+00:03:01.840 --> 00:03:06.160
+The Microsoft Sentinel Training Lab is
+the shared dataset for later lessons.
+
+00:03:06.780 --> 00:03:12.240
+Its README says to expect very little or
+no cost because the sample data is about 10
+
+00:03:12.260 --> 00:03:17.420
+megabytes. It uses pre-recorded data, so
+the course does not need real customer
+
+00:03:17.440 --> 00:03:22.520
+logs. The workspace is connected to the
+Defender portal and set as the primary
+
+00:03:22.540 --> 00:03:26.120
+workspace, and the data lake is
+recommended for later exercises.
+
+00:03:27.260 --> 00:03:31.340
+Those portal steps belong to the live
+tenant, and they are not performed in this
+
+00:03:31.360 --> 00:03:36.900
+offline preparation. What we can do now is
+read the plan, check the guardrails, and
+
+00:03:36.920 --> 00:03:39.160
+review the setup guide in Visual Studio Code.
+
+00:03:39.820 --> 00:03:43.740
+Later lessons deploy the Training
+Lab solution and leave its optional
+
+00:03:43.760 --> 00:03:45.600
+custom-detection identity empty.
+
+00:03:46.320 --> 00:03:51.420
+For today, the important idea is that
+the dataset is small, pre-recorded, and
+
+00:03:51.440 --> 00:03:55.480
+shared, so the lab stays inside the free
+allowances when the guardrails are in
+
+00:03:55.500 --> 00:04:00.420
+place. Now switch into Visual Studio Code,
+where the cloned course repository is
+
+00:04:00.440 --> 00:04:05.020
+open, with the file tree on the left,
+the source file in the editor, and the
+
+00:04:05.040 --> 00:04:09.520
+integrated terminal at the bottom
+showing the corels@ecacademy-lab prompt.
+
+00:04:10.460 --> 00:04:15.240
+The offline Lesson 5 lab stores the
+planned settings in lab_plan.json.
+
+00:04:15.960 --> 00:04:21.420
+It records that the Azure subscription and
+the E5 trial share one Entra tenant, that
+
+00:04:21.440 --> 00:04:26.380
+the Azure spending limit is on, that pay
+as you go is not selected, that the monthly
+
+00:04:26.400 --> 00:04:33.540
+budget is 20 dollars, that the budget
+alerts are 25, 50, 75, and 100 percent, that
+
+00:04:33.560 --> 00:04:38.520
+the daily ingestion cap is 1 gigabyte,
+that recurring billing is off, that no
+
+00:04:38.540 --> 00:04:42.380
+commitment tier is selected, and that
+only synthetic users are planned.
+
+00:04:43.180 --> 00:04:49.280
+check_cost_guardrails.py loads that file
+and prints PASS or FAIL for each planned
+
+00:04:49.300 --> 00:04:53.400
+guardrail. If any required setting
+were wrong, the script would stop.
+
+00:04:53.860 --> 00:04:58.320
+Because the plan matches the course rules,
+it prints that 9 of 9 guardrails passed.
+
+00:04:59.080 --> 00:05:02.540
+This check does not create a resource
+group, a budget, or a workspace.
+
+00:05:03.180 --> 00:05:05.980
+It only verifies the plan
+before a live tenant is used.
+
+00:05:06.400 --> 00:05:14.440
+Before I run python3 show_missing_guardrail_gap.py,
+pause and predict whether a 20
+
+00:05:14.460 --> 00:05:16.440
+dollar budget can stop spending by itself.
+
+00:05:17.640 --> 00:05:22.880
+Let's run the checklist first with
+python3 check_cost_guardrails.py.
+
+00:05:23.760 --> 00:05:28.880
+The terminal prints PASS for the shared
+tenant, the spending limit, the 20 dollar
+
+00:05:28.900 --> 00:05:34.780
+budget, the four alert levels, the 1
+gigabyte cap, recurring billing off, no
+
+00:05:34.800 --> 00:05:37.320
+commitment tier, and synthetic users only.
+
+00:05:38.140 --> 00:05:40.700
+Then it prints Guardrails passed: 9 of 9.
+
+00:05:41.280 --> 00:05:46.380
+Now run python3 show_missing_guardrail_gap.py.
+
+00:05:47.220 --> 00:05:51.300
+This failure-first check asks what would
+happen if the 20 dollar budget were treated
+
+00:05:51.320 --> 00:05:57.140
+as a hard stop. It prints that budgets
+notify only and do not stop resources, and
+
+00:05:57.160 --> 00:05:59.880
+that cost reporting can lag 8 to 24 hours.
+
+00:06:00.640 --> 00:06:04.300
+It repeats the planned budget, confirms
+that the Azure spending limit is on,
+
+00:06:04.680 --> 00:06:09.100
+confirms the daily cap of 1 gigabyte,
+and names the Azure spending limit as the
+
+00:06:09.120 --> 00:06:10.760
+guardrail that still has to stay on.
+
+00:06:11.500 --> 00:06:16.100
+Finally run pytest -v. The checks confirm
+that the planned guardrails are present,
+
+00:06:16.800 --> 00:06:19.700
+and that the spending limit and the
+daily cap remain part of the plan.
+
+00:06:20.380 --> 00:06:22.940
+Two tests pass. Let's recap Lesson 5.
+
+00:06:23.780 --> 00:06:29.200
+Start the Azure free account and the
+Microsoft 365 E5 trial in the same Entra
+
+00:06:29.220 --> 00:06:34.460
+tenant, and do that only when the lab work
+is ready, because the trial clock starts
+
+00:06:34.480 --> 00:06:37.300
+then. Keep the Azure spending limit on.
+
+00:06:37.860 --> 00:06:40.260
+Turn off recurring billing on the E5 trial.
+
+00:06:40.980 --> 00:06:44.860
+Create the lab resource group, a
+20 dollar budget with alerts at 25,
+
+00:06:46.080 --> 00:06:51.040
+50, 75, and 100 percent, and a
+1 gigabyte daily ingestion cap.
+
+00:06:51.680 --> 00:06:54.440
+Remember that the budget warns
+and does not stop resources.
+
+00:06:55.500 --> 00:07:01.000
+In Visual Studio Code, the offline plan
+passed 9 of 9 guardrails, and pytest
+
+00:07:01.020 --> 00:07:06.680
+reported 2 passed. The live portal steps
+still need a signed-in trial tenant: the E5
+
+00:07:06.700 --> 00:07:11.660
+trial and recurring billing setting, the
+Azure free account and spending limit, the
+
+00:07:11.680 --> 00:07:14.820
+resource group, the budget
+alerts, and the ingestion cap.
+
+00:07:15.600 --> 00:07:20.980
+Next up in Lesson 6, we onboard a Log
+Analytics workspace to Microsoft Sentinel and
+
+00:07:21.000 --> 00:07:22.300
+connect it to the Defender portal.
+
+00:07:23.260 --> 00:07:25.940
+I'm Emmanuel Corels, and I'll
+see you in the next lesson.

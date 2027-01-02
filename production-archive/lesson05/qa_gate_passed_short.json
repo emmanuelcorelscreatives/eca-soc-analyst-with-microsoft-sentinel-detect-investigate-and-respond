@@ -1,0 +1,17 @@
+{
+  "status": "PASSED",
+  "video": "/workspace/soc-sentinel-2027/lesson05/lesson05_short.mp4",
+  "is_short": true,
+  "manifest": null,
+  "engine_enforced": true,
+  "passed_utc": "2027-01-01T02:37:40.554376Z",
+  "short_subtitles_qa": {
+    "verbatim_match_ratio": 1.0,
+    "cue_count": 25,
+    "auth_word_count": 64,
+    "ass_word_count": 64,
+    "matched_cues": 25,
+    "median_drift_s": 0.0,
+    "max_drift_s": 0.04
+  }
+}

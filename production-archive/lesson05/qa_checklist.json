@@ -1,0 +1,50 @@
+{
+  "lesson": "lesson05",
+  "course": "SOC Analyst with Microsoft Sentinel 2027: Detect, Investigate and Respond",
+  "udemy_course_id": 7543551,
+  "audited_at": "2027-01-01T03:37:46+01:00",
+  "human_ollama_walkthrough_tone": true,
+  "browser_url_download_provenance_shown": true,
+  "loading_wait_times_cut": true,
+  "everyday_analogy_vivid_visuals_no_bland_icons": true,
+  "all_narrated_commands_shown_live": true,
+  "shorts_5_frame_qa_passed": true,
+  "shorts_kinetic_2d_motion_no_static_stills": true,
+  "vector_only_non_demo_scenes_no_generated_stills": true,
+  "course_visual_toolkit_applied": {
+    "hub_rule": "dd795bf",
+    "rendered_editorial_pages": [
+      "s02b: official Microsoft Azure free account pricing page",
+      "s02c: official Microsoft Sentinel billing documentation, free trial",
+      "s02d: official Microsoft 365 E5 trial licenses documentation",
+      "s03b: official Azure spending limit documentation",
+      "s04a: official Microsoft Sentinel Training Lab README"
+    ],
+    "data_charts": [
+      "s03a: labeled $20 monthly budget alert thresholds at $5, $10, $15, and $20",
+      "s07a: labeled free trial windows from verified Microsoft limits"
+    ],
+    "vscode_project_view": "s05-s06 recorded in VS Code on wallpaper_4k.png with file tree, open source file, integrated terminal prompt corels@ecacademy-lab, git remote -v output left visible, and focus highlights"
+  },
+  "vscode_project_view_rule_78_applied": true,
+  "course_visual_toolkit_rule_88_applied": true,
+  "offline_planning_lesson": true,
+  "live_portal_captures_used": false,
+  "title_rule_checked": {
+    "youtube_4k": "SOC Lab Environment 2027: Azure Free Account, Sentinel & E5 Trials, Cost Guardrails \u2014 Lesson 5",
+    "youtube_4k_chars": 94,
+    "youtube_short": "A Budget Is Not a Hard Stop (Sentinel Lab, 2027) #Shorts",
+    "youtube_short_chars": 56,
+    "udemy": "Lab Environment 2027: Azure Free Account, Sentinel & E5 Trials, Cost Guardrails",
+    "udemy_chars": 79,
+    "udemy_has_lesson_suffix": false
+  },
+  "qa_notes": {
+    "video_qa_gate_4k": "PASSED: 0 sparse slides, A/V drift 0.006s, timeline integrity cue drift failures 0",
+    "video_qa_gate_short": "PASSED: verbatim 1.0, median drift 0.0s, max drift 0.04s",
+    "provenance": "s05 opens with git remote -v output and the course remote URL visible. Official Microsoft documentation pages are framed editorial captures, not live portal sessions.",
+    "commands": "s06 shows python3 check_cost_guardrails.py, python3 show_missing_guardrail_gap.py, and pytest -v typed and executed, with 9 of 9 guardrails and 2 passed.",
+    "analogy": "Motion scenes use labeled cards for the trial clock, shared tenant, and planned guardrails.",
+    "shorts": "Short QA gate PASSED. Segments are kinetic lesson clips plus a 0.40s thumbnail cover."
+  }
+}

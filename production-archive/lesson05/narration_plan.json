@@ -1,0 +1,44 @@
+{
+  "lesson": "lesson05",
+  "course": "SOC Analyst with Microsoft Sentinel 2027: Detect, Investigate and Respond",
+  "title": "Lab Environment: Azure Free Account, Sentinel & Microsoft 365 E5 Trials, Cost Guardrails & Training Lab",
+  "voice_id": "yw448gjhxhdz",
+  "status": "preproduction",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The Trial Clock Starts When the Lab Starts",
+      "text": "A free trial can be used up before the first useful lab begins. Imagine starting an Azure free account on the day you only meant to read the setup notes, then discovering later that the thirty-day window is already shorter than the course. The account still works, but the clock has already moved. Welcome to Lesson 5 of SOC Analyst with Microsoft Sentinel 2027: Detect, Investigate and Respond. In Lesson 4 we set the ethics and rules of engagement that decide whether a lab is allowed to run. Today we prepare the lab environment itself: the Azure free account, the Microsoft Sentinel free trial, the Microsoft 365 E5 free trial, the cost guardrails, and the Microsoft Sentinel Training Lab. Lessons 1 through 4 stayed offline on purpose, so no trial day was spent on preparation. This lesson explains the plan and checks that plan offline. It does not start a trial from this recording."
+    },
+    {
+      "id": "s02",
+      "title": "One Tenant, Three Free Allowances",
+      "text": "Start with the shape of the lab. Think of a shared office key. If the Azure subscription and the Microsoft 365 trial are opened in different Microsoft Entra tenants, later onboarding of Sentinel to the Microsoft Defender portal is like trying to use a key from another building. The course rule is to keep them in the same Entra tenant. The Azure free account gives a 200 dollar credit for 30 days, and the spending limit stays on. Do not upgrade to pay as you go, and do not remove that spending limit. The Microsoft Sentinel free trial covers up to 10 gigabytes a day of ingestion. The billing page says 31 days, and the Training Lab README says 30 days, so the course plans around 30 days. The Microsoft 365 E5 free trial includes 25 licenses for one month. Use those licenses for synthetic users only. Immediately turn off recurring billing in the Microsoft 365 admin center, under Billing, then Your products. GitHub Copilot Free is a separate free tier used later, not a cloud trial that has to start today."
+    },
+    {
+      "id": "s03",
+      "title": "Cost Guardrails Before Any Resource",
+      "text": "A budget is a warning, not a locked door. In Azure Cost Management, the course creates a 20 dollar monthly budget with email alerts at 25 percent, which is 5 dollars, at 50 percent, which is 10 dollars, at 75 percent, which is 15 dollars, and at 100 percent, which is 20 dollars. Those alerts notify you. They do not stop resources. Cost reporting can also lag 8 to 24 hours, so a quiet budget page is not proof that nothing is running. The Azure spending limit is the guardrail that still has to stay on. A 1 gigabyte daily ingestion cap is set on the Log Analytics workspace, and it applies to Analytics and Basic tables. Small lab virtual machines are deallocated after each session so compute credit is not burned overnight. The lab resource group is the folder that holds these resources, so deleting that group at the end of the window removes the lab together. Use synthetic users, documentation addresses from the reserved test ranges, and made-up hostnames from Northstar Meridian Logistics."
+    },
+    {
+      "id": "s04",
+      "title": "The Training Lab Is the Shared Dataset",
+      "text": "The Microsoft Sentinel Training Lab is the shared dataset for later lessons. Its README says to expect very little or no cost because the sample data is about 10 megabytes. It uses pre-recorded data, so the course does not need real customer logs. The workspace is connected to the Defender portal and set as the primary workspace, and the data lake is recommended for later exercises. Those portal steps belong to the live tenant, and they are not performed in this offline preparation. What we can do now is read the plan, check the guardrails, and review the setup guide in Visual Studio Code. Later lessons deploy the Training Lab solution and leave its optional custom-detection identity empty. For today, the important idea is that the dataset is small, pre-recorded, and shared, so the lab stays inside the free allowances when the guardrails are in place."
+    },
+    {
+      "id": "s05",
+      "title": "VS Code Lab: Check the Planned Guardrails",
+      "text": "Now switch into Visual Studio Code, where the cloned course repository is open, with the file tree on the left, the source file in the editor, and the integrated terminal at the bottom showing the corels at ecacademy-lab prompt. The offline Lesson 5 lab stores the planned settings in lab_plan.json. It records that the Azure subscription and the E5 trial share one Entra tenant, that the Azure spending limit is on, that pay as you go is not selected, that the monthly budget is 20 dollars, that the budget alerts are 25, 50, 75, and 100 percent, that the daily ingestion cap is 1 gigabyte, that recurring billing is off, that no commitment tier is selected, and that only synthetic users are planned. check_cost_guardrails.py loads that file and prints PASS or FAIL for each planned guardrail. If any required setting were wrong, the script would stop. Because the plan matches the course rules, it prints that 9 of 9 guardrails passed. This check does not create a resource group, a budget, or a workspace. It only verifies the plan before a live tenant is used."
+    },
+    {
+      "id": "s06",
+      "title": "Pause and Predict: A Budget Is Not a Hard Stop",
+      "text": "Before I run python3 show_missing_guardrail_gap.py, pause and predict whether a 20 dollar budget can stop spending by itself. Let's run the checklist first with python3 check_cost_guardrails.py. The terminal prints PASS for the shared tenant, the spending limit, the 20 dollar budget, the four alert levels, the 1 gigabyte cap, recurring billing off, no commitment tier, and synthetic users only. Then it prints Guardrails passed: 9 of 9. Now run python3 show_missing_guardrail_gap.py. This failure-first check asks what would happen if the 20 dollar budget were treated as a hard stop. It prints that budgets notify only and do not stop resources, and that cost reporting can lag 8 to 24 hours. It repeats the planned budget, confirms that the Azure spending limit is on, confirms the daily cap of 1 gigabyte, and names the Azure spending limit as the guardrail that still has to stay on. Finally run pytest -v. The checks confirm that the planned guardrails are present, and that the spending limit and the daily cap remain part of the plan. Two tests pass."
+    },
+    {
+      "id": "s07",
+      "title": "Recap: Live Tenant Steps Still Need a Capture",
+      "text": "Let's recap Lesson 5. Start the Azure free account and the Microsoft 365 E5 trial in the same Entra tenant, and do that only when the lab work is ready, because the trial clock starts then. Keep the Azure spending limit on. Turn off recurring billing on the E5 trial. Create the lab resource group, a 20 dollar budget with alerts at 25, 50, 75, and 100 percent, and a 1 gigabyte daily ingestion cap. Remember that the budget warns and does not stop resources. In Visual Studio Code, the offline plan passed 9 of 9 guardrails, and pytest reported 2 passed. The live portal steps still need a signed-in trial tenant: the E5 trial and recurring billing setting, the Azure free account and spending limit, the resource group, the budget alerts, and the ingestion cap. Next up in Lesson 6, we onboard a Log Analytics workspace to Microsoft Sentinel and connect it to the Defender portal. I'm Emmanuel Corels, and I'll see you in the next lesson."
+    }
+  ]
+}

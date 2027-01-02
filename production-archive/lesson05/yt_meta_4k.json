@@ -1,0 +1,33 @@
+{
+  "title": "SOC Lab Environment 2027: Azure Free Account, Sentinel & E5 Trials, Cost Guardrails \u2014 Lesson 5",
+  "visibility": "members_only",
+  "privacy": "members_only",
+  "playlist": "SOC Analyst with Microsoft Sentinel 2027: Detect, Investigate and Respond",
+  "category": "Science & Technology",
+  "language": "en",
+  "made_for_kids": false,
+  "description": "Welcome to Lesson 5 of SOC Analyst with Microsoft Sentinel 2027: Detect, Investigate and Respond by Emmanuel Corels Academy.\n\nA free trial can be used up before the first useful lab begins. This lesson plans the Azure free account, the Microsoft Sentinel free trial, and the Microsoft 365 E5 trial before any trial starts. It checks that plan offline in Visual Studio Code.\n\nWhat You Will Master in Lesson 5:\n- Why the trial clock should start only when the lab work is ready\n- How the Azure free account, the Sentinel free trial, and the Microsoft 365 E5 trial fit in one Microsoft Entra tenant\n- Why a 20 dollar budget sends alerts but does not stop resources\n- Why the Azure spending limit stays on, and why the daily ingestion cap is 1 GB\n- A Visual Studio Code lab that checks the planned guardrails: 9 of 9 passed, and pytest reported 2 passed\n\nChapters:\n00:00 The Trial Clock Starts When the Lab Starts\n00:56 One Tenant, Three Free Allowances\n01:59 Cost Guardrails Before Any Resource\n03:02 The Training Lab Is the Shared Dataset\n03:56 VS Code Lab: Check the Planned Guardrails\n05:06 Pause and Predict: A Budget Is Not a Hard Stop\n06:22 Recap: Plan the Zero-Cost Lab\n\nThis lesson is the offline planning lesson. It does not start an Azure, Sentinel, or Microsoft 365 trial, and it does not use live portal captures.\n\nFull structured course on Udemy (Course ID 7543551) with the downloadable Commands and Explanations PDF and Lesson 5 Cheat Sheet PDF.\nWebsite: https://www.emmanuelcorels.com",
+  "tags": [
+    "SOC Analyst 2027",
+    "Microsoft Sentinel 2027",
+    "Azure Free Account",
+    "Cost Guardrails",
+    "Cybersecurity Tutorial",
+    "Emmanuel Corels Academy"
+  ],
+  "chapters": [
+    "00:00 The Trial Clock Starts When the Lab Starts",
+    "00:56 One Tenant, Three Free Allowances",
+    "01:59 Cost Guardrails Before Any Resource",
+    "03:02 The Training Lab Is the Shared Dataset",
+    "03:56 VS Code Lab: Check the Planned Guardrails",
+    "05:06 Pause and Predict: A Budget Is Not a Hard Stop",
+    "06:22 Recap: Plan the Zero-Cost Lab"
+  ],
+  "pinned_comment": "Lesson 5 plans the zero-cost lab before any trial starts. A 20 dollar budget sends alerts, but it does not stop resources. Did you predict that the Azure spending limit still has to stay on? Drop your prediction below.",
+  "thumbnail": "thumb_16x9.jpg",
+  "captions": [
+    "lesson05.srt",
+    "lesson05.vtt"
+  ]
+}
