@@ -3,7 +3,7 @@
 > **Start here:** Read the copy-pasteable [**Commands, KQL & Line-by-Line Explanation Guide (COMMANDS_AND_EXPLANATIONS.md)**](COMMANDS_AND_EXPLANATIONS.md) (also available as a text-selectable PDF: [COMMANDS_AND_EXPLANATIONS.pdf](COMMANDS_AND_EXPLANATIONS.pdf)) and the [**Zero-Cost Lab Setup Guide (LAB_SETUP_ZERO_COST.md)**](LAB_SETUP_ZERO_COST.md) before starting any cloud trial.
 
 **Instructor:** Emmanuel Corels (Emmanuel Corels Academy)
-**Format:** 10 stages, 93 hands-on lessons (aligned to Microsoft Exam SC-200 and MITRE ATT&CK)
+**Format:** Focused 2027 course, proposed trim pending owner approval. See [TRIMMED_CURRICULUM_2027.md](TRIMMED_CURRICULUM_2027.md). Published Lessons 1–5 stay as the opening section. The earlier 93-lesson plan remains in CURRICULUM_2027.md for reference only.
 **Synthetic Lab Organization:** Northstar Meridian Logistics (`northstarmeridian.example`, RFC 5737 test IPs only — zero real production data)
 
 ---
@@ -20,6 +20,11 @@
 | [stages/](stages/) | Stage-by-stage hands-on labs, synthetic datasets, pytest suites, mini-challenges, and 1-page PDF cheat sheets |
 
 ---
+
+
+## Trimmed course plan (pending owner approval)
+
+The owner decided on January 2, 2027 to trim this course from the 93-lesson plan to a focused course of about 30–35 lessons. The proposed outline has 31 lessons in nine sections and is in [TRIMMED_CURRICULUM_2027.md](TRIMMED_CURRICULUM_2027.md). Published Lessons 1–5 are the opening section. Lessons 6–8 stay in production. No new lesson from Lesson 9 onward starts until bot-1 approves the outline. The Course Introduction is still made last.
 
 ## Stages & Published Lessons
 
